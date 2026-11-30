@@ -19,6 +19,31 @@
     "projectsAction": "Explore my work",
     "contactAction": "Get in touch"
   },
+  "about": {
+    "eyebrow": "About",
+    "heading": "My background and approach",
+    "emptyState": "Add an introduction to your background and how you approach your work."
+  },
+  "skills": {
+    "eyebrow": "Skills",
+    "heading": "My skills",
+    "emptyState": "Add your actual skills in the Admin area to display them here."
+  },
+  "projects": {
+    "eyebrow": "Projects",
+    "heading": "Selected projects",
+    "emptyState": "Projects published in the Admin area will appear here."
+  },
+  "experience": {
+    "eyebrow": "Background",
+    "heading": "Experience and education",
+    "emptyState": "Add your experience and education in the Admin area to display them here."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "heading": "Let’s talk about your next project",
+    "emptyState": "Add your contact details in the Admin area to enable contact options."
+  },
   "notFound": {
     "description": "The requested page could not be found.",
     "homeLink": "Return to the English home page"

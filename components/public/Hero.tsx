@@ -14,13 +14,16 @@ export function Hero({ locale, copy }: HeroProps) {
   const profile = profileByLocale[locale];
 
   return (
-    <main className="relative flex flex-1 items-center overflow-hidden bg-page pb-16 pt-36 text-foreground lg:pb-24 lg:pt-44">
+    <section
+      aria-labelledby="hero-heading"
+      className="relative flex items-center overflow-hidden bg-page pb-16 pt-36 text-foreground lg:pb-24 lg:pt-44"
+    >
       <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
         <div className="relative z-10">
           <p className="mb-6 font-heading text-sm font-semibold uppercase tracking-micro-label text-link">
             {copy.eyebrow}
           </p>
-          <h1 className="max-w-prose break-words font-heading text-hero font-bold uppercase text-foreground">
+          <h1 id="hero-heading" className="max-w-prose break-words font-heading text-hero font-bold uppercase text-foreground">
             {profile.name}
           </h1>
           <h2 className="mt-6 max-w-prose font-heading text-2xl font-semibold text-muted md:text-h3">
@@ -69,6 +72,6 @@ export function Hero({ locale, copy }: HeroProps) {
           <span className="absolute right-10 top-10 size-3 rounded-full bg-gold" />
         </div>
       </Container>
-    </main>
+    </section>
   );
 }

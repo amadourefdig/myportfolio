@@ -49,6 +49,7 @@
   --font-heading: var(--font-sora);
   --font-sans: var(--font-inter);
   --text-hero: clamp(48px, 10vw, 160px);
+  --text-h2: clamp(32px, 4vw, 40px);
   --text-h3: 28px;
   --tracking-micro-label: 0.08em;
   --border-width-signature: 3px;

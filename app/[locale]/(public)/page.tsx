@@ -2,6 +2,11 @@ import { notFound } from "next/navigation";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
 import { Hero } from "@/components/public/Hero";
+import { AboutSection } from "@/components/public/AboutSection";
+import { SkillsSection } from "@/components/public/SkillsSection";
+import { ProjectsSection } from "@/components/public/ProjectsSection";
+import { ExperienceSection } from "@/components/public/ExperienceSection";
+import { ContactSection } from "@/components/public/ContactSection";
 
 const locales = ["fr", "en"] as const;
 
@@ -24,5 +29,14 @@ export default async function HomePage({
 
   const messages = locale === "fr" ? fr : en;
 
-  return <Hero locale={locale} copy={messages.hero} />;
+  return (
+    <main className="flex flex-1 flex-col">
+      <Hero locale={locale} copy={messages.hero} />
+      <AboutSection copy={messages.about} />
+      <SkillsSection copy={messages.skills} />
+      <ProjectsSection copy={messages.projects} />
+      <ExperienceSection copy={messages.experience} />
+      <ContactSection copy={messages.contact} />
+    </main>
+  );
 }

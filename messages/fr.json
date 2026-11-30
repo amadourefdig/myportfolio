@@ -19,6 +19,31 @@
     "projectsAction": "Voir mes projets",
     "contactAction": "Me contacter"
   },
+  "about": {
+    "eyebrow": "À propos",
+    "heading": "Mon parcours et ma démarche",
+    "emptyState": "Ajoute ici une présentation de ton parcours et de ta façon de travailler."
+  },
+  "skills": {
+    "eyebrow": "Compétences",
+    "heading": "Mes compétences",
+    "emptyState": "Ajoute tes compétences réelles depuis l’espace Admin pour les afficher ici."
+  },
+  "projects": {
+    "eyebrow": "Projets",
+    "heading": "Sélection de projets",
+    "emptyState": "Les projets publiés dans l’espace Admin apparaîtront ici."
+  },
+  "experience": {
+    "eyebrow": "Parcours",
+    "heading": "Expériences et formations",
+    "emptyState": "Ajoute tes expériences et formations depuis l’espace Admin pour les afficher ici."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "heading": "Parlons de ton prochain projet",
+    "emptyState": "Ajoute tes coordonnées dans l’espace Admin pour activer les options de contact."
+  },
   "notFound": {
     "description": "La page demandée est introuvable.",
     "homeLink": "Retour à l’accueil"
