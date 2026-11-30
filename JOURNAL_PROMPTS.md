@@ -15,6 +15,7 @@
 | 05 | J1 | 6 | Correction du thème clair/sombre | Validé | 67e9590 |
 | 06 | J1 | 6 | Sections publiques complémentaires | Validé | 99cb49d |
 | 07 | J1 | 7 | Détail projet et page 404 | À vérifier | — |
+| 08 | J2 | 8 | Schéma Supabase initial | Appliqué, historique CLI réconcilié | — |
 
 ---
 
@@ -142,8 +143,8 @@ Contrôle visuel de `/fr` en clair et en sombre ; le contraste de l’en-tête, 
 
 ---
 
-## Schéma de la base de données (étape 8)
-À compléter après proposition, relecture et validation du schéma SQL et de chaque politique RLS.
+## Schéma et raccordement Supabase (étape 8)
+Voir l’entrée 08 ci-dessous. La migration initiale a été exécutée dans le projet Supabase `amadourefdig` le 30 novembre 2026 et les huit tables, leur activation RLS et les buckets `images` et `cv` ont été vérifiés. Les clés publiques locales sont configurées dans `.env.local` (ignoré par Git), les bibliothèques JavaScript/SSR et le CLI sont installés, et les clients navigateur/serveur sont prêts. Le CLI est lié au projet distant et son historique de migration est réconcilié : la version `20261130000000` figure en local et à distance. Le SQL n’a pas été rejoué.
 
 ---
 
@@ -237,3 +238,43 @@ Vérification visuelle sur `/fr/projets/unknown` et `/en/projets/unknown` : text
 
 **8. Leçon retenue**
 Avec Cache Components, ne pas retourner de liste vide depuis `generateStaticParams` ; pour les slugs issus d’un contenu futur, résoudre les paramètres à la demande sous Suspense.
+
+---
+
+## Entrée 08 — Étape 8 : modéliser la base de données
+- **Date et jour** : J2 / 30 novembre 2026
+- **Outil** : Codex
+- **Statut** : Appliqué dans Supabase — historique CLI réconcilié
+- **Objectif** : proposer les huit tables, leurs contraintes, les index, les règles RLS et les buckets de fichiers.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/08-schema-base.md`.
+
+**2. Résultat obtenu**
+Schéma validé par l’utilisateur. La proposition est conservée dans `supabase/proposals/08-schema-initial.sql` et la migration versionnée correspondante est préparée dans `supabase/migrations/20261130000000_initial_schema.sql`. Elle couvre les huit tables métier, les dates de création/modification, les contraintes de bilinguisme à la publication d’un projet, la visibilité des autres contenus, les index, les politiques RLS et les buckets `images` et `cv` avec leurs limites de type et de poids.
+
+**3. Problème rencontré**
+La migration a été appliquée depuis l’éditeur SQL du projet, ce qui n’enregistrait pas automatiquement sa version dans l’historique CLI. Le premier jeton CLI ne disposait pas du droit `database_write` et a été révoqué. Un jeton temporaire limité au projet, valable sept jours, avec lecture des paramètres et lecture/écriture pour la base et les migrations, a permis de lier le CLI et d’inscrire la version déjà appliquée, sans réexécuter le SQL.
+
+**4. Prompt amélioré**
+À compléter selon les retours de relecture.
+
+**5. Résultat final**
+Le schéma validé est appliqué dans le projet Supabase. Le CLI est lié au projet `amadourefdig`, et la migration `20261130000000` est enregistrée comme appliquée. La connexion locale est configurée et les clients navigateur et serveur sont prêts dans `lib/supabase`. Le contact public n’a pas de droit SQL de lecture ou d’insertion sur `messages` ; l’écriture devra passer par un traitement serveur sécurisé.
+
+**6. Vérification**
+L’éditeur SQL a confirmé « Success. No rows returned ». Une requête de contrôle a retrouvé les huit tables métier, les huit tables avec RLS activé et les buckets `cv` et `images`. `.env.local` est ignoré par Git et contient l’URL et la clé publique du projet. Les packages `@supabase/supabase-js` 2.120.0, `@supabase/ssr` 0.12.7 et le CLI 3.4.0 sont installés. `supabase migration list --remote` confirme que `20261130000000` figure en local et à distance (`2026-11-30 00:00:00`). Aucun `db push` ni rejeu SQL n’a été effectué. Le CLI a indiqué que les contrôles de version des services étaient ignorés faute de droit de lecture sur les secrets des clés API; cela n’a pas empêché la réparation de l’historique.
+
+**Décisions validées**
+- `niveau` de compétence est proposé comme entier facultatif de 1 à 5.
+- Chaque projet a une image principale dans cette version, alignée sur le composant actuel.
+- Le français est requis à la création ; la traduction anglaise est requise pour publier un projet.
+- Les comptes d’inscription publique doivent rester désactivés ; les politiques `authenticated` supposent qu’un seul compte administrateur existe.
+- Les tables de contenu utilisent `publie` (ou `statut` pour les projets) et restent invisibles publiquement par défaut.
+- Les buckets `images` et `cv` sont proposés en lecture publique, avec écriture réservée à l’administrateur.
+- Le formulaire public transmettra les messages via un traitement serveur validé, sans accès anonyme direct à la table.
+
+**7. Commit lié** : à créer après validation et application de l’étape.
+
+**8. Leçon retenue**
+À compléter après validation.
