@@ -13,9 +13,11 @@
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu"
   },
-  "home": {
-    "eyebrow": "Portfolio — en cours de construction",
-    "description": "La base du portfolio est prête. Le contenu et les pages seront créés étape par étape avec l’Agent de VS Code."
+  "hero": {
+    "eyebrow": "Portfolio personnel",
+    "brandLabel": "Pulart · portfolio",
+    "projectsAction": "Voir mes projets",
+    "contactAction": "Me contacter"
   },
   "notFound": {
     "description": "La page demandée est introuvable.",

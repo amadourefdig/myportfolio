@@ -8,6 +8,7 @@ import { Container } from "@/components/shared/Container";
 import { LanguageSwitcher } from "@/components/public/LanguageSwitcher";
 import { ThemeToggle } from "@/components/public/ThemeToggle";
 import type { Locale, SiteMessages } from "@/lib/messages";
+import { cn } from "@/lib/utils";
 
 interface SiteHeaderProps {
   locale: Locale;
@@ -53,12 +54,12 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
   }
 
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 bg-ink/80 text-white backdrop-blur-md">
-      <div className="border-b border-white/10">
+    <header className="site-header fixed inset-x-0 top-0 z-50 bg-page/80 text-foreground backdrop-blur-md">
+      <div className="border-b border-foreground/10">
         <Container className="flex h-20 items-center justify-between gap-4">
           <Link
             href={`/${locale}`}
-            className="inline-flex min-h-11 items-center font-heading text-xl font-bold text-white"
+            className="inline-flex min-h-11 items-center font-heading text-xl font-bold text-foreground"
           >
             Pulart
           </Link>
@@ -68,7 +69,7 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-11 items-center rounded-full px-4 text-base text-white hover:bg-white/10"
+                className="inline-flex min-h-11 items-center rounded-full px-4 text-base text-foreground hover:bg-foreground/5"
               >
                 {link.label}
               </Link>
@@ -93,7 +94,7 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
               ref={menuButtonRef}
               type="button"
               variant="secondary"
-              className="relative z-50 min-h-11 min-w-11 border-cyan px-3 text-cyan hover:bg-cyan hover:text-ink"
+              className="relative z-50 min-h-11 min-w-11 px-3"
               aria-label={isMenuOpen ? copy.closeMenu : copy.openMenu}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
@@ -119,7 +120,7 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
       {isMenuOpen ? (
         <nav
           id="mobile-navigation"
-          className="fixed inset-0 z-40 flex flex-col gap-4 overflow-y-auto bg-ink px-4 pb-8 pt-24 text-white lg:hidden"
+          className="fixed inset-0 z-40 flex flex-col gap-4 overflow-y-auto bg-page px-4 pb-8 pt-24 text-foreground lg:hidden"
           aria-label={copy.mainLabel}
         >
           {links.map((link, index) => (
@@ -127,7 +128,7 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
               key={link.href}
               ref={index === 0 ? firstMobileLinkRef : undefined}
               href={link.href}
-              className="inline-flex min-h-12 items-center rounded-xl px-4 font-heading text-2xl font-semibold text-white hover:bg-white/10"
+              className="inline-flex min-h-12 items-center rounded-xl px-4 font-heading text-2xl font-semibold text-foreground hover:bg-foreground/5"
               onClick={closeMenu}
             >
               {link.label}

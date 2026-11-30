@@ -61,12 +61,15 @@
   Texte blanc interdit sur #E8A020 et #20C0E8. Texte blanc sur #fe0000
   autorisé uniquement en gras et en taille ≥ 18 px.
 
-### Mode sombre (bouton de bascule dans la navigation)
+### Thème clair/sombre (bouton de bascule dans la navigation)
 - Activation : bouton Sun/Moon dans la navigation ; par défaut, le site suit
   la préférence du système ; le choix du visiteur est mémorisé.
-- Fond de page : Encre #0F1530 ; surfaces (cartes, fenêtres, formulaires) :
+- Bouton de thème : commande ronde de 44 × 44 px minimum, dorée avec une icône
+  sombre ; afficher le soleil en thème clair et la lune en thème sombre ; son
+  nom accessible indique le thème vers lequel le bouton bascule.
+- En mode sombre, fond de page : Encre #0F1530 ; surfaces (cartes, fenêtres, formulaires) :
   Surface sombre #171D3D ; bordures : blanc à 12 % d'opacité.
-- Texte principal : #FFFFFF ; texte secondaire : Ardoise claire #B4BBD6
+- En mode sombre, texte principal : #FFFFFF ; texte secondaire : Ardoise claire #B4BBD6
   (contraste d'environ 9:1 sur Encre).
 - Liens, onglet actif, bordures de boutons secondaires et anneau de focus :
   #20C0E8 (jamais #2042E8, contraste d'environ 2,6:1 sur Encre).
@@ -103,9 +106,11 @@
 - Points de rupture : mobile < 768 px ; tablette 768 à 1023 px ;
   ordinateur ≥ 1024 px (breakpoints Tailwind md et lg)
 - Approche mobile d'abord
-- Alternance des fonds (mode clair) : hero et pied de page en Encre (#0F1530) ;
-  sections intermédiaires en alternance Brume (#F6F7FB) et blanc. En mode
-  sombre : toutes les sections en Encre, cartes en Surface sombre.
+- Mode clair : page et Hero en Brume (#F6F7FB) ou blanc ; en-tête et pied de
+  page adaptés à ces surfaces ; sections intermédiaires en alternance Brume et
+  blanc.
+- Mode sombre : page, Hero, en-tête et pied de page en Encre (#0F1530), cartes
+  et surfaces en Surface sombre (#171D3D).
 
 ## 5. Composants
 - Bouton principal : fond #fe0000, texte blanc en gras 18 px, hauteur 48 px,

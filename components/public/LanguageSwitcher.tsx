@@ -23,20 +23,20 @@ export function LanguageSwitcher({ locale, label }: LanguageSwitcherProps) {
         lang="fr"
         aria-current={locale === "fr" ? "page" : undefined}
         className={cn(
-          "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold uppercase text-white hover:bg-white/10",
-          locale === "fr" && "text-cyan",
+          "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold uppercase text-foreground hover:bg-foreground/5",
+          locale === "fr" && "text-link",
         )}
       >
         FR
       </Link>
-      <span aria-hidden="true" className="text-white/60">|</span>
+      <span aria-hidden="true" className="text-muted">|</span>
       <Link
         href={enHref}
         lang="en"
         aria-current={locale === "en" ? "page" : undefined}
         className={cn(
-          "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold uppercase text-white hover:bg-white/10",
-          locale === "en" && "text-cyan",
+          "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold uppercase text-foreground hover:bg-foreground/5",
+          locale === "en" && "text-link",
         )}
       >
         EN

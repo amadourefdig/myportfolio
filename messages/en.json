@@ -13,9 +13,11 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
-  "home": {
-    "eyebrow": "Portfolio — work in progress",
-    "description": "The portfolio foundation is ready. Content and pages will be built step by step with the VS Code Agent."
+  "hero": {
+    "eyebrow": "Personal portfolio",
+    "brandLabel": "Pulart · portfolio",
+    "projectsAction": "Explore my work",
+    "contactAction": "Get in touch"
   },
   "notFound": {
     "description": "The requested page could not be found.",

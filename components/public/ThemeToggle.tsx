@@ -23,14 +23,15 @@ export function ThemeToggle({ darkLabel, lightLabel }: ThemeToggleProps) {
     <Button
       type="button"
       variant="secondary"
-      className="min-h-11 min-w-11 border-cyan px-3 text-cyan hover:bg-cyan hover:text-ink"
+      className="min-h-11 min-w-11 rounded-full border-gold bg-gold px-3 text-ink hover:bg-cyan hover:text-ink"
       aria-label={isMounted && isDark ? lightLabel : darkLabel}
+      aria-pressed={isMounted && isDark}
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
       {isMounted && isDark ? (
-        <Sun aria-hidden="true" className="size-5" />
-      ) : (
         <Moon aria-hidden="true" className="size-5" />
+      ) : (
+        <Sun aria-hidden="true" className="size-5" />
       )}
     </Button>
   );

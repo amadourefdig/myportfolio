@@ -82,8 +82,8 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
   --pulart-on-link: var(--pulart-ink);
 }
 .dark :focus-visible { outline-color: var(--pulart-cyan); }
-.site-header :focus-visible,
-.site-footer :focus-visible { outline-color: var(--pulart-cyan); }
+.dark .site-header :focus-visible,
+.dark .site-footer :focus-visible { outline-color: var(--pulart-cyan); }
 
 .signature-line {
   display: flex;
