@@ -1,0 +1,10 @@
+{
+  "home": {
+    "eyebrow": "Portfolio — work in progress",
+    "description": "The portfolio foundation is ready. Content and pages will be built step by step with the VS Code Agent."
+  },
+  "notFound": {
+    "description": "The requested page could not be found.",
+    "homeLink": "Return to the English home page"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "home": {
+    "eyebrow": "Portfolio — en cours de construction",
+    "description": "La base du portfolio est prête. Le contenu et les pages seront créés étape par étape avec l’Agent de VS Code."
+  },
+  "notFound": {
+    "description": "La page demandée est introuvable.",
+    "homeLink": "Retour à l’accueil"
+  }
+}
