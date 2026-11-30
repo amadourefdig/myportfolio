@@ -13,7 +13,8 @@
 | 03 | J1 | 5 | Structure globale et composants de base | Validé | da0695b |
 | 04 | J1 | 6 | Hero de la page d’accueil | Validé | 67e9590 |
 | 05 | J1 | 6 | Correction du thème clair/sombre | Validé | 67e9590 |
-| 06 | J1 | 6 | Sections publiques complémentaires | À vérifier | — |
+| 06 | J1 | 6 | Sections publiques complémentaires | Validé | 99cb49d |
+| 07 | J1 | 7 | Détail projet et page 404 | À vérifier | — |
 
 ---
 
@@ -180,7 +181,7 @@ Contrôle visuel de `/fr` en clair et en sombre ; les ancres vers projets et con
 ## Entrée 06 — Étape 6 : sections publiques complémentaires
 - **Date et jour** : J1 / 30 novembre 2026
 - **Outil** : Codex
-- **Statut** : À vérifier
+- **Statut** : Validé
 - **Objectif** : ajouter en une tâche les sections À propos, compétences, projets, expérience et contact, avec leurs ancres.
 
 **1. Prompt initial (CREATE)**
@@ -196,12 +197,43 @@ Aucune donnée réelle n’étant disponible pour les sections, des états vides
 À compléter si un écart apparaît pendant les contrôles.
 
 **5. Résultat final**
-En attente de validation manuelle par l’utilisateur.
+Toutes les ancres de la navigation sont raccordées ; les textes provisoires indiquent où le contenu réel sera ajouté.
 
 **6. Vérification**
-Inspection visuelle de `/fr` en clair et en sombre ; `/en` affiche les textes traduits. À confirmer : largeur mobile, focus clavier et parcours manuel des cinq liens.
+Inspection visuelle de `/fr` en clair et en sombre ; `/en` affiche les textes traduits et les cinq sections sont présentes.
+
+**7. Commit lié** : `99cb49d` — feat: ajoute les sections publiques.
+
+**8. Leçon retenue**
+À compléter après vérification.
+
+---
+
+## Entrée 07 — Étape 7 : détail projet et page 404
+- **Date et jour** : J1 / 30 novembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : préparer la page détail d’un projet et une 404 personnalisée en français ou en anglais.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/07-detail-projet-404.md`.
+
+**2. Résultat obtenu**
+Modèle de page de détail bilingue prêt à recevoir des projets publiés, avec image, descriptions, technologies et liens. La 404 affiche un message et un lien d’accueil adaptés à la langue de l’URL.
+
+**3. Problème rencontré**
+Sans projets réels, `generateStaticParams` renvoyait une liste vide et Next.js 16 avec Cache Components bloquait la route. La route utilise maintenant une frontière Suspense pour résoudre les paramètres à la demande. Aucun contenu fictif n’a été ajouté.
+
+**4. Prompt amélioré**
+À compléter si un écart apparaît pendant les contrôles.
+
+**5. Résultat final**
+La route inconnue affiche correctement la 404 localisée ; le modèle de détail attend les projets qui seront saisis ultérieurement.
+
+**6. Vérification**
+Vérification visuelle sur `/fr/projets/unknown` et `/en/projets/unknown` : texte 404 traduit et lien vers la bonne page d’accueil. `git diff --check` sans erreur. Build et tests non lancés ; validation finale de l’utilisateur en attente.
 
 **7. Commit lié** : à créer après validation manuelle.
 
 **8. Leçon retenue**
-À compléter après vérification.
+Avec Cache Components, ne pas retourner de liste vide depuis `generateStaticParams` ; pour les slugs issus d’un contenu futur, résoudre les paramètres à la demande sous Suspense.

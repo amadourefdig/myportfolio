@@ -45,8 +45,17 @@
     "emptyState": "Ajoute tes coordonnées dans l’espace Admin pour activer les options de contact."
   },
   "notFound": {
-    "description": "La page demandée est introuvable.",
+    "heading": "Page introuvable",
+    "description": "Vérifie l’adresse ou retourne à l’accueil.",
     "homeLink": "Retour à l’accueil"
+  },
+  "projectDetail": {
+    "backToProjects": "Retour aux projets",
+    "projectLabel": "Projet",
+    "descriptionHeading": "À propos du projet",
+    "technologiesHeading": "Technologies",
+    "demoLink": "Voir le projet",
+    "codeLink": "Voir le code"
   },
   "footer": {
     "summary": "Portfolio professionnel",

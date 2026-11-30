@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/messages";
+import type { ProjectRecord } from "@/lib/project-types";
 
 export const profileByLocale = {
   fr: {
@@ -14,3 +15,8 @@ export const profileByLocale = {
       "Introduce yourself in one sentence: your field and what you are looking for.",
   },
 } satisfies Record<Locale, { name: string; title: string; introduction: string }>;
+
+export const projectsByLocale: Record<Locale, ProjectRecord[]> = {
+  fr: [],
+  en: [],
+};

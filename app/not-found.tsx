@@ -1,30 +1,31 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
+import { buttonVariants } from "@/components/ui/Button";
+import type { Locale } from "@/lib/messages";
 
 export default function NotFound() {
+  const pathname = usePathname();
+  const locale: Locale = pathname?.split("/")[1] === "en" ? "en" : "fr";
+  const copy = locale === "en" ? en.notFound : fr.notFound;
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-page px-4 py-16 text-center">
-      <h1 className="font-heading text-hero font-bold text-foreground">404</h1>
-      <p lang="fr" className="mt-8 max-w-prose text-base text-muted">
-        {fr.notFound.description}
+    <main
+      lang={locale}
+      className="flex min-h-screen flex-1 flex-col items-center justify-center bg-page px-4 py-16 text-center text-foreground"
+    >
+      <p className="font-heading text-sm font-semibold uppercase tracking-micro-label text-link">
+        404
       </p>
-      <Link
-        href="/fr"
-        lang="fr"
-        className="inline-flex min-h-11 items-center justify-center px-4 text-link underline"
-      >
-        {fr.notFound.homeLink}
-      </Link>
-      <p lang="en" className="mt-8 max-w-prose text-base text-muted">
-        {en.notFound.description}
-      </p>
-      <Link
-        href="/en"
-        lang="en"
-        className="inline-flex min-h-11 items-center justify-center px-4 text-link underline"
-      >
-        {en.notFound.homeLink}
+      <h1 className="mt-4 font-heading text-h2 font-bold text-foreground">
+        {copy.heading}
+      </h1>
+      <p className="mt-6 max-w-prose text-base text-muted">{copy.description}</p>
+      <Link href={`/${locale}`} className={`${buttonVariants({ variant: "secondary" })} mt-8`}>
+        {copy.homeLink}
       </Link>
     </main>
   );

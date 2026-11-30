@@ -45,8 +45,17 @@
     "emptyState": "Add your contact details in the Admin area to enable contact options."
   },
   "notFound": {
-    "description": "The requested page could not be found.",
+    "heading": "Page not found",
+    "description": "Check the address or return to the home page.",
     "homeLink": "Return to the English home page"
+  },
+  "projectDetail": {
+    "backToProjects": "Back to projects",
+    "projectLabel": "Project",
+    "descriptionHeading": "About this project",
+    "technologiesHeading": "Technologies",
+    "demoLink": "View project",
+    "codeLink": "View source code"
   },
   "footer": {
     "summary": "Professional portfolio",
