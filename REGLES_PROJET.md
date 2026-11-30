@@ -116,8 +116,8 @@ REGLES_DESIGN.md  REGLES_PROJET.md  JOURNAL_PROMPTS.md  README.md
 ## 6. Modèle de données
 Tables : profil, competences, projets, experiences, liens_sociaux, messages,
 apparence, seo.
-- profil : nom, titre, accroche, photo, texte « à propos », e-mail,
-  WhatsApp, URL du CV.
+- profil : nom, titre, accroche, photo « À propos », photo distincte du Hero,
+  texte « à propos », e-mail, WhatsApp, URL du CV.
 - competences : nom, categorie, niveau, icone, ordre.
 - projets : slug, titre, description_courte, description_longue, images,
   technologies, lien_demo, lien_code, statut (publie ou masque), ordre.

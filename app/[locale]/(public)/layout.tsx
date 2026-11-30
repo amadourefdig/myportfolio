@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
@@ -27,7 +28,9 @@ export default async function PublicLayout({ children, params }: PublicLayoutPro
     <div lang={locale} className="flex min-h-screen flex-col">
       <SiteHeader locale={locale} copy={messages.navigation} />
       {children}
-      <SiteFooter locale={locale} copy={messages.footer} />
+      <Suspense fallback={<footer className="min-h-28 bg-page" aria-hidden="true" />}>
+        <SiteFooter locale={locale} copy={messages.footer} />
+      </Suspense>
     </div>
   );
 }

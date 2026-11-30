@@ -15,6 +15,9 @@
   },
   "hero": {
     "eyebrow": "Portfolio personnel",
+    "fallbackName": "Pulart",
+    "fallbackTitle": "Portfolio professionnel",
+    "fallbackIntroduction": "Les informations du profil seront bientôt disponibles.",
     "brandLabel": "Pulart · portfolio",
     "projectsAction": "Voir mes projets",
     "contactAction": "Me contacter"
@@ -22,7 +25,7 @@
   "about": {
     "eyebrow": "À propos",
     "heading": "Mon parcours et ma démarche",
-    "emptyState": "Ajoute ici une présentation de ton parcours et de ta façon de travailler."
+    "emptyState": "La présentation sera bientôt disponible."
   },
   "skills": {
     "eyebrow": "Compétences",
@@ -42,7 +45,16 @@
   "contact": {
     "eyebrow": "Contact",
     "heading": "Parlons de ton prochain projet",
-    "emptyState": "Ajoute tes coordonnées dans l’espace Admin pour activer les options de contact."
+    "emptyState": "Les coordonnées seront bientôt disponibles.",
+    "emailLabel": "M’écrire par e-mail",
+    "whatsappLabel": "Me contacter sur WhatsApp",
+    "cvLabel": "Télécharger mon CV",
+    "nameLabel": "Ton nom",
+    "senderEmailLabel": "Ton adresse e-mail",
+    "messageLabel": "Ton message",
+    "invalidMessage": "Vérifie les champs et écris un message d’au moins 10 caractères.",
+    "submitLabel": "Envoyer le message",
+    "sendingLabel": "Envoi en cours…"
   },
   "notFound": {
     "heading": "Page introuvable",
@@ -59,6 +71,9 @@
   },
   "footer": {
     "summary": "Portfolio professionnel",
+    "emailLabel": "E-mail",
+    "whatsappLabel": "WhatsApp",
+    "cvLabel": "Télécharger mon CV",
     "copyright": "© 2026 Pulart",
     "rights": "Tous droits réservés"
   }

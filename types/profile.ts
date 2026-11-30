@@ -1,0 +1,29 @@
+export interface ProfileRecord {
+  id: number;
+  publie: boolean;
+  nom_fr: string | null;
+  nom_en: string | null;
+  titre_fr: string | null;
+  titre_en: string | null;
+  accroche_fr: string | null;
+  accroche_en: string | null;
+  a_propos_fr: string | null;
+  a_propos_en: string | null;
+  email: string | null;
+  whatsapp: string | null;
+  url_cv: string | null;
+  photo_url: string | null;
+  photo_hero_url: string | null;
+}
+
+export interface LocalizedProfile {
+  name: string;
+  title: string;
+  introduction: string;
+  about: string | null;
+  email: string | null;
+  whatsapp: string | null;
+  cvUrl: string | null;
+  photoUrl: string | null;
+  heroPhotoUrl: string | null;
+}

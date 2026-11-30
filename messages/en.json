@@ -15,6 +15,9 @@
   },
   "hero": {
     "eyebrow": "Personal portfolio",
+    "fallbackName": "Pulart",
+    "fallbackTitle": "Professional portfolio",
+    "fallbackIntroduction": "Profile information will be available soon.",
     "brandLabel": "Pulart · portfolio",
     "projectsAction": "Explore my work",
     "contactAction": "Get in touch"
@@ -22,7 +25,7 @@
   "about": {
     "eyebrow": "About",
     "heading": "My background and approach",
-    "emptyState": "Add an introduction to your background and how you approach your work."
+    "emptyState": "The introduction will be available soon."
   },
   "skills": {
     "eyebrow": "Skills",
@@ -42,7 +45,16 @@
   "contact": {
     "eyebrow": "Contact",
     "heading": "Let’s talk about your next project",
-    "emptyState": "Add your contact details in the Admin area to enable contact options."
+    "emptyState": "Contact details will be available soon.",
+    "emailLabel": "Email me",
+    "whatsappLabel": "Contact me on WhatsApp",
+    "cvLabel": "Download my CV",
+    "nameLabel": "Your name",
+    "senderEmailLabel": "Your email address",
+    "messageLabel": "Your message",
+    "invalidMessage": "Check the fields and write a message of at least 10 characters.",
+    "submitLabel": "Send message",
+    "sendingLabel": "Sending…"
   },
   "notFound": {
     "heading": "Page not found",
@@ -59,6 +71,9 @@
   },
   "footer": {
     "summary": "Professional portfolio",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp",
+    "cvLabel": "Download my CV",
     "copyright": "© 2026 Pulart",
     "rights": "All rights reserved"
   }

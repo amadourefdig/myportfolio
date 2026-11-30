@@ -17,7 +17,10 @@
 | 07 | J1 | 7 | Détail projet et page 404 | À vérifier | — |
 | 08 | J2 | 8 | Schéma Supabase initial | Appliqué, historique CLI réconcilié | — |
 | 09 | J2 | 9 | Authentification et protection Admin | Validé | feat: sécurise l'accès à l'administration |
-| 10 | J2 | 10 | Finitions visuelles : dégradés, verre et mouvement | Validé | 3d02b48 |
+| 10 | J2 | 10 | Finitions visuelles : dégradés, verre et mouvement | Validé | 4b163df |
+| 11 | J2 | 11 | Module Profil bilingue et publication publique | À vérifier | — |
+| 12 | J2 | 11 | Casse du nom et photos distinctes Hero / À propos | À vérifier | — |
+| 13 | J2 | 11 | Formulaire contact, téléchargement CV et footer | À vérifier | — |
 
 ---
 
@@ -283,6 +286,37 @@ L’éditeur SQL a confirmé « Success. No rows returned ». Une requête de co
 
 ---
 
+## Entrée 12 — Étape 11 : casse du nom et photos du Hero / À propos
+- **Date et jour** : J2 / 30 novembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : afficher le nom avec sa casse d’origine, garder le noir et blanc dans « À propos », et afficher une autre photo dans le Hero sans couper la tête.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/12-hero-avatar.md`.
+
+**2. Résultat obtenu**
+Le nom du Hero ne force plus les majuscules. La photo de la section « À propos » garde son noir et blanc. Un champ Admin distinct est prêt pour la photo du Hero, affichée en entier avec `object-contain`.
+
+**3. Problème rencontré**
+La classe `uppercase` transformait le nom en capitales. La première version avait aussi retiré par erreur le noir et blanc de « À propos » et réutilisait la même photo dans le Hero.
+
+**4. Prompt amélioré**
+Préserver la casse du nom, restaurer le noir et blanc dans « À propos » et ajouter un champ séparé pour la photo du Hero. Afficher l’image entière sans recadrage.
+
+**5. Résultat final**
+Le champ Admin distinct du Hero et la compatibilité avec l’ancienne base sont prêts. Après validation de l’utilisateur, la colonne `photo_hero_url` a été ajoutée au projet Supabase de production depuis l’éditeur SQL.
+
+**6. Vérification**
+ESLint, TypeScript et le diff passent. L’éditeur Supabase a confirmé « Success. No rows returned », puis une requête en lecture seule a confirmé la présence de `photo_hero_url`. Vérifier ensuite `/admin/profil`, téléverser deux photos distinctes et contrôler `/fr` et `/en`.
+
+**7. Commit lié** : à créer après validation manuelle.
+
+**8. Leçon retenue**
+Une classe typographique peut modifier la casse des données réelles ; préserver des champs d’image séparés permet d’ajuster le cadrage et le traitement de chacune.
+
+---
+
 ## Entrée 09 — Étape 9 : authentification Admin
 - **Date et jour** : J2 / 30 novembre 2026
 - **Outil** : Codex
@@ -338,7 +372,69 @@ La refonte des finitions visuelles est validée par l’utilisateur. Le portfoli
 **6. Vérification**
 `npm run lint`, le contrôle TypeScript et `git diff --check` passent. Le serveur local répond en HTTP 200. L’aperçu du site a été consulté à 390 px en mode sombre ; les captures claire et sombre ainsi que la navigation ont été contrôlées dans le navigateur intégré VS Code. Validation finale confirmée par l’utilisateur.
 
-**7. Commit lié** : `3d02b48` — style: affine l'ambiance visuelle du portfolio.
+**7. Commit lié** : `4b163df` — style: affine l'ambiance visuelle du portfolio.
+
+**8. Leçon retenue**
+À compléter après validation.
+
+---
+
+## Entrée 13 — Étape 11 : formulaire contact, CV et footer
+- **Date et jour** : J2 / 30 novembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : recevoir les demandes depuis un formulaire, déplacer les coordonnées dans le footer et télécharger le CV sans ouvrir une page séparée.
+
+**1. Prompt initial (CREATE)**
+Remplacer les liens de contact par un formulaire bilingue qui envoie un e-mail, déplacer e-mail/WhatsApp/CV au footer, forcer le téléchargement du PDF et passer le CTA principal sur fond jaune.
+
+**2. Résultat obtenu**
+Formulaire avec validation Zod côté client et serveur, honeypot, délai minimal, limitation côté serveur et messages génériques. Envoi via Resend à l’adresse du profil publié. Le footer affiche e-mail, WhatsApp et le lien de téléchargement du CV. Le CTA principal est jaune.
+
+**3. Problème rencontré**
+L’envoi réel nécessite `RESEND_API_KEY`, `RESEND_FROM_EMAIL` et une adresse d’expédition autorisée chez Resend ; ces secrets ne sont pas dans le dépôt.
+
+**4. Prompt amélioré**
+Configurer les deux variables Resend localement et dans le déploiement, puis envoyer un message de contrôle à l’adresse enregistrée dans le profil publié.
+
+**5. Résultat final**
+Le code est prêt ; le test d’envoi nécessite la configuration privée Resend.
+
+**6. Vérification**
+Lint, TypeScript, diff, affichage bilingue, soumission invalide, honeypot, délai, limite serveur, e-mail reçu et téléchargement du PDF à vérifier.
+
+**7. Commit lié** : à créer après validation.
+
+**8. Leçon retenue**
+Le formulaire public doit préserver l’adresse du destinataire côté serveur et ne jamais accepter un destinataire fourni par le navigateur.
+
+---
+
+## Entrée 11 — Étape 11 : module Profil
+- **Date et jour** : J2 / 30 novembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : gérer les informations du profil dans l’Admin et afficher les données publiées sur le site.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/11-module-profil.md`.
+
+**2. Résultat obtenu**
+Formulaire français avec champs FR | EN, coordonnées, publication, photo de profil et CV. L’action vérifie l’administrateur, valide avec Zod et contrôle le vrai format des fichiers avant l’envoi dans les buckets existants. Les remplacements de fichiers exigent une confirmation. Le site public utilise uniquement la lecture anonyme des profils publiés, avec repli de traduction vers le français.
+
+**3. Problème rencontré**
+Zod 4.6.7 a été ajouté comme dépendance directe après autorisation. Le mode hors ligne n’avait pas le paquet en cache ; l’installation autorisée depuis npm a réussi sans mettre à jour les autres dépendances. La vérification manuelle a ensuite révélé deux erreurs : le prérendu de `/admin/profil` rencontrait une valeur temporelle instable (Date.now), et l’envoi des fichiers dépassait la limite de 1 Mo des Server Actions.
+
+**4. Prompt amélioré**
+Ajouter une frontière Suspense et `connection()` aux pages Admin dynamiques, puis configurer la limite des Server Actions à 10 Mo pour autoriser l’envoi combiné de deux photos (2 Mo chacune) et d’un CV (5 Mo).
+
+**5. Résultat final**
+Frontière Suspense et rendu à la demande ajoutés aux pages du tableau de bord et du profil. Limite des Server Actions relevée à 10 Mo. Le redémarrage du serveur et la vérification manuelle de l’enregistrement restent à faire par l’utilisateur.
+
+**6. Vérification**
+ESLint, `npx tsc --noEmit` et `git diff --check` passent après les corrections. Redémarrer le serveur Next.js, puis vérifier `/admin/profil`, l’enregistrement et la publication avec des données réelles, la validation invalide, les uploads et le remplacement confirmé, puis le site en `/fr` et `/en`.
+
+**7. Commit lié** : à créer après validation manuelle.
 
 **8. Leçon retenue**
 À compléter après validation.

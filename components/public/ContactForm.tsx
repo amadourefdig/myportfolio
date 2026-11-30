@@ -1,0 +1,72 @@
+'use client'
+
+import { useActionState, useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { contactSchema } from '@/lib/validations/contact'
+import type { Locale, SiteMessages } from '@/lib/messages'
+import { sendContactMessage, type ContactActionState } from '@/app/[locale]/(public)/contact/actions'
+
+const initialState: ContactActionState = { status: 'idle', message: '' }
+const inputClassName = 'min-h-12 w-full rounded-xl border border-ink/20 bg-page px-4 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link'
+
+export function ContactForm({ locale, copy }: { locale: Locale; copy: SiteMessages['contact'] }) {
+  const [state, action, pending] = useActionState(sendContactMessage.bind(null, locale), initialState)
+  const [clientError, setClientError] = useState('')
+  const formRef = useRef<HTMLFormElement>(null)
+
+  const refreshStartTime = useCallback(() => {
+    const field = formRef.current?.elements.namedItem('startedAt')
+    if (field instanceof HTMLInputElement) field.value = String(Date.now())
+  }, [])
+
+  useEffect(() => {
+    refreshStartTime()
+  }, [refreshStartTime])
+
+  useEffect(() => {
+    if (state.status === 'success') {
+      formRef.current?.reset()
+      refreshStartTime()
+    }
+  }, [refreshStartTime, state.status])
+
+  function validateBeforeSubmit(event: FormEvent<HTMLFormElement>) {
+    const formData = new FormData(event.currentTarget)
+    if (!contactSchema.safeParse(Object.fromEntries(formData.entries())).success) {
+      event.preventDefault()
+      setClientError(copy.invalidMessage)
+      return
+    }
+    setClientError('')
+  }
+
+  return (
+    <form ref={formRef} action={action} onSubmit={validateBeforeSubmit} className="glass-surface grid gap-5 rounded-2xl p-6 md:p-8">
+      <input type="hidden" name="startedAt" defaultValue="" />
+      <div aria-hidden="true" className="absolute -left-[10000px] top-auto size-px overflow-hidden">
+        <label htmlFor="contact-website">Website</label>
+        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+      <label className="grid gap-2 font-medium" htmlFor="contact-name">
+        {copy.nameLabel}
+        <input id="contact-name" name="name" required maxLength={100} autoComplete="name" className={inputClassName} />
+      </label>
+      <label className="grid gap-2 font-medium" htmlFor="contact-email">
+        {copy.senderEmailLabel}
+        <input id="contact-email" name="email" type="email" required maxLength={254} autoComplete="email" className={inputClassName} />
+      </label>
+      <label className="grid gap-2 font-medium" htmlFor="contact-message">
+        {copy.messageLabel}
+        <textarea id="contact-message" name="message" required minLength={10} maxLength={5000} rows={6} className={`${inputClassName} py-3`} />
+      </label>
+      {clientError && <p role="alert" className="font-medium text-error">{clientError}</p>}
+      {state.message && (
+        <p role={state.status === 'error' ? 'alert' : 'status'} className={state.status === 'error' ? 'font-medium text-error' : 'font-medium text-success'}>
+          {state.message}
+        </p>
+      )}
+      <button type="submit" disabled={pending} className="inline-flex min-h-12 w-fit items-center justify-center rounded-xl bg-gold px-5 font-heading text-lg font-semibold text-ink transition-colors hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:cursor-not-allowed disabled:opacity-60">
+        {pending ? copy.sendingLabel : copy.submitLabel}
+      </button>
+    </form>
+  )
+}

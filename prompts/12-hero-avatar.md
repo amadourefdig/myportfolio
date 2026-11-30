@@ -1,0 +1,3 @@
+# Étape 11 — Nom et avatar dans le Hero
+
+Lis `REGLES_PROJET.md` et `REGLES_DESIGN.md`. Dans le Hero public, conserve la casse saisie pour le nom affiché. Le Hero et la section « À propos » doivent avoir des photos distinctes : ajoute un champ de téléversement Admin pour la photo du Hero. Garde l’effet noir et blanc de la photo « À propos ». Affiche l’image du Hero en couleur et en entier, sans couper la tête ; utilise l’initiale comme repli. Préserve les textes bilingues et le style du cadre. Prépare une proposition et une migration SQL ; ne touche pas à la base distante avant relecture de la proposition.

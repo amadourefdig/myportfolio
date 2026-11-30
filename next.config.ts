@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    serverActions: {
+      // Le profil accepte deux photos (2 Mo chacune) et un CV (5 Mo).
+      bodySizeLimit: '10mb',
+    },
+  },
   images: {
     remotePatterns: [
       {

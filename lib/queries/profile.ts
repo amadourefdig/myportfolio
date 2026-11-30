@@ -1,0 +1,43 @@
+import { cache } from 'react'
+import type { Locale } from '@/lib/messages'
+import { createPublicClient } from '@/lib/supabase/public'
+import type { LocalizedProfile, ProfileRecord } from '@/types/profile'
+
+export const getPublishedProfile = cache(async (locale: Locale): Promise<LocalizedProfile | null> => {
+  try {
+    const supabase = createPublicClient()
+    const { data, error } = await supabase
+      .from('profil')
+      .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url, photo_hero_url')
+      .eq('id', 1)
+      .eq('publie', true)
+      .maybeSingle()
+
+    let profile: ProfileRecord | null = data as unknown as ProfileRecord | null
+    if (error) {
+      const legacyResult = await supabase
+        .from('profil')
+        .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url')
+        .eq('id', 1)
+        .eq('publie', true)
+        .maybeSingle()
+      if (legacyResult.error) return null
+      profile = legacyResult.data as unknown as ProfileRecord | null
+    }
+
+    if (!profile) return null
+    return {
+      name: (locale === 'en' ? profile.nom_en : null) || profile.nom_fr || '',
+      title: (locale === 'en' ? profile.titre_en : null) || profile.titre_fr || '',
+      introduction: (locale === 'en' ? profile.accroche_en : null) || profile.accroche_fr || '',
+      about: (locale === 'en' ? profile.a_propos_en : null) || profile.a_propos_fr,
+      email: profile.email,
+      whatsapp: profile.whatsapp,
+      cvUrl: profile.url_cv,
+      photoUrl: profile.photo_url,
+      heroPhotoUrl: profile.photo_hero_url ?? null,
+    }
+  } catch {
+    return null
+  }
+})

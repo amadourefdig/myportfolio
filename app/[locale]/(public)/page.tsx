@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
@@ -31,12 +32,18 @@ export default async function HomePage({
 
   return (
     <main className="flex flex-1 flex-col">
-      <Hero locale={locale} copy={messages.hero} />
-      <AboutSection copy={messages.about} />
+      <Suspense fallback={<div className="min-h-screen bg-page" aria-hidden="true" />}>
+        <Hero locale={locale} copy={messages.hero} />
+      </Suspense>
+      <Suspense fallback={<div className="min-h-64 bg-surface" aria-hidden="true" />}>
+        <AboutSection locale={locale} copy={messages.about} />
+      </Suspense>
       <SkillsSection copy={messages.skills} />
       <ProjectsSection copy={messages.projects} />
       <ExperienceSection copy={messages.experience} />
-      <ContactSection copy={messages.contact} />
+      <Suspense fallback={<div className="min-h-64 bg-surface" aria-hidden="true" />}>
+        <ContactSection locale={locale} copy={messages.contact} />
+      </Suspense>
     </main>
   );
 }

@@ -10,6 +10,7 @@
   --pulart-blue: #2042e8;
   --pulart-cyan: #20c0e8;
   --pulart-gold: #e8a020;
+  --pulart-gold-text: #855900;
   --pulart-red: #fe0000;
   --pulart-red-hover: #d40000;
   --pulart-red-active: #b30000;
@@ -38,6 +39,7 @@
   --color-blue: var(--pulart-blue);
   --color-cyan: var(--pulart-cyan);
   --color-gold: var(--pulart-gold);
+  --color-gold-text: var(--pulart-gold-text);
   --color-accent: var(--pulart-red);
   --color-accent-hover: var(--pulart-red-hover);
   --color-accent-active: var(--pulart-red-active);
@@ -85,6 +87,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
   --pulart-foreground: var(--pulart-paper);
   --pulart-muted: var(--pulart-light-slate);
   --pulart-link: var(--pulart-cyan);
+  --pulart-gold-text: var(--pulart-gold);
   --pulart-on-link: var(--pulart-ink);
   --pulart-glass-border: rgba(255, 255, 255, 0.12);
 }

@@ -1,17 +1,18 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/shared/Container";
 import { buttonVariants } from "@/components/ui/Button";
 import type { Locale, SiteMessages } from "@/lib/messages";
-import { profileByLocale } from "@/lib/mock-data";
+import { getPublishedProfile } from "@/lib/queries/profile";
 
 interface HeroProps {
   locale: Locale;
   copy: SiteMessages["hero"];
 }
 
-export function Hero({ locale, copy }: HeroProps) {
-  const profile = profileByLocale[locale];
+export async function Hero({ locale, copy }: HeroProps) {
+  const profile = await getPublishedProfile(locale);
 
   return (
     <section
@@ -23,20 +24,20 @@ export function Hero({ locale, copy }: HeroProps) {
           <p className="mb-6 font-heading text-sm font-semibold uppercase tracking-micro-label text-link">
             {copy.eyebrow}
           </p>
-          <h1 id="hero-heading" className="max-w-prose break-words font-heading text-hero font-bold uppercase text-foreground">
-            {profile.name}
+          <h1 id="hero-heading" className="max-w-prose break-words font-heading text-hero font-bold text-foreground">
+            {profile?.name || copy.fallbackName}
           </h1>
-          <h2 className="mt-6 max-w-prose font-heading text-2xl font-semibold text-muted md:text-h3">
-            {profile.title}
+          <h2 className="mt-6 max-w-prose font-heading text-2xl font-semibold text-gold-text md:text-h3">
+            {profile?.title || copy.fallbackTitle}
           </h2>
           <p className="mt-6 max-w-prose text-base text-muted lg:text-lg">
-            {profile.introduction}
+            {profile?.introduction || copy.fallbackIntroduction}
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <Link
               href={`/${locale}#projects`}
-              className={buttonVariants({ variant: "primary" })}
+              className={buttonVariants({ variant: "cta" })}
             >
               {copy.projectsAction}
               <ArrowDownRight aria-hidden="true" className="size-5" />
@@ -60,16 +61,26 @@ export function Hero({ locale, copy }: HeroProps) {
 
         <div
           className="glass-surface hero-reveal hero-reveal--panel relative z-10 mx-auto flex aspect-square w-full max-w-md items-center justify-center rounded-3xl"
-          aria-hidden="true"
         >
-          <div className="absolute inset-6 rounded-2xl border border-foreground/10" />
-          <span className="relative font-heading text-hero font-bold text-foreground">
-            P<span className="text-link">.</span>
-          </span>
-          <span className="absolute bottom-10 left-10 font-heading text-sm font-semibold uppercase tracking-micro-label text-muted">
+          {profile?.heroPhotoUrl ? (
+            <Image
+              src={profile.heroPhotoUrl}
+              alt={profile.name ? `${profile.name} · ${copy.brandLabel}` : copy.brandLabel}
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 90vw"
+              className="rounded-3xl object-contain p-5"
+            />
+          ) : (
+            <span aria-hidden="true" className="relative font-heading text-hero font-bold text-foreground">
+              P<span className="text-link">.</span>
+            </span>
+          )}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-6 z-10 rounded-2xl border border-white/30" />
+          <span className="absolute bottom-10 left-10 z-20 rounded-full border border-white/20 bg-page/75 px-4 py-2 font-heading text-sm font-semibold uppercase tracking-micro-label text-foreground backdrop-blur-md">
             {copy.brandLabel}
           </span>
-          <span className="absolute right-10 top-10 size-3 rounded-full bg-gold" />
+          <span aria-hidden="true" className="absolute right-10 top-10 z-20 size-3 rounded-full bg-gold ring-4 ring-page/30" />
         </div>
       </Container>
     </section>
