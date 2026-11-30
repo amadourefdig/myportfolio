@@ -17,6 +17,11 @@
   --pulart-success: #177a35;
   --pulart-dark-surface: #171d3d;
   --pulart-light-slate: #b4bbd6;
+  --pulart-glass-border: rgba(15, 21, 48, 0.1);
+  --pulart-header-glass-opacity: 84%;
+  --pulart-glass-opacity: 88%;
+  --pulart-glass-blur: 16px;
+  --pulart-hero-blur: 48px;
   --pulart-page: var(--pulart-mist);
   --pulart-surface: var(--pulart-paper);
   --pulart-foreground: var(--pulart-ink);
@@ -81,10 +86,80 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
   --pulart-muted: var(--pulart-light-slate);
   --pulart-link: var(--pulart-cyan);
   --pulart-on-link: var(--pulart-ink);
+  --pulart-glass-border: rgba(255, 255, 255, 0.12);
 }
 .dark :focus-visible { outline-color: var(--pulart-cyan); }
 .dark .site-header :focus-visible,
 .dark .site-footer :focus-visible { outline-color: var(--pulart-cyan); }
+
+.site-header {
+  background-color: var(--pulart-page);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background-color: color-mix(
+      in srgb,
+      var(--pulart-page) var(--pulart-header-glass-opacity),
+      transparent
+    );
+  }
+}
+
+.glass-surface {
+  border: 1px solid var(--pulart-glass-border);
+  background-color: var(--pulart-surface);
+  background-color: color-mix(
+    in srgb,
+    var(--pulart-surface) var(--pulart-glass-opacity),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--pulart-glass-blur));
+  backdrop-filter: blur(var(--pulart-glass-blur));
+}
+
+.hero-atmosphere::before {
+  position: absolute;
+  top: 8%;
+  right: -8%;
+  width: 70%;
+  height: 84%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--pulart-blue) 8%, transparent),
+    color-mix(in srgb, var(--pulart-cyan) 8%, transparent)
+  );
+  content: "";
+  filter: blur(var(--pulart-hero-blur));
+  pointer-events: none;
+}
+
+.hero-reveal {
+  animation: pulart-fade-rise 600ms ease-out both;
+}
+
+.hero-reveal--panel {
+  animation-delay: 120ms;
+}
+
+@keyframes pulart-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal {
+    animation: none;
+  }
+}
 
 .signature-line {
   display: flex;

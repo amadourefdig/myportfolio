@@ -8,7 +8,7 @@ export function ProjectsSection({ copy }: { copy: SiteMessages["projects"] }) {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="bg-paper py-16 text-foreground dark:bg-page lg:py-24"
+      className="scroll-mt-24 bg-surface py-16 text-foreground lg:py-24"
     >
       <Container className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
         <SectionHeading id="projects-heading" eyebrow={copy.eyebrow} heading={copy.heading} />

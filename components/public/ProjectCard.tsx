@@ -36,7 +36,7 @@ export function ProjectCard({
 }: ProjectCardProps) {
   return (
     <Card>
-      <div className="relative aspect-video overflow-hidden bg-mist">
+      <div className="relative aspect-video overflow-hidden bg-surface">
         <Image
           src={image.src}
           alt={image.alt}

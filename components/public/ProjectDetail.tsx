@@ -64,7 +64,7 @@ export function ProjectDetail({ copy, locale, project }: ProjectDetailProps) {
               </div>
             </section>
 
-            <aside className="rounded-2xl border border-foreground/10 bg-surface p-6 md:p-8">
+            <aside className="glass-surface rounded-2xl p-6 md:p-8">
               <h2 className="font-heading text-xl font-semibold text-foreground">
                 {copy.technologiesHeading}
               </h2>

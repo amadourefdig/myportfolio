@@ -2,8 +2,12 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
+
+const subscribeToMount = () => () => {};
+const getClientMountSnapshot = () => true;
+const getServerMountSnapshot = () => false;
 
 interface ThemeToggleProps {
   darkLabel: string;
@@ -12,18 +16,18 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ darkLabel, lightLabel }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useSyncExternalStore(
+    subscribeToMount,
+    getClientMountSnapshot,
+    getServerMountSnapshot,
+  );
   const isDark = resolvedTheme === "dark";
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   return (
     <Button
       type="button"
       variant="secondary"
-      className="min-h-11 min-w-11 rounded-full border-gold bg-gold px-3 text-ink hover:bg-cyan hover:text-ink"
+      className="min-h-11 min-w-11 rounded-full border-ink bg-gold px-3 text-ink hover:bg-cyan hover:text-ink"
       aria-label={isMounted && isDark ? lightLabel : darkLabel}
       aria-pressed={isMounted && isDark}
       onClick={() => setTheme(isDark ? "light" : "dark")}

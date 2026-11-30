@@ -49,6 +49,10 @@
 - Dégradés : légers, uniquement de #2042E8 vers #20C0E8 (teintes voisines).
   #E8A020 n'entre jamais dans un dégradé (mélangé au bleu ou au cyan, il donne
   un gris terne).
+- Dégradés décoratifs : discrets, localisés au Hero ou à de petits accents ;
+  jamais comme grande surface colorée ni derrière du texte sans contraste
+  vérifié. Les deux teintes peuvent être mélangées au transparent pour réduire
+  leur intensité ; ne pas ajouter de troisième couleur au dégradé.
 - #E8A020 et #20C0E8 ont presque la même luminosité (contraste d'environ 1:1) :
   jamais l'un sur l'autre (texte, icône, pastille, fond ou bordure en contact
   direct). Toujours séparés par un neutre (Encre, Brume ou blanc).
@@ -110,7 +114,15 @@
   page adaptés à ces surfaces ; sections intermédiaires en alternance Brume et
   blanc.
 - Mode sombre : page, Hero, en-tête et pied de page en Encre (#0F1530), cartes
-  et surfaces en Surface sombre (#171D3D).
+  et surfaces en Surface sombre (#171D3D) ; les sections alternent entre ces
+  deux niveaux pour conserver une hiérarchie sans contraste agressif.
+- Utiliser les tokens sémantiques page, surface, foreground, muted et link pour
+  appliquer la même hiérarchie aux deux thèmes.
+- Glassmorphism : réservé à la navigation et à quelques panneaux ou cartes ;
+  utiliser le composant utilitaire `.glass-surface` : surface neutre légèrement
+  translucide, flou léger et bordure discrète. Le contenu reste lisible sans
+  dépendre du flou ; la surface conserve un fond opaque de repli si le navigateur
+  ne prend pas en charge `backdrop-filter`.
 
 ## 5. Composants
 - Bouton principal : fond #fe0000, texte blanc en gras 18 px, hauteur 48 px,
@@ -124,13 +136,13 @@
 - Tous les boutons : zone cliquable minimale 44 × 44 px.
 - Focus (tous les éléments interactifs) : anneau 2 px #2042E8 (sur fond
   Encre : #20C0E8), décalé de 2 px.
-- Cartes de projet : fond blanc, coins arrondis 16 px, ombre douce
+- Cartes de projet : `.glass-surface`, coins arrondis 16 px, ombre douce
   (0 4px 16px rgba(15,21,48,0.08)). Structure : image 16:9, numéro « N°01 »,
   titre (H3), description limitée à 2 lignes, pastilles de technologies
   (fond #F6F7FB, texte #0F1530), liens « Démo » et « Code ». Survol : ombre
   plus marquée et montée de 4 px.
-- Fenêtre (style bureau) : fond blanc, bordure 1 px #0F1530 à 10 % d'opacité,
-  coins arrondis 12 px, ombre douce. Barre de titre fond #F6F7FB avec 3
+- Fenêtre (style bureau) : `.glass-surface`, coins arrondis 12 px et ombre douce.
+  Barre de titre fond #F6F7FB avec 3
   pastilles décoratives de 12 px espacées de 8 px (#fe0000, #E8A020, #20C0E8,
   aria-hidden)
   et titre centré en petites capitales 14 px. Onglets avec le composant
@@ -143,10 +155,11 @@
   12 px. Étiquette au-dessus du champ (14 px, graisse 500, #0F1530).
   Erreur : bordure et message en #B00020 sous le champ, avec icône ; jamais
   la couleur seule. Messages sans détail technique.
-- Navigation : barre fixe en haut, fond Encre à 80 % d'opacité avec flou
-  d'arrière-plan, texte blanc, logo Pulart, liens en pastilles arrondies,
-  sélecteur de langue FR | EN, bouton de bascule clair/sombre (icônes Lucide
-  Sun et Moon, libellé accessible) et bouton « Me contacter ». Sur mobile :
+- Navigation : barre fixe en haut, surface translucide adaptée au thème,
+  flou léger avec fond opaque de repli, logo Pulart, liens en pastilles
+  arrondies, sélecteur FR | EN et bouton de bascule clair/sombre (icônes
+  Lucide Sun et Moon, libellé accessible). Aucun bouton d'action Contact dans
+  la barre ; le lien de section Contact reste dans la navigation. Sur mobile :
   bouton menu qui ouvre un panneau plein écran, fermeture par la touche Échap.
 - Pied de page : fond #0F1530, texte blanc, liens sociaux, e-mail, © année.
 
@@ -172,10 +185,16 @@
 - Boucles : durée de cycle ≥ 6 s, uniquement sur des éléments décoratifs
   (jamais sur du texte), 3 maximum visibles en même temps, en pause hors écran
 - Durées : 300 ms pour les interactions ; 600 ms maximum pour les entrées
+- Les animations d'entrée utilisent seulement l'opacité et la transformation ;
+  respecter `prefers-reduced-motion` en supprimant le mouvement.
+- Le Hero utilise un fondu avec une montée douce, une seule fois au chargement.
+  Les cartes et commandes gardent des effets de survol sobres.
+- Les déplacements au survol des cartes et le rétrécissement des boutons sont
+  désactivés avec `prefers-reduced-motion`.
 - Interdits : curseur personnalisé, parallaxe lourde, son automatique,
   bibliothèque 3D ou WebGL, animation qui bouge le texte en cours de lecture
-- Respect de la préférence « réduire les animations » : toutes les animations
-  sont désactivées (fondu simple seulement)
+- Respect de la préférence « réduire les animations » : supprimer les
+  mouvements et transitions non essentiels ; seul un fondu simple peut rester.
 - Performance : animer uniquement transform et opacity ; aucune animation
   ne doit faire baisser le score Lighthouse sous 90
 
@@ -243,6 +262,8 @@ L'IA n'a PAS le droit de :
 - Ajouter une animation hors des limites de la section 7, un curseur
   personnalisé, de la parallaxe, un son automatique ou une boucle sur du texte.
 - Ignorer la préférence « réduire les animations ».
+- Ajouter un flou ou une transparence qui rend le texte illisible ; en cas de
+  repli sans flou, conserver une surface opaque de la palette.
 
 ### Contenu et accessibilité
 - Inventer du contenu : photos, noms, chiffres ou projets qui ne sont pas à moi.

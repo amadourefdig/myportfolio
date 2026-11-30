@@ -17,6 +17,7 @@
 | 07 | J1 | 7 | Détail projet et page 404 | À vérifier | — |
 | 08 | J2 | 8 | Schéma Supabase initial | Appliqué, historique CLI réconcilié | — |
 | 09 | J2 | 9 | Authentification et protection Admin | Validé | feat: sécurise l'accès à l'administration |
+| 10 | J2 | 10 | Finitions visuelles : dégradés, verre et mouvement | Validé | 3d02b48 |
 
 ---
 
@@ -310,3 +311,34 @@ Validation manuelle confirmée par l’utilisateur. `git diff --check` sans erre
 
 **8. Leçon retenue**
 Les accès se testent dans l’application avec le compte administrateur Supabase créé séparément ; les identifiants ne sont pas codés dans le projet.
+
+---
+
+## Entrée 10 — Étape 10 : finitions visuelles
+- **Date et jour** : J2 / 30 novembre 2026
+- **Outil** : Codex
+- **Statut** : Validé
+- **Objectif** : intégrer des dégradés subtils, des animations douces et un peu de glassmorphism dans le site.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/10-finitions-design.md`.
+
+**2. Résultat obtenu**
+Le Hero reçoit un halo bleu-cyan discret et une apparition en fondu avec une montée douce. La navigation, les cartes, les états provisoires des sections et le panneau latéral du détail projet utilisent une surface vitrée neutre avec fond de repli. Les sections emploient les tokens de surface communs aux deux thèmes.
+
+**3. Problème rencontré**
+Aucune dépendance ajoutée. Les préférences de mouvement réduit sont respectées pour l’animation du Hero, le déplacement des cartes et le rétrécissement des boutons.
+
+**4. Prompt amélioré**
+À compléter selon les retours de relecture.
+
+**5. Résultat final**
+La refonte des finitions visuelles est validée par l’utilisateur. Le portfolio conserve une direction cohérente dans les deux thèmes et reste prêt pour le futur module de profil.
+
+**6. Vérification**
+`npm run lint`, le contrôle TypeScript et `git diff --check` passent. Le serveur local répond en HTTP 200. L’aperçu du site a été consulté à 390 px en mode sombre ; les captures claire et sombre ainsi que la navigation ont été contrôlées dans le navigateur intégré VS Code. Validation finale confirmée par l’utilisateur.
+
+**7. Commit lié** : `3d02b48` — style: affine l'ambiance visuelle du portfolio.
+
+**8. Leçon retenue**
+À compléter après validation.

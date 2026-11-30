@@ -3,12 +3,11 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { buttonVariants, Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/shared/Container";
 import { LanguageSwitcher } from "@/components/public/LanguageSwitcher";
 import { ThemeToggle } from "@/components/public/ThemeToggle";
 import type { Locale, SiteMessages } from "@/lib/messages";
-import { cn } from "@/lib/utils";
 
 interface SiteHeaderProps {
   locale: Locale;
@@ -54,7 +53,7 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
   }
 
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 bg-page/80 text-foreground backdrop-blur-md">
+    <header className="site-header fixed inset-x-0 top-0 z-50 bg-page text-foreground backdrop-blur-md">
       <div className="border-b border-foreground/10">
         <Container className="flex h-20 items-center justify-between gap-4">
           <Link
@@ -79,12 +78,6 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
           <div className="hidden items-center gap-2 lg:flex">
             <LanguageSwitcher locale={locale} label={copy.languageLabel} />
             <ThemeToggle darkLabel={copy.themeToDark} lightLabel={copy.themeToLight} />
-            <Link
-              href={`/${locale}#contact`}
-              className={buttonVariants({ variant: "primary" })}
-            >
-              {copy.contactAction}
-            </Link>
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
@@ -134,13 +127,6 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
               {link.label}
             </Link>
           ))}
-          <Link
-            href={`/${locale}#contact`}
-            className={cn(buttonVariants({ variant: "primary" }), "mt-4 w-full")}
-            onClick={closeMenu}
-          >
-            {copy.contactAction}
-          </Link>
         </nav>
       ) : null}
     </header>

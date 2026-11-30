@@ -16,10 +16,10 @@ export function Hero({ locale, copy }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex items-center overflow-hidden bg-page pb-16 pt-36 text-foreground lg:pb-24 lg:pt-44"
+      className="hero-atmosphere relative flex items-center overflow-hidden bg-page pb-16 pt-36 text-foreground lg:pb-24 lg:pt-44"
     >
       <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-        <div className="relative z-10">
+        <div className="hero-reveal relative z-10">
           <p className="mb-6 font-heading text-sm font-semibold uppercase tracking-micro-label text-link">
             {copy.eyebrow}
           </p>
@@ -59,7 +59,7 @@ export function Hero({ locale, copy }: HeroProps) {
         </div>
 
         <div
-          className="relative mx-auto flex aspect-square w-full max-w-md items-center justify-center rounded-3xl border border-foreground/10 bg-surface"
+          className="glass-surface hero-reveal hero-reveal--panel relative z-10 mx-auto flex aspect-square w-full max-w-md items-center justify-center rounded-3xl"
           aria-hidden="true"
         >
           <div className="absolute inset-6 rounded-2xl border border-foreground/10" />

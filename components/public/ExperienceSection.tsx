@@ -8,7 +8,7 @@ export function ExperienceSection({ copy }: { copy: SiteMessages["experience"] }
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="bg-page py-16 text-foreground lg:py-24"
+      className="scroll-mt-24 bg-page py-16 text-foreground lg:py-24"
     >
       <Container className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
         <SectionHeading id="experience-heading" eyebrow={copy.eyebrow} heading={copy.heading} />
