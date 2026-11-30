@@ -500,3 +500,34 @@ ESLint, `npx tsc --noEmit` et `git diff --check` passent après les corrections.
 
 **8. Leçon retenue**
 À compléter après validation.
+
+---
+
+## Entrée 16 — Étape 14 : Galerie et progression de lecture
+- **Date et jour** : J2 / 30 novembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : présenter les créations publiées autour de l’avatar dans une Galerie, juste avant Contact, et visualiser le défilement avec une barre dégradée.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/16-galerie-et-progression.md`.
+
+**2. Résultat obtenu**
+Galerie bilingue alimentée par les projets publiés, avec les cartes qui tournent en boucle autour d’une photo centrale sans cadre. Le profil Admin propose une photo dédiée à la Galerie. Ajout du lien de navigation et de la barre de progression bleu-cyan sur les pages publiques.
+
+**3. Problème rencontré**
+La règle de design déconseillait les cartes en éventail ; l’utilisateur a confirmé explicitement une exception. L’observation directe de la référence a permis de constater la rotation automatique. L’ajout d’une photo indépendante à la Galerie requiert une colonne à faire relire avant application.
+
+**4. Prompt amélioré**
+À compléter après vérification manuelle des projets publiés et du rendu responsive.
+
+**5. Résultat final**
+À vérifier dans le navigateur en FR/EN, en thème clair/sombre et sur mobile/ordinateur.
+
+**6. Vérification**
+Lint, TypeScript et `git diff --check` passent. Le rendu animé et la position avant Contact ont été observés en local. Reste à relire puis appliquer la migration, choisir une photo dans l’Admin et vérifier FR/EN, clair/sombre et mobile/ordinateur.
+
+**7. Commit lié** : commit séparé `feat: ajoute la galerie animée` sur `main`.
+
+**8. Leçon retenue**
+La galerie réutilise les projets et photos déjà administrables, sans inventer de contenu ni ajouter de table.

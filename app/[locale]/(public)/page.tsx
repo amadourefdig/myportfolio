@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
 import { Hero } from "@/components/public/Hero";
+import { GallerySection } from "@/components/public/GallerySection";
 import { AboutSection } from "@/components/public/AboutSection";
 import { SkillsSection } from "@/components/public/SkillsSection";
 import { ProjectsSection } from "@/components/public/ProjectsSection";
@@ -41,6 +42,7 @@ export default async function HomePage({
       <SkillsSection locale={locale} copy={messages.skills} />
       <ProjectsSection locale={locale} copy={messages.projects} />
       <ExperienceSection copy={messages.experience} />
+      <GallerySection locale={locale} copy={messages.gallery} />
       <Suspense fallback={<div className="min-h-64 bg-surface" aria-hidden="true" />}>
         <ContactSection locale={locale} copy={messages.contact} />
       </Suspense>

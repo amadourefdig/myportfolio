@@ -75,14 +75,20 @@ export async function saveProfile(
 
   if (currentError) return failure('Impossible de charger le profil. Réessaie plus tard.')
   const current = currentData as unknown as ProfileRecord | null
-  const { photo, heroPhoto, cv } = parsed.data
+  const { photo, heroPhoto, galleryPhoto, cv } = parsed.data
   const { error: heroColumnError } = await supabase.from('profil').select('photo_hero_url').eq('id', 1).maybeSingle()
   const heroColumnAvailable = !heroColumnError
   if (heroPhoto && !heroColumnAvailable) {
     return failure('La base doit d’abord recevoir la migration de la photo du Hero.', { heroPhoto: 'Migration de la base requise.' })
   }
+  const { error: galleryColumnError } = await supabase.from('profil').select('photo_galerie_url').eq('id', 1).maybeSingle()
+  const galleryColumnAvailable = !galleryColumnError
+  if (galleryPhoto && !galleryColumnAvailable) {
+    return failure('La base doit d’abord recevoir la migration de la photo de la Galerie.', { galleryPhoto: 'Migration de la base requise.' })
+  }
   const replacePhotoConfirmed = formData.get('confirmPhotoReplacement') === 'on'
   const replaceHeroPhotoConfirmed = formData.get('confirmHeroPhotoReplacement') === 'on'
+  const replaceGalleryPhotoConfirmed = formData.get('confirmGalleryPhotoReplacement') === 'on'
   const replaceCvConfirmed = formData.get('confirmCvReplacement') === 'on'
 
   if (photo && current?.photo_url && !replacePhotoConfirmed) {
@@ -91,15 +97,18 @@ export async function saveProfile(
   if (heroPhoto && current?.photo_hero_url && !replaceHeroPhotoConfirmed) {
     return failure('Confirme le remplacement de la photo du Hero.', { heroPhoto: 'Confirmation requise.' })
   }
+  if (galleryPhoto && current?.photo_galerie_url && !replaceGalleryPhotoConfirmed) {
+    return failure('Confirme le remplacement de la photo centrale de la Galerie.', { galleryPhoto: 'Confirmation requise.' })
+  }
   if (cv && current?.url_cv && !replaceCvConfirmed) {
     return failure('Confirme le remplacement du CV actuel.', { cv: 'Confirmation requise.' })
   }
 
   try {
-    for (const file of [photo, heroPhoto, cv]) {
+    for (const file of [photo, heroPhoto, galleryPhoto, cv]) {
       if (file && !(await validFileSignature(file))) {
         return failure('Le contenu du fichier ne correspond pas à son format.', {
-          [file === photo ? 'photo' : file === heroPhoto ? 'heroPhoto' : 'cv']: 'Fichier invalide.',
+          [file === photo ? 'photo' : file === heroPhoto ? 'heroPhoto' : file === galleryPhoto ? 'galleryPhoto' : 'cv']: 'Fichier invalide.',
         })
       }
     }
@@ -110,6 +119,7 @@ export async function saveProfile(
   const uploadedFiles: Array<{ bucket: 'images' | 'cv'; path: string }> = []
   let photoUrl = current?.photo_url ?? null
   let heroPhotoUrl = current?.photo_hero_url ?? null
+  let galleryPhotoUrl = current?.photo_galerie_url ?? null
   let cvUrl = current?.url_cv ?? null
 
   async function uploadFile(file: File, bucket: 'images' | 'cv') {
@@ -132,6 +142,7 @@ export async function saveProfile(
   try {
     if (photo) photoUrl = await uploadFile(photo, 'images')
     if (heroPhoto) heroPhotoUrl = await uploadFile(heroPhoto, 'images')
+    if (galleryPhoto) galleryPhotoUrl = await uploadFile(galleryPhoto, 'images')
     if (cv) cvUrl = await uploadFile(cv, 'cv')
 
     const profileUpdate = {
@@ -150,6 +161,7 @@ export async function saveProfile(
       photo_url: photoUrl,
       url_cv: cvUrl,
       ...(heroColumnAvailable ? { photo_hero_url: heroPhotoUrl } : {}),
+      ...(galleryColumnAvailable ? { photo_galerie_url: galleryPhotoUrl } : {}),
     }
     const { error } = await supabase.from('profil').upsert(profileUpdate, { onConflict: 'id' })
 
@@ -165,6 +177,9 @@ export async function saveProfile(
       : null,
     heroPhoto && current?.photo_hero_url && replaceHeroPhotoConfirmed
       ? { bucket: 'images' as const, path: getStoragePath(current.photo_hero_url, 'images') }
+      : null,
+    galleryPhoto && current?.photo_galerie_url && replaceGalleryPhotoConfirmed
+      ? { bucket: 'images' as const, path: getStoragePath(current.photo_galerie_url, 'images') }
       : null,
     cv && current?.url_cv && replaceCvConfirmed
       ? { bucket: 'cv' as const, path: getStoragePath(current.url_cv, 'cv') }

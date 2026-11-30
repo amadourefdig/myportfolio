@@ -28,6 +28,7 @@ export const profileSchema = z.object({
   publish: z.preprocess((value) => value === 'on', z.boolean()),
   photo: optionalFile(2 * 1024 * 1024, ['image/jpeg', 'image/png', 'image/webp']),
   heroPhoto: optionalFile(2 * 1024 * 1024, ['image/jpeg', 'image/png', 'image/webp']),
+  galleryPhoto: optionalFile(2 * 1024 * 1024, ['image/jpeg', 'image/png', 'image/webp']),
   cv: optionalFile(5 * 1024 * 1024, ['application/pdf']),
 })
 
@@ -43,7 +44,7 @@ export function profileFieldErrorsFromZod(error: z.ZodError): ProfileFieldErrors
   const allowedFields = new Set<ProfileFieldName>([
     'nameFr', 'nameEn', 'titleFr', 'titleEn', 'introductionFr',
     'introductionEn', 'aboutFr', 'aboutEn', 'email', 'whatsapp',
-    'publish', 'photo', 'heroPhoto', 'cv',
+    'publish', 'photo', 'heroPhoto', 'galleryPhoto', 'cv',
   ])
   const fieldErrors: ProfileFieldErrors = {}
 

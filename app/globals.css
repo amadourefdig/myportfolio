@@ -180,3 +180,146 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
 .signature-segment--blue { border-color: var(--pulart-blue); }
 .signature-segment--gold { border-color: var(--pulart-gold); }
 .dark .signature-segment--blue { border-color: var(--pulart-cyan); }
+
+.scroll-progress-track {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 4px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--pulart-blue), var(--pulart-cyan));
+}
+
+.gallery-orbit {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.gallery-avatar {
+  position: relative;
+  display: grid;
+  width: min(64vw, 12rem);
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.gallery-card-rotator {
+  display: flex;
+  width: max-content;
+  margin-top: 24px;
+  animation: gallery-marquee 48s linear infinite;
+}
+
+.gallery-orbit-cards {
+  display: flex;
+  width: max-content;
+  flex: 0 0 auto;
+  gap: 16px;
+  padding-right: 16px;
+  list-style: none;
+}
+
+.gallery-orbit-item {
+  width: 10rem;
+  flex: 0 0 auto;
+}
+
+.gallery-card {
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .gallery-orbit {
+    width: calc(var(--gallery-radius) * 2 + 14rem);
+    height: calc(var(--gallery-radius) * 2 + 14rem);
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  .gallery-avatar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 16rem;
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .gallery-card-rotator {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    animation-name: gallery-orbit-spin;
+  }
+
+  .gallery-orbit-cards {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+  }
+
+  .gallery-orbit-cards--clone {
+    display: none;
+  }
+
+  .gallery-orbit-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14rem;
+    height: auto;
+    translate: -50% -50%;
+    transform: rotate(var(--gallery-angle)) translateY(calc(-1 * var(--gallery-radius))) rotate(calc(-1 * var(--gallery-angle)));
+  }
+
+  .gallery-card-face {
+    animation: gallery-face-counter-spin 48s linear infinite;
+  }
+}
+
+.gallery-orbit:not(.gallery-orbit--visible) .gallery-card-rotator,
+.gallery-orbit:hover .gallery-card-rotator,
+.gallery-orbit:focus-within .gallery-card-rotator {
+  animation-play-state: paused;
+}
+
+@keyframes gallery-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes gallery-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gallery-face-counter-spin {
+  to { transform: rotate(-360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card-rotator,
+  .gallery-card-face,
+  .gallery-card { animation: none; transition: none; }
+
+  .gallery-orbit {
+    overflow-x: auto;
+    scrollbar-color: var(--pulart-link) var(--pulart-surface);
+  }
+}

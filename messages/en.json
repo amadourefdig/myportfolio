@@ -2,6 +2,7 @@
   "navigation": {
     "mainLabel": "Main navigation",
     "about": "About",
+    "gallery": "Gallery",
     "skills": "Skills",
     "projects": "Projects",
     "experience": "Experience",
@@ -11,7 +12,8 @@
     "themeToDark": "Enable dark mode",
     "themeToLight": "Enable light mode",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "scrollProgressLabel": "Page scroll progress"
   },
   "hero": {
     "eyebrow": "Personal portfolio",
@@ -26,6 +28,13 @@
     "eyebrow": "About",
     "heading": "My background and approach",
     "emptyState": "The introduction will be available soon."
+  },
+  "gallery": {
+    "eyebrow": "Gallery",
+    "heading": "My creations, around my point of view",
+    "emptyState": "Published creations from the Admin area will appear here.",
+    "projectLabel": "Published creations",
+    "avatarAlt": "My portrait at the center of the gallery"
   },
   "skills": {
     "eyebrow": "Skills",

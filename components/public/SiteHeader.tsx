@@ -14,7 +14,7 @@ interface SiteHeaderProps {
   copy: SiteMessages["navigation"];
 }
 
-const sectionIds = ["about", "skills", "projects", "experience", "contact"] as const;
+const sectionIds = ["gallery", "about", "skills", "projects", "experience", "contact"] as const;
 
 export function SiteHeader({ locale, copy }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -23,6 +23,7 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
 
   const links = [
+    { id: "gallery", href: `/${locale}#gallery`, label: copy.gallery },
     { id: "about", href: `/${locale}#about`, label: copy.about },
     { id: "skills", href: `/${locale}#skills`, label: copy.skills },
     { id: "projects", href: `/${locale}#projects`, label: copy.projects },

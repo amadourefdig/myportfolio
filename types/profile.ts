@@ -14,6 +14,7 @@ export interface ProfileRecord {
   url_cv: string | null;
   photo_url: string | null;
   photo_hero_url: string | null;
+  photo_galerie_url: string | null;
 }
 
 export interface LocalizedProfile {
@@ -26,4 +27,5 @@ export interface LocalizedProfile {
   cvUrl: string | null;
   photoUrl: string | null;
   heroPhotoUrl: string | null;
+  galleryPhotoUrl: string | null;
 }
