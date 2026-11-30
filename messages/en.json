@@ -35,7 +35,10 @@
   "projects": {
     "eyebrow": "Projects",
     "heading": "Selected projects",
-    "emptyState": "Projects published in the Admin area will appear here."
+      "emptyState": "Projects published in the Admin area will appear here.",
+      "openProject": "View project",
+      "demoLabel": "Demo",
+      "codeLabel": "Code"
   },
   "experience": {
     "eyebrow": "Background",

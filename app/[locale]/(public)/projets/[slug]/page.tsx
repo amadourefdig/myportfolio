@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import fr from "@/messages/fr.json";
 import en from "@/messages/en.json";
 import { ProjectDetail } from "@/components/public/ProjectDetail";
-import { projectsByLocale } from "@/lib/mock-data";
+import { getPublishedProject } from "@/lib/project-queries";
 import type { Locale } from "@/lib/messages";
 
 export const instant = false;
@@ -20,11 +20,7 @@ async function ProjectPageContent({ params }: ProjectPageProps) {
   }
 
   const locale: Locale = routeLocale;
-  const project =
-    projectsByLocale[locale].find((item) => item.slug === slug) ??
-    (locale === "en"
-      ? projectsByLocale.fr.find((item) => item.slug === slug)
-      : undefined);
+  const project = await getPublishedProject(locale, slug);
 
   if (!project) {
     notFound();

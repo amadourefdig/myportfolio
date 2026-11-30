@@ -161,7 +161,9 @@
 - Navigation : barre fixe en haut, surface translucide adaptée au thème,
   flou léger avec fond opaque de repli, logo Pulart, liens en pastilles
   arrondies, sélecteur FR | EN et bouton de bascule clair/sombre (icônes
-  Lucide Sun et Moon, libellé accessible). Aucun bouton d'action Contact dans
+  Lucide Sun et Moon, libellé accessible). Le lien de section actif et l’onglet
+  Admin actif utilisent le token `link` avec un fond `link/10`, dans les deux
+  thèmes, et exposent leur état à l’accessibilité. Aucun bouton d'action Contact dans
   la barre ; le lien de section Contact reste dans la navigation. Sur mobile :
   bouton menu qui ouvre un panneau plein écran, fermeture par la touche Échap.
 - Pied de page : fond #0F1530, texte blanc, liens sociaux, e-mail, © année.

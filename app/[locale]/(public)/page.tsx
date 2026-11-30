@@ -39,7 +39,7 @@ export default async function HomePage({
         <AboutSection locale={locale} copy={messages.about} />
       </Suspense>
       <SkillsSection copy={messages.skills} />
-      <ProjectsSection copy={messages.projects} />
+      <ProjectsSection locale={locale} copy={messages.projects} />
       <ExperienceSection copy={messages.experience} />
       <Suspense fallback={<div className="min-h-64 bg-surface" aria-hidden="true" />}>
         <ContactSection locale={locale} copy={messages.contact} />

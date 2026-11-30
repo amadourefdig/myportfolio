@@ -286,6 +286,37 @@ L’éditeur SQL a confirmé « Success. No rows returned ». Une requête de co
 
 ---
 
+## Entrée 14 — Étape 12 : module Projets
+- **Date et jour** : J2 / 30 novembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : créer, modifier, trier, publier, masquer et supprimer les projets depuis l’Admin, puis les afficher en français et en anglais sur le portfolio.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/14-module-projets.md`.
+
+**2. Résultat obtenu**
+Module Admin bilingue appuyé sur la table existante, validation Zod côté client et serveur, upload image contrôlé, confirmation des remplacements et suppressions. Les listes et détails publics lisent maintenant les projets publiés depuis Supabase.
+
+**3. Problème rencontré**
+Une règle ESLint `prefer-const` a été corrigée pendant la vérification.
+
+**4. Prompt amélioré**
+À compléter après vérification manuelle dans l’Admin et sur les pages publiques.
+
+**5. Résultat final**
+À vérifier : créer un projet masqué, le publier avec ses traductions, modifier l’ordre et l’image, le masquer, puis le supprimer.
+
+**6. Vérification**
+`npm run lint`, `npx tsc --noEmit` et `git diff --check` passent. Reste à vérifier les opérations avec Supabase, les traductions FR/EN et les détails de projet dans le navigateur.
+
+**7. Commit lié** : à créer après validation manuelle.
+
+**8. Leçon retenue**
+À compléter après validation.
+
+---
+
 ## Entrée 12 — Étape 11 : casse du nom et photos du Hero / À propos
 - **Date et jour** : J2 / 30 novembre 2026
 - **Outil** : Codex

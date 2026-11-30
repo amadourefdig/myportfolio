@@ -14,18 +14,51 @@ interface SiteHeaderProps {
   copy: SiteMessages["navigation"];
 }
 
+const sectionIds = ["about", "skills", "projects", "experience", "contact"] as const;
+
 export function SiteHeader({ locale, copy }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
 
   const links = [
-    { href: `/${locale}#about`, label: copy.about },
-    { href: `/${locale}#skills`, label: copy.skills },
-    { href: `/${locale}#projects`, label: copy.projects },
-    { href: `/${locale}#experience`, label: copy.experience },
-    { href: `/${locale}#contact`, label: copy.contact },
+    { id: "about", href: `/${locale}#about`, label: copy.about },
+    { id: "skills", href: `/${locale}#skills`, label: copy.skills },
+    { id: "projects", href: `/${locale}#projects`, label: copy.projects },
+    { id: "experience", href: `/${locale}#experience`, label: copy.experience },
+    { id: "contact", href: `/${locale}#contact`, label: copy.contact },
   ];
+
+  useEffect(() => {
+    const validIds = new Set<string>(sectionIds);
+    const updateFromHash = () => {
+      const hash = window.location.hash.slice(1);
+      if (validIds.has(hash)) setActiveSection(hash);
+    };
+    updateFromHash();
+    window.addEventListener("hashchange", updateFromHash);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-20% 0px -70% 0px", threshold: 0 },
+    );
+
+    for (const id of sectionIds) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hashchange", updateFromHash);
+    };
+  }, [locale]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -68,7 +101,9 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-11 items-center rounded-full px-4 text-base text-foreground hover:bg-foreground/5"
+                aria-current={activeSection === link.id ? "location" : undefined}
+                onClick={() => setActiveSection(link.id)}
+                className={`inline-flex min-h-11 items-center rounded-full px-4 text-base transition-colors hover:bg-foreground/5 ${activeSection === link.id ? "bg-link/10 font-semibold text-link" : "text-foreground"}`}
               >
                 {link.label}
               </Link>
@@ -121,8 +156,12 @@ export function SiteHeader({ locale, copy }: SiteHeaderProps) {
               key={link.href}
               ref={index === 0 ? firstMobileLinkRef : undefined}
               href={link.href}
-              className="inline-flex min-h-12 items-center rounded-xl px-4 font-heading text-2xl font-semibold text-foreground hover:bg-foreground/5"
-              onClick={closeMenu}
+              aria-current={activeSection === link.id ? "location" : undefined}
+              onClick={() => {
+                setActiveSection(link.id);
+                closeMenu();
+              }}
+              className={`inline-flex min-h-12 items-center rounded-xl px-4 font-heading text-2xl font-semibold transition-colors hover:bg-foreground/5 ${activeSection === link.id ? "bg-link/10 text-link" : "text-foreground"}`}
             >
               {link.label}
             </Link>
