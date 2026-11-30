@@ -16,6 +16,7 @@
 | 06 | J1 | 6 | Sections publiques complémentaires | Validé | 99cb49d |
 | 07 | J1 | 7 | Détail projet et page 404 | À vérifier | — |
 | 08 | J2 | 8 | Schéma Supabase initial | Appliqué, historique CLI réconcilié | — |
+| 09 | J2 | 9 | Authentification et protection Admin | Validé | feat: sécurise l'accès à l'administration |
 
 ---
 
@@ -278,3 +279,34 @@ L’éditeur SQL a confirmé « Success. No rows returned ». Une requête de co
 
 **8. Leçon retenue**
 À compléter après validation.
+
+---
+
+## Entrée 09 — Étape 9 : authentification Admin
+- **Date et jour** : J2 / 30 novembre 2026
+- **Outil** : Codex
+- **Statut** : Validé
+- **Objectif** : permettre la connexion du compte administrateur et protéger `/admin` côté Proxy et côté serveur.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/09-authentification-admin.md`.
+
+**2. Résultat obtenu**
+Écran de connexion français avec Supabase Auth, tableau de bord privé provisoire, déconnexion et contrôle `auth.getUser()` dans le Proxy ainsi que dans la page et l’action de déconnexion. L’inscription publique n’est pas exposée.
+
+**3. Problème rencontré**
+La commande ESLint complète signale une erreur préexistante dans `components/public/ThemeToggle.tsx` (mise à jour d’état synchrone dans un effet). ESLint ciblé sur les nouveaux fichiers passe. La dépendance Zod n’est pas installée : aucun paquet n’a été ajouté ; le serveur vérifie le type et la présence des champs, en complément des contraintes HTML du formulaire.
+
+**4. Prompt amélioré**
+À compléter selon les retours de vérification.
+
+**5. Résultat final**
+L’authentification et la protection Admin ont été vérifiées et validées par l’utilisateur. Le tableau de bord est prêt à recevoir le module de profil.
+
+**6. Vérification**
+Validation manuelle confirmée par l’utilisateur. `git diff --check` sans erreur et ESLint ciblé sur les nouveaux fichiers sans erreur. Le lint global reste bloqué par l’erreur préexistante signalée ci-dessus.
+
+**7. Commit lié** : `feat: sécurise l'accès à l'administration`.
+
+**8. Leçon retenue**
+Les accès se testent dans l’application avec le compte administrateur Supabase créé séparément ; les identifiants ne sont pas codés dans le projet.
