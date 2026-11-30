@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pulart — portfolio personnel
 
-## Getting Started
+Portfolio bilingue français/anglais, construit avec Next.js App Router, TypeScript strict et Tailwind CSS. La base commune inclut les règles Pulart, les tokens de design, le routage `/fr` et `/en`, le thème clair/sombre et les composants de présentation.
 
-First, run the development server:
+## Démarrer en local
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Installe Node.js (version LTS) si nécessaire.
+2. À la racine du dépôt, lance `npm run dev`.
+3. Ouvre http://localhost:3000. Les pages publiques sont disponibles sur `/fr` et `/en`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Commandes de contrôle
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `npm run lint` vérifie les règles de code.
+- `npm run build` vérifie la compilation de production.
+- Après chaque étape, vérifie aussi les langues, les thèmes, le clavier et les largeurs mobile et ordinateur.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Consignes VS Code
 
-## Learn More
+Les consignes permanentes de l'agent sont dans `AGENTS.md` et `.github/copilot-instructions.md`. Lis `REGLES_PROJET.md` et `REGLES_DESIGN.md` avant chaque tâche. Les prompts CREATE sont dans `prompts/` et les étapes sont consignées dans `JOURNAL_PROMPTS.md`.
 
-To learn more about Next.js, take a look at the following resources:
+## Supabase
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Aucun projet Supabase ni secret n'est configuré. Après création du projet, renseigne les variables de `.env.example` dans un fichier `.env.local` non versionné. Le modèle de données et les politiques RLS devront être proposés et relus avant application.

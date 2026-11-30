@@ -1,4 +1,18 @@
 {
+  "navigation": {
+    "mainLabel": "Main navigation",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "experience": "Experience",
+    "contact": "Contact",
+    "contactAction": "Get in touch",
+    "languageLabel": "Choose language",
+    "themeToDark": "Enable dark mode",
+    "themeToLight": "Enable light mode",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
   "home": {
     "eyebrow": "Portfolio — work in progress",
     "description": "The portfolio foundation is ready. Content and pages will be built step by step with the VS Code Agent."
@@ -6,5 +20,10 @@
   "notFound": {
     "description": "The requested page could not be found.",
     "homeLink": "Return to the English home page"
+  },
+  "footer": {
+    "summary": "Professional portfolio",
+    "copyright": "© 2026 Pulart",
+    "rights": "All rights reserved"
   }
 }

@@ -1,0 +1,96 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { Card } from "@/components/ui/Card";
+import { buttonVariants } from "@/components/ui/Button";
+import { cn } from "@/lib/utils";
+
+interface ProjectCardProps {
+  number: number;
+  title: string;
+  description: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+  technologies: string[];
+  links: {
+    demo?: string;
+    code?: string;
+  };
+  labels: {
+    demo: string;
+    code: string;
+  };
+  children?: ReactNode;
+}
+
+export function ProjectCard({
+  number,
+  title,
+  description,
+  image,
+  technologies,
+  links,
+  labels,
+  children,
+}: ProjectCardProps) {
+  return (
+    <Card>
+      <div className="relative aspect-video overflow-hidden bg-mist">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          className="object-cover grayscale group-hover:grayscale-0"
+        />
+      </div>
+      <div className="flex flex-col gap-4 p-6">
+        <p className="font-heading text-sm font-semibold uppercase tracking-micro-label text-muted">
+          N°{String(number).padStart(2, "0")}
+        </p>
+        <h3 className="font-heading text-2xl font-semibold text-foreground lg:text-h3">
+          {title}
+        </h3>
+        <p className="line-clamp-2 text-base text-muted">{description}</p>
+        {technologies.length > 0 ? (
+          <ul className="flex flex-wrap gap-2">
+            {technologies.map((technology) => (
+              <li
+                key={technology}
+                className="rounded-full bg-page px-3 py-2 text-sm text-foreground"
+              >
+                {technology}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {children}
+        {links.demo || links.code ? (
+          <div className="flex flex-wrap gap-2">
+            {links.demo ? (
+              <a
+                className={cn(buttonVariants({ variant: "text" }))}
+                href={links.demo}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {labels.demo}
+              </a>
+            ) : null}
+            {links.code ? (
+              <a
+                className={cn(buttonVariants({ variant: "text" }))}
+                href={links.code}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {labels.code}
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    </Card>
+  );
+}

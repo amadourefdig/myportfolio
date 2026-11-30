@@ -1,4 +1,18 @@
 {
+  "navigation": {
+    "mainLabel": "Navigation principale",
+    "about": "À propos",
+    "skills": "Compétences",
+    "projects": "Projets",
+    "experience": "Expérience",
+    "contact": "Contact",
+    "contactAction": "Me contacter",
+    "languageLabel": "Choisir la langue",
+    "themeToDark": "Activer le mode sombre",
+    "themeToLight": "Activer le mode clair",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
   "home": {
     "eyebrow": "Portfolio — en cours de construction",
     "description": "La base du portfolio est prête. Le contenu et les pages seront créés étape par étape avec l’Agent de VS Code."
@@ -6,5 +20,10 @@
   "notFound": {
     "description": "La page demandée est introuvable.",
     "homeLink": "Retour à l’accueil"
+  },
+  "footer": {
+    "summary": "Portfolio professionnel",
+    "copyright": "© 2026 Pulart",
+    "rights": "Tous droits réservés"
   }
 }

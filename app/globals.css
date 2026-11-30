@@ -1,26 +1,103 @@
 @import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --pulart-ink: #0f1530;
+  --pulart-slate: #4b5272;
+  --pulart-mist: #f6f7fb;
+  --pulart-paper: #ffffff;
+  --pulart-blue: #2042e8;
+  --pulart-cyan: #20c0e8;
+  --pulart-gold: #e8a020;
+  --pulart-red: #fe0000;
+  --pulart-red-hover: #d40000;
+  --pulart-red-active: #b30000;
+  --pulart-error: #b00020;
+  --pulart-success: #177a35;
+  --pulart-dark-surface: #171d3d;
+  --pulart-light-slate: #b4bbd6;
+  --pulart-page: var(--pulart-mist);
+  --pulart-surface: var(--pulart-paper);
+  --pulart-foreground: var(--pulart-ink);
+  --pulart-muted: var(--pulart-slate);
+  --pulart-link: var(--pulart-blue);
+  --pulart-on-link: var(--pulart-paper);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--pulart-ink);
+  --color-slate: var(--pulart-slate);
+  --color-mist: var(--pulart-mist);
+  --color-paper: var(--pulart-paper);
+  --color-blue: var(--pulart-blue);
+  --color-cyan: var(--pulart-cyan);
+  --color-gold: var(--pulart-gold);
+  --color-accent: var(--pulart-red);
+  --color-accent-hover: var(--pulart-red-hover);
+  --color-accent-active: var(--pulart-red-active);
+  --color-error: var(--pulart-error);
+  --color-success: var(--pulart-success);
+  --color-dark-surface: var(--pulart-dark-surface);
+  --color-light-slate: var(--pulart-light-slate);
+  --color-page: var(--pulart-page);
+  --color-surface: var(--pulart-surface);
+  --color-foreground: var(--pulart-foreground);
+  --color-muted: var(--pulart-muted);
+  --color-link: var(--pulart-link);
+  --color-on-link: var(--pulart-on-link);
+  --font-heading: var(--font-sora);
+  --font-sans: var(--font-inter);
+  --text-hero: clamp(48px, 10vw, 160px);
+  --text-h3: 28px;
+  --tracking-micro-label: 0.08em;
+  --border-width-signature: 3px;
+  --container-content: 75rem;
+  --shadow-card: 0 4px 16px rgba(15, 21, 48, 0.08);
+  --shadow-card-hover: 0 8px 24px rgba(15, 21, 48, 0.14);
+  --scale-pressed: 0.98;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
+html { min-height: 100%; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: var(--pulart-page);
+  color: var(--pulart-foreground);
+  font-family: var(--font-inter), system-ui, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
 }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-serif; line-height: 1.15; }
+:focus-visible { outline: 2px solid var(--pulart-blue); outline-offset: 2px; }
+::selection { background: var(--pulart-cyan); color: var(--pulart-ink); }
+
+.dark {
+  color-scheme: dark;
+  --pulart-page: var(--pulart-ink);
+  --pulart-surface: var(--pulart-dark-surface);
+  --pulart-foreground: var(--pulart-paper);
+  --pulart-muted: var(--pulart-light-slate);
+  --pulart-link: var(--pulart-cyan);
+  --pulart-on-link: var(--pulart-ink);
+}
+.dark :focus-visible { outline-color: var(--pulart-cyan); }
+.site-header :focus-visible,
+.site-footer :focus-visible { outline-color: var(--pulart-cyan); }
+
+.signature-line {
+  display: flex;
+  width: 12rem;
+}
+.signature-segment {
+  flex: 1;
+  border-top: var(--border-width-signature) dotted;
+}
+.signature-segment--separator {
+  flex: 0 0 8px;
+  border: 0;
+}
+.signature-segment--accent { border-color: var(--pulart-red); }
+.signature-segment--blue { border-color: var(--pulart-blue); }
+.signature-segment--gold { border-color: var(--pulart-gold); }
+.dark .signature-segment--blue { border-color: var(--pulart-cyan); }
