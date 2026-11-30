@@ -30,7 +30,8 @@
   "skills": {
     "eyebrow": "Compétences",
     "heading": "Mes compétences",
-    "emptyState": "Ajoute tes compétences réelles depuis l’espace Admin pour les afficher ici."
+    "emptyState": "Ajoute tes compétences réelles depuis l’espace Admin pour les afficher ici.",
+    "levelLabel": "Niveau"
   },
   "projects": {
     "eyebrow": "Projets",

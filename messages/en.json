@@ -30,7 +30,8 @@
   "skills": {
     "eyebrow": "Skills",
     "heading": "My skills",
-    "emptyState": "Add your actual skills in the Admin area to display them here."
+    "emptyState": "Add your actual skills in the Admin area to display them here.",
+    "levelLabel": "Level"
   },
   "projects": {
     "eyebrow": "Projects",

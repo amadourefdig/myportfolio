@@ -317,6 +317,37 @@ Une règle ESLint `prefer-const` a été corrigée pendant la vérification.
 
 ---
 
+## Entrée 15 — Étape 13 : module Compétences
+- **Date et jour** : J2 / 30 novembre 2026
+- **Outil** : Codex
+- **Statut** : Validé
+- **Objectif** : gérer les compétences depuis l’Admin et afficher les entrées publiées sur le portfolio.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/15-module-competences.md`.
+
+**2. Résultat obtenu**
+Module Admin avec création, modification, visibilité, ordre, niveau et icône Lucide choisie dans une liste autorisée. La page publique lit les compétences publiées, les groupe par catégorie et reprend le français si une traduction anglaise manque.
+
+**3. Problème rencontré**
+Aucun problème de code bloquant pendant les contrôles statiques.
+
+**4. Prompt amélioré**
+À compléter après vérification manuelle des opérations dans l’Admin.
+
+**5. Résultat final**
+À vérifier avec les compétences réelles de l’utilisateur ; aucune compétence fictive n’est ajoutée.
+
+**6. Vérification**
+ESLint, TypeScript et `git diff --check` passent. Vérification manuelle confirmée par l’utilisateur.
+
+**7. Commit lié** : commit séparé `feat: gère les compétences publiées` sur `main`.
+
+**8. Leçon retenue**
+À compléter après validation.
+
+---
+
 ## Entrée 12 — Étape 11 : casse du nom et photos du Hero / À propos
 - **Date et jour** : J2 / 30 novembre 2026
 - **Outil** : Codex
