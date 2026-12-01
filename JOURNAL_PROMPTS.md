@@ -25,6 +25,7 @@
 | 15 | J2 | 13 | Module Compétences | Validé | 3388819 |
 | 16 | J2 | 14 | Galerie et progression de lecture | Validé | 7b20bd0 |
 | 17 | J3 | 17 | Réglages SEO et métadonnées sociales | Validé | feat: ajoute les réglages SEO |
+| 18 | J3 | 18 | Module Expérience et formation | À vérifier | — |
 
 ---
 

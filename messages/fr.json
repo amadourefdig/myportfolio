@@ -59,7 +59,10 @@
   "experience": {
     "eyebrow": "Parcours",
     "heading": "Expériences et formations",
-    "emptyState": "Ajoute tes expériences et formations depuis l’espace Admin pour les afficher ici."
+    "emptyState": "Ajoute tes expériences et formations depuis l’espace Admin pour les afficher ici.",
+    "workLabel": "Expérience professionnelle",
+    "educationLabel": "Formation",
+    "currentLabel": "Aujourd’hui"
   },
   "contact": {
     "eyebrow": "Contact",

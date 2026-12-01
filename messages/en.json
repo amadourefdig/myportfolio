@@ -59,7 +59,10 @@
   "experience": {
     "eyebrow": "Background",
     "heading": "Experience and education",
-    "emptyState": "Add your experience and education in the Admin area to display them here."
+    "emptyState": "Add your experience and education in the Admin area to display them here.",
+    "workLabel": "Professional experience",
+    "educationLabel": "Education",
+    "currentLabel": "Present"
   },
   "contact": {
     "eyebrow": "Contact",
