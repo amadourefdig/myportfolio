@@ -31,6 +31,7 @@
 | 21 | J3 | 21 | Logo de navigation et favicon administrables | Validé | feat: complète les réglages visuels et sociaux |
 | 22 | J3 | 22 | Boîte de réception des messages | Migration appliquée, à vérifier | — |
 | 23 | J3 | 23 | Mode maintenance et sidebar Admin | Migration appliquée, à vérifier | — |
+| 24 | J3 | 24 | Identité visuelle de l’Admin | À vérifier | — |
 
 ---
 
@@ -718,3 +719,22 @@ La migration `20261201030000_maintenance_mode.sql` ajoute les champs à `apparen
 À effectuer : enregistrer les textes dans les deux langues, activer la maintenance, contrôler les pages publiques FR/EN et les détails de projets, vérifier le CTA, l’accès Admin et la navigation sidebar mobile/desktop, puis désactiver la maintenance et confirmer le retour du site.
 
 **5. Commit lié** : à créer après vérification.
+
+---
+
+## Entrée 24 — Étape 24 : identité visuelle de l’Admin
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : réutiliser le logo et le favicon déjà administrables dans le profil sur les pages Admin.
+
+**1. Prompt initial (CREATE)**
+Afficher le logo Pulart dans l’en-tête de l’Admin et appliquer le favicon enregistré dans le profil à l’espace Admin, sans nouvelle migration ni dépendance.
+
+**2. Résultat obtenu**
+Le shell Admin reçoit le logo enregistré et l’affiche avec un texte de marque de repli. Le layout racine `/admin` utilise le favicon du profil publié, y compris sur la page de connexion. La sauvegarde du profil revalide aussi le layout Admin.
+
+**3. Vérification**
+Téléverser le logo et le favicon depuis `/admin/profil`, enregistrer, vérifier le logo dans la sidebar/en-tête de l’Admin et le favicon sur `/admin` et `/admin/login`. En l’absence d’assets, le logo texte et le favicon par défaut restent visibles.
+
+**4. Commit lié** : à créer après vérification.

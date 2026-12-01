@@ -2,12 +2,13 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Menu, X } from 'lucide-react'
 import { Suspense } from 'react'
 import { AdminNavigation } from './AdminNavigation'
 import { AdminThemeToggle } from './AdminThemeToggle'
 
-export function AdminShell({ children, signOutAction }: { children: ReactNode; signOutAction: () => Promise<void> }) {
+export function AdminShell({ children, signOutAction, logoUrl }: { children: ReactNode; signOutAction: () => Promise<void>; logoUrl: string | null }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   useEffect(() => {
@@ -33,7 +34,10 @@ export function AdminShell({ children, signOutAction }: { children: ReactNode; s
           >
             {sidebarOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
           </button>
-          <Link href="/admin" className="font-heading font-bold text-foreground">Pulart <span className="font-normal text-muted">/ Admin</span></Link>
+          <Link href="/admin" aria-label="Accueil de l’Admin Pulart" className="inline-flex min-h-11 items-center gap-3 font-heading font-bold text-foreground">
+            {logoUrl ? <Image src={logoUrl} alt="Logo Pulart" width={160} height={52} priority className="h-10 w-auto max-w-36 object-contain" /> : <span>Pulart</span>}
+            <span className="font-normal text-muted">/ Admin</span>
+          </Link>
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <AdminThemeToggle />

@@ -215,6 +215,7 @@ export async function saveProfile(
 
   await Promise.all(oldFilesToRemove.map(({ bucket, path }) => supabase.storage.from(bucket).remove([path])))
   revalidatePath('/[locale]', 'layout')
+  revalidatePath('/admin', 'layout')
 
   return { status: 'success', message: 'Profil enregistré.', fieldErrors: {} }
 }
