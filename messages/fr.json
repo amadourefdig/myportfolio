@@ -31,7 +31,13 @@
   },
   "gallery": {
     "eyebrow": "Galerie",
-    "heading": "Mes créations autour de mon univers",
+    "heading": "Mes créations autour",
+    "headingAccent": "de mon univers",
+    "subtitle": "Un aperçu des créations publiées, en mouvement.",
+    "action": "Explorer mes projets",
+    "dragLabel": "Glissez pour faire tourner",
+    "taglineFirst": "Des idées qui prennent forme",
+    "taglineSecond": "au fil des projets",
     "emptyState": "Les créations publiées dans l’espace Admin apparaîtront ici.",
     "projectLabel": "Les créations publiées",
     "avatarAlt": "Mon portrait, au centre de la Galerie"

@@ -1,10 +1,11 @@
 import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/public/SectionHeading";
 import { SectionPlaceholder } from "@/components/public/SectionPlaceholder";
 import { GalleryOrbit } from "@/components/public/GalleryOrbit";
 import { getPublishedProjects } from "@/lib/project-queries";
 import { getPublishedProfile } from "@/lib/queries/profile";
 import type { Locale, SiteMessages } from "@/lib/messages";
+import Link from "next/link";
+import { ArrowLeftRight, ArrowUpRight, Sparkles } from "lucide-react";
 
 export async function GallerySection({ copy, locale }: { copy: SiteMessages["gallery"]; locale: Locale }) {
   const [projects, profile] = await Promise.all([
@@ -18,21 +19,43 @@ export async function GallerySection({ copy, locale }: { copy: SiteMessages["gal
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="scroll-mt-24 overflow-hidden bg-page py-16 text-foreground lg:py-24"
+      className="gallery-section scroll-mt-24 overflow-hidden bg-page pt-16 text-foreground lg:pt-24"
     >
       <Container>
-        <SectionHeading id="gallery-heading" eyebrow={copy.eyebrow} heading={copy.heading} />
-        {projects.length === 0 ? (
-          <SectionPlaceholder>{copy.emptyState}</SectionPlaceholder>
-        ) : (
-          <GalleryOrbit
-            projects={projects}
-            locale={locale}
-            avatar={avatar}
-            avatarAlt={copy.avatarAlt}
-            projectLabel={copy.projectLabel}
-          />
-        )}
+        <header className="gallery-heading">
+          <p className="gallery-eyebrow">{copy.eyebrow}</p>
+          <h2 id="gallery-heading" className="gallery-title">
+            <span>{copy.heading}</span>{" "}
+            <span className="gallery-title-emphasis">{copy.headingAccent}</span>
+          </h2>
+          <p className="gallery-subtitle">{copy.subtitle}</p>
+          <div className="gallery-meta-row">
+            <p id="gallery-drag-label" className="gallery-drag-hint">
+              <ArrowLeftRight aria-hidden="true" />
+              <span>{copy.dragLabel}</span>
+            </p>
+            <Link className="gallery-cta" href="#projects">
+              <span>{copy.action}</span>
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <p className="gallery-tagline">
+              <Sparkles aria-hidden="true" />
+              <span>
+                <span>{copy.taglineFirst}</span>
+                {" "}
+                <span>{copy.taglineSecond}</span>
+              </span>
+            </p>
+          </div>
+        </header>
+        <GalleryOrbit
+          projects={projects}
+          locale={locale}
+          avatar={avatar}
+          avatarAlt={copy.avatarAlt}
+          projectLabel={copy.projectLabel}
+        />
+        {projects.length === 0 && <SectionPlaceholder>{copy.emptyState}</SectionPlaceholder>}
       </Container>
     </section>
   );

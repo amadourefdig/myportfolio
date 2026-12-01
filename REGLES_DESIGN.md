@@ -17,7 +17,9 @@
      ce que j'en retiens : un grand titre typographique au hero, une ligne
      signature tricolore répétée, des micro-libellés en capitales, une
      numérotation des projets ; ce que je ne copie pas : les effets lourds
-     (contours animés, halo, son, éventail de cartes)
+     (contours animés, halo, son, éventail de cartes). Une exception de
+     composition, limitée à la Galerie et réinterprétée pour Pulart, est
+     décrite en section 4.
   2. Olha Lazarieva : le noir et blanc aux ambiances rétro, sobres et
      efficaces, et ses animations en boucle (splash screen et sur tout le
      site), dynamiques et « cozy » ; ce que j'en retiens : une base neutre
@@ -144,6 +146,24 @@
   titre (H3), description limitée à 2 lignes, pastilles de technologies
   (fond #F6F7FB, texte #0F1530), liens « Démo » et « Code ». Survol : ombre
   plus marquée et montée de 4 px.
+- Galerie en anneau 3D — exception ciblée à la grille des projets et aux boucles
+  décoratives : une carte par projet réellement publié, sans doublon, autour de
+  la photo centrale choisie dans l’Admin. L’anneau peut être complété jusqu’à
+  dix emplacements par des panneaux vides, décoratifs, non interactifs et
+  masqués aux technologies d’assistance ; ils ne représentent aucun projet et
+  n’affichent aucune donnée fictive. Le portrait reste fixe, détouré si la
+  source le permet, affiché en couleur et sans cadre, avec une taille dominante.
+  Les cartes 5:7 occupent un anneau cylindrique incliné ; leur face avant porte
+  l’image du projet et leur revers reste un panneau de verre vide. Le cadre et
+  l’image se déplacent ensemble, sans zoom ni animation interne. Les panneaux
+  placeholders gardent un contraste lisible en thème sombre sans perdre la
+  variation de profondeur. Le rayon est augmenté pour aérer la composition,
+  avec un ajustement adapté aux mobiles. Le glisser souris/tactile et les
+  flèches du clavier font tourner l’anneau ; la rotation automatique lente
+  s’arrête lorsque la galerie est hors écran, l’onglet masqué ou
+  `prefers-reduced-motion` actif. La composition reste originale, conserve les
+  contenus de Pulart et s’adapte au mobile ; ne pas reprendre les textes,
+  images, marque ou détails graphiques distinctifs du site de référence.
 - Fenêtre (style bureau) : `.glass-surface`, coins arrondis 12 px et ombre douce.
   Barre de titre fond #F6F7FB avec 3
   pastilles décoratives de 12 px espacées de 8 px (#fe0000, #E8A020, #20C0E8,

@@ -31,7 +31,13 @@
   },
   "gallery": {
     "eyebrow": "Gallery",
-    "heading": "My creations, around my point of view",
+    "heading": "My creations, around",
+    "headingAccent": "my point of view",
+    "subtitle": "A moving look at published creations.",
+    "action": "Explore my projects",
+    "dragLabel": "Drag to rotate",
+    "taglineFirst": "Ideas taking shape",
+    "taglineSecond": "project by project",
     "emptyState": "Published creations from the Admin area will appear here.",
     "projectLabel": "Published creations",
     "avatarAlt": "My portrait at the center of the gallery"
