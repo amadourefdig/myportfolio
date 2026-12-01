@@ -87,6 +87,19 @@ export function ProfileForm({ profile }: ProfileFormProps) {
         </AdminField>
       </section>
 
+      <section className="grid gap-6 border-t border-foreground/10 pt-8" aria-labelledby="profile-status-heading">
+        <h2 id="profile-status-heading" className="font-heading text-xl font-semibold">Badge professionnel</h2>
+        <AdminField id="professionalStatus" label="Situation actuelle" error={errors.professionalStatus} hint="Facultatif · le badge apparaîtra sur le portfolio public.">
+          <select id="professionalStatus" name="professionalStatus" defaultValue={profile?.statut_professionnel ?? ''} aria-invalid={Boolean(errors.professionalStatus)} className={inputClassName}>
+            <option value="">Aucun badge</option>
+            <option value="en_poste">En poste</option>
+            <option value="en_stage">En stage</option>
+            <option value="disponible">Disponible</option>
+            <option value="freelance">Disponible en freelance</option>
+          </select>
+        </AdminField>
+      </section>
+
       <section className="grid gap-6 border-t border-foreground/10 pt-8" aria-labelledby="profile-files-heading">
         <h2 id="profile-files-heading" className="font-heading text-xl font-semibold">Photos, identité visuelle et CV</h2>
         <AdminField id="logo" label="Logo de la barre de navigation" error={errors.logo} hint="PNG ou WebP avec fond transparent conseillé · 2 Mo maximum.">

@@ -767,6 +767,31 @@ ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab 
 
 ---
 
+## Entrée 29 — Ressources pédagogiques et certifications
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Migration appliquée ; modules implémentés, vérification visuelle à faire
+- **Objectif** : préparer la gestion Admin des ressources de cours, du statut professionnel et des certifications.
+
+**1. Prompt initial (CREATE)**
+Ajouter en Admin l'ajout, l'organisation, la modification et la suppression des cours et ressources; afficher un badge professionnel au profil; gérer les certifications et choisir lesquelles apparaissent sur le portfolio. Le mode maintenance est déjà présent dans l'Admin.
+
+**2. Résultat obtenu**
+La bibliothèque Admin permet d'ajouter, classer, modifier et supprimer des fichiers ou liens. Les certifications gèrent les informations bilingues, la date, le lien de vérification facultatif, l'attestation privée et la visibilité publique. Le profil peut afficher un badge d'état professionnel traduit. Le module Maintenance existant est conservé.
+
+**3. Migration appliquée**
+Après validation du schéma par l'utilisateur, les migrations `20261201050000_resources_certifications_profile_status.sql` et `20261201050100_certifications_public_columns.sql` ont été appliquées à Supabase `amadourefdig`. La seconde limite explicitement la lecture publique aux seules colonnes des certifications, sans chemin des attestations. Les règles de fichiers sont documentées dans REGLES_PROJET.md.
+
+**4. Fichiers concernés**
+`app/admin/(dashboard)/ressources/`, `app/admin/(dashboard)/certifications/`, `components/public/CertificationsSection.tsx`, `lib/certification-queries.ts`, `lib/validations/resource.ts`, `lib/validations/certification.ts`, `lib/queries/profile.ts`, `components/public/Hero.tsx`, `types/profile.ts`, `messages/fr.json`, `messages/en.json`, `supabase/migrations/20261201050000_resources_certifications_profile_status.sql`, `supabase/migrations/20261201050100_certifications_public_columns.sql`.
+
+**5. Vérification**
+ESLint et TypeScript passent. Vérifier manuellement l'upload et le remplacement des fichiers, les liens externes, le tri par module/thématique/compétence, la suppression avec confirmation, les quatre badges, et les certifications masquées/publiées en FR et EN. L'accès réel des fichiers privés et le rendu mobile restent à vérifier dans l'Admin.
+
+**6. Commit lié** : à créer après vérification.
+
+---
+
 ## Entrée 28 — Ergonomie et mise en page du portfolio
 - **Date et jour** : J3 / 1er décembre 2026
 - **Outil** : Codex

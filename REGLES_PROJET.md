@@ -104,8 +104,9 @@ REGLES_DESIGN.md  REGLES_PROJET.md  JOURNAL_PROMPTS.md  README.md
 - Aucun contenu HTML brut injecté depuis la base (pas de dangerouslySetInnerHTML
   sans nettoyage) ; protection contre l'injection de code dans tous les champs.
 - Envoi de fichiers : type vérifié côté serveur (JPG, PNG, WebP pour les
-  images, PDF pour le CV), poids maximal 2 Mo (images) et 5 Mo (CV), nom de
-  fichier généré par le serveur (jamais celui de l'utilisateur).
+  images, PDF pour le CV et les attestations, PDF/DOCX/PPTX/XLSX pour les
+  ressources pédagogiques), poids maximal 2 Mo (images), 5 Mo (CV), 20 Mo
+  (documents pédagogiques et attestations), nom généré par le serveur.
 - Formulaire de contact : champ piège (honeypot), délai minimal avant envoi
   et limite d'envois côté serveur ; validation stricte.
 - Messages d'erreur génériques côté utilisateur ; aucun détail technique,
@@ -115,14 +116,22 @@ REGLES_DESIGN.md  REGLES_PROJET.md  JOURNAL_PROMPTS.md  README.md
 
 ## 6. Modèle de données
 Tables : profil, competences, projets, experiences, liens_sociaux, messages,
-apparence, seo.
+apparence, seo, ressources, certifications.
 - profil : nom, titre, accroche, photo « À propos », photo distincte du Hero,
-  texte « à propos », e-mail, WhatsApp, URL du CV.
+  texte « à propos », e-mail, WhatsApp, URL du CV, statut professionnel
+  (en_poste, en_stage, disponible ou freelance).
 - competences : nom, categorie, niveau, icone, ordre.
 - projets : slug, titre, description_courte, description_longue, images,
   technologies, lien_demo, lien_code, statut (publie ou masque), ordre.
 - experiences : intitule, organisation, date_debut, date_fin, description,
   type (experience ou formation).
+- ressources : titre, description, type (fichier ou lien), module, thématique,
+  compétence associée facultative, chemin du fichier privé ou URL HTTPS. La
+  bibliothèque est réservée à l'Admin.
+- certifications : nom, organisme, description facultative, date d'obtention,
+  attestation privée facultative, lien de vérification facultatif, ordre et
+  choix d'affichage public. Les certifications affichées sont bilingues;
+  seules leurs métadonnées sont publiques, jamais les attestations.
 - liens_sociaux : reseau, url, ordre.
 - messages : nom, email, message, date, statut (lu ou non_lu).
 - apparence : choix parmi les valeurs autorisées (voir section 8), mode
@@ -132,7 +141,8 @@ apparence, seo.
 - Bilingue : chaque champ de texte visible par le public existe en deux
   colonnes, suffixes _fr et _en (ex. titre_fr, titre_en, accroche_fr,
   accroche_en). Concerne profil, competences (nom, categorie), projets
-  (titres et descriptions), experiences (intitule, description) et seo.
+  (titres et descriptions), experiences (intitule, description),
+  certifications (nom, organisme, description) et seo.
   Les URL, e-mail, WhatsApp, dates, ordre et statut ne sont pas traduits.
 - Le français est obligatoire ; l'anglais est obligatoire pour publier un
   projet. Si une traduction manque, le site public affiche le français.
@@ -160,8 +170,9 @@ apparence, seo.
   les formulaires).
 
 ## 7 bis. Stockage de fichiers
-- Buckets Supabase : `images` (lecture publique, écriture admin) et `cv`
-  (lecture publique, écriture admin).
+- Buckets Supabase : `images` (lecture publique, écriture admin), `cv`
+  (lecture publique, écriture admin) et `documents-prives` (Admin uniquement,
+  PDF/DOCX/PPTX/XLSX, 20 Mo maximum).
 - Images optimisées à l'affichage avec next/image (WebP, tailles adaptées).
 - Remplacement d'un fichier : l'ancien est supprimé après confirmation.
 

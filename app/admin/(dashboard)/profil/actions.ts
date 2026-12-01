@@ -179,6 +179,7 @@ export async function saveProfile(
     const profileUpdate = {
       id: 1,
       publie: parsed.data.publish,
+      statut_professionnel: parsed.data.professionalStatus,
       nom_fr: parsed.data.nameFr,
       nom_en: parsed.data.nameEn,
       titre_fr: parsed.data.titleFr,

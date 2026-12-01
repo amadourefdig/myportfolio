@@ -9,6 +9,7 @@ import { SkillsSection } from "@/components/public/SkillsSection";
 import { ProjectsSection } from "@/components/public/ProjectsSection";
 import { ExperienceSection } from "@/components/public/ExperienceSection";
 import { ContactSection } from "@/components/public/ContactSection";
+import { CertificationsSection } from "@/components/public/CertificationsSection";
 
 const locales = ["fr", "en"] as const;
 
@@ -42,6 +43,7 @@ export default async function HomePage({
       <SkillsSection locale={locale} copy={messages.skills} />
       <ProjectsSection locale={locale} copy={messages.projects} />
       <ExperienceSection copy={messages.experience} locale={locale} />
+      <CertificationsSection copy={messages.certifications} locale={locale} />
       <GallerySection locale={locale} copy={messages.gallery} />
       <Suspense fallback={<div className="min-h-64 bg-surface" aria-hidden="true" />}>
         <ContactSection locale={locale} copy={messages.contact} />

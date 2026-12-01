@@ -7,6 +7,7 @@
     "skills": "Compétences",
     "projects": "Projets",
     "experience": "Expérience",
+    "certifications": "Certifications",
     "contact": "Contact",
     "contactAction": "Me contacter",
     "languageLabel": "Choisir la langue",
@@ -70,6 +71,13 @@
     "workLabel": "Expérience professionnelle",
     "educationLabel": "Formation",
     "currentLabel": "Aujourd’hui"
+  },
+  "certifications": {
+    "eyebrow": "Certifications",
+    "heading": "Certifications et attestations",
+    "emptyState": "Les certifications sélectionnées apparaîtront ici.",
+    "obtained": "Obtenue le",
+    "verify": "Vérifier la certification"
   },
   "contact": {
     "eyebrow": "Contact",

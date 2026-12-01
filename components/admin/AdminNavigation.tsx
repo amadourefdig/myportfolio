@@ -8,6 +8,8 @@ const navigationLinks = [
   { href: '/admin/competences', label: 'Compétences' },
   { href: '/admin/projets', label: 'Projets' },
   { href: '/admin/experiences', label: 'Expérience et formation' },
+  { href: '/admin/ressources', label: 'Cours et ressources' },
+  { href: '/admin/certifications', label: 'Certifications' },
   { href: '/admin/liens-sociaux', label: 'Réseaux sociaux' },
   { href: '/admin/messages', label: 'Messages' },
   { href: '/admin/maintenance', label: 'Maintenance' },

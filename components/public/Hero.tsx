@@ -13,6 +13,10 @@ interface HeroProps {
 
 export async function Hero({ locale, copy }: HeroProps) {
   const profile = await getPublishedProfile(locale);
+  const statusLabels = locale === 'fr'
+    ? { en_poste: 'En poste', en_stage: 'En stage', disponible: 'Disponible', freelance: 'Disponible en freelance' }
+    : { en_poste: 'Employed', en_stage: 'Intern', disponible: 'Available', freelance: 'Available for freelance' }
+  const statusLabel = profile?.professionalStatus ? statusLabels[profile.professionalStatus] : null
 
   return (
     <section
@@ -27,6 +31,7 @@ export async function Hero({ locale, copy }: HeroProps) {
           <h1 id="hero-heading" className="hero-reveal hero-reveal--title max-w-prose break-words font-heading text-hero font-bold text-foreground">
             {profile?.name || copy.fallbackName}
           </h1>
+          {statusLabel && <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-4 py-2 text-sm font-semibold text-success"><span aria-hidden="true" className="size-2 rounded-full bg-success" />{statusLabel}</p>}
           <h2 className="hero-reveal hero-reveal--subtitle mt-6 max-w-prose font-heading text-2xl font-semibold text-gold-text md:text-h3">
             {profile?.title || copy.fallbackTitle}
           </h2>

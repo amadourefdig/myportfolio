@@ -26,6 +26,7 @@ export const profileSchema = z.object({
     .refine((value) => !value || /^[+()\d .-]{7,32}$/.test(value), 'Numéro WhatsApp invalide.')
     .transform((value) => value || null),
   publish: z.preprocess((value) => value === 'on', z.boolean()),
+  professionalStatus: z.preprocess((value) => value === '' ? null : value, z.enum(['en_poste', 'en_stage', 'disponible', 'freelance']).nullable()),
   photo: optionalFile(2 * 1024 * 1024, ['image/jpeg', 'image/png', 'image/webp']),
   heroPhoto: optionalFile(2 * 1024 * 1024, ['image/jpeg', 'image/png', 'image/webp']),
   galleryPhoto: optionalFile(2 * 1024 * 1024, ['image/jpeg', 'image/png', 'image/webp']),
@@ -47,7 +48,7 @@ export function profileFieldErrorsFromZod(error: z.ZodError): ProfileFieldErrors
   const allowedFields = new Set<ProfileFieldName>([
     'nameFr', 'nameEn', 'titleFr', 'titleEn', 'introductionFr',
     'introductionEn', 'aboutFr', 'aboutEn', 'email', 'whatsapp',
-    'publish', 'photo', 'heroPhoto', 'galleryPhoto', 'logo', 'logoDark', 'favicon', 'cv',
+    'publish', 'professionalStatus', 'photo', 'heroPhoto', 'galleryPhoto', 'logo', 'logoDark', 'favicon', 'cv',
   ])
   const fieldErrors: ProfileFieldErrors = {}
 

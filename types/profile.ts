@@ -1,6 +1,7 @@
 export interface ProfileRecord {
   id: number;
   publie: boolean;
+  statut_professionnel: 'en_poste' | 'en_stage' | 'disponible' | 'freelance' | null;
   nom_fr: string | null;
   nom_en: string | null;
   titre_fr: string | null;
@@ -34,4 +35,5 @@ export interface LocalizedProfile {
   logoUrl: string | null;
   darkLogoUrl: string | null;
   faviconUrl: string | null;
+  professionalStatus: ProfileRecord['statut_professionnel'];
 }

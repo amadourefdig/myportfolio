@@ -8,7 +8,7 @@ export const getPublishedProfile = cache(async (locale: Locale): Promise<Localiz
     const supabase = createPublicClient()
     const { data, error } = await supabase
       .from('profil')
-      .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url, photo_hero_url, photo_galerie_url, logo_url, logo_sombre_url, favicon_url')
+      .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url, photo_hero_url, photo_galerie_url, logo_url, logo_sombre_url, favicon_url, statut_professionnel')
       .eq('id', 1)
       .eq('publie', true)
       .maybeSingle()
@@ -70,6 +70,7 @@ export const getPublishedProfile = cache(async (locale: Locale): Promise<Localiz
       logoUrl: profile.logo_url ?? null,
       darkLogoUrl: profile.logo_sombre_url ?? null,
       faviconUrl: profile.favicon_url ?? null,
+      professionalStatus: profile.statut_professionnel ?? null,
     }
   } catch {
     return null
