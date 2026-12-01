@@ -9,6 +9,7 @@ const navigationLinks = [
   { href: '/admin/projets', label: 'Projets' },
   { href: '/admin/experiences', label: 'Expérience et formation' },
   { href: '/admin/liens-sociaux', label: 'Réseaux sociaux' },
+  { href: '/admin/messages', label: 'Messages' },
   { href: '/admin/seo', label: 'Référencement' },
 ]
 

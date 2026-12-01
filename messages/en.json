@@ -75,6 +75,9 @@
     "senderEmailLabel": "Your email address",
     "messageLabel": "Your message",
     "invalidMessage": "Check the fields and write a message of at least 10 characters.",
+    "invalidName": "Enter your name before sending the message.",
+    "invalidEmail": "Enter a valid email address.",
+    "formPreparing": "The form is getting ready. Wait a moment, then try again.",
     "submitLabel": "Send message",
     "sendingLabel": "Sending…"
   },

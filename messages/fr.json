@@ -75,6 +75,9 @@
     "senderEmailLabel": "Ton adresse e-mail",
     "messageLabel": "Ton message",
     "invalidMessage": "Vérifie les champs et écris un message d’au moins 10 caractères.",
+    "invalidName": "Indique ton nom avant d’envoyer le message.",
+    "invalidEmail": "Indique une adresse e-mail valide.",
+    "formPreparing": "Le formulaire se prépare. Patiente un instant puis réessaie.",
     "submitLabel": "Envoyer le message",
     "sendingLabel": "Envoi en cours…"
   },

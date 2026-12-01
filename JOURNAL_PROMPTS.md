@@ -26,9 +26,10 @@
 | 16 | J2 | 14 | Galerie et progression de lecture | Validé | 7b20bd0 |
 | 17 | J3 | 17 | Réglages SEO et métadonnées sociales | Validé | feat: ajoute les réglages SEO |
 | 18 | J3 | 18 | Module Expérience et formation | À vérifier | — |
-| 19 | J3 | 19 | Gestion des réseaux sociaux | À vérifier | feat: complète les réglages visuels et sociaux |
-| 20 | J3 | 20 | Bascule du thème dans l’Admin | À vérifier | feat: complète les réglages visuels et sociaux |
-| 21 | J3 | 21 | Logo de navigation et favicon administrables | À vérifier | feat: complète les réglages visuels et sociaux |
+| 19 | J3 | 19 | Gestion des réseaux sociaux | Validé | feat: complète les réglages visuels et sociaux |
+| 20 | J3 | 20 | Bascule du thème dans l’Admin | Validé | feat: complète les réglages visuels et sociaux |
+| 21 | J3 | 21 | Logo de navigation et favicon administrables | Validé | feat: complète les réglages visuels et sociaux |
+| 22 | J3 | 22 | Boîte de réception des messages | Migration appliquée, à vérifier | — |
 
 ---
 
@@ -663,3 +664,34 @@ La migration `20261201010000` figure dans l’historique distant Supabase. ESLin
 
 **8. Leçon retenue**
 Les conventions de favicon de Next.js doivent être prises en compte pour qu’une icône enregistrée en base puisse remplacer l’icône statique.
+
+---
+
+## Entrée 22 — Étape 22 : boîte de réception des messages
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Migrations appliquées, à vérifier
+- **Objectif** : conserver les messages envoyés par le formulaire et permettre à l’administrateur de les lire, marquer comme lus/non lus et supprimer.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/22-boite-reception.md`.
+
+**2. Résultat obtenu**
+Le formulaire conserve les messages dans Supabase avant la tentative de notification par e-mail. Une boîte Admin liste les messages et permet de basculer lu/non lu et de supprimer après confirmation.
+
+**3. Problème rencontré**
+La table existe déjà, mais Supabase n’autorisait pas encore les insertions publiques contrôlées par le formulaire. La validation client incluait aussi le champ technique de délai, ce qui pouvait déclencher à tort le message qui parle de la longueur du texte. Les variables Resend étaient absentes de `.env.local`, ce qui bloquait l’action avant l’enregistrement.
+
+**4. Prompt amélioré**
+Valider séparément les champs visibles du formulaire et garder le contrôle du délai anti-robot côté serveur; afficher une erreur client adaptée au champ en cause.
+
+**5. Résultat final**
+La validation côté navigateur ne signale plus le champ de délai comme une erreur de texte et indique si le nom ou l’e-mail est invalide. La politique d’insertion publique limitée est appliquée sur Supabase. En l’absence de configuration Resend, le message est enregistré et le formulaire l’indique clairement.
+
+**6. Vérification**
+La migration `20261201020000` figure dans l’historique distant Supabase. ESLint ciblé et `git diff --check` passent. Contrôler l’envoi du formulaire FR/EN, la notification e-mail, l’accès Admin, le statut lu/non lu et la confirmation avant suppression.
+
+**7. Commit lié** : à créer après validation.
+
+**8. Leçon retenue**
+La politique RLS doit permettre l’insertion publique minimale, sans accorder au public la lecture des messages.

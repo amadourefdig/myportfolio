@@ -53,8 +53,8 @@ export async function sendContactMessage(
 
   const apiKey = process.env.RESEND_API_KEY
   const from = process.env.RESEND_FROM_EMAIL
-  if (!apiKey || !from) return genericError(safeLocale)
 
+  let messageSaved = false
   try {
     const supabase = createPublicClient()
     const { data: profile, error } = await supabase
@@ -64,7 +64,23 @@ export async function sendContactMessage(
       .eq('publie', true)
       .maybeSingle()
 
-    if (error || !profile?.email) return genericError(safeLocale)
+    const { error: storageError } = await supabase.from('messages').insert({
+      nom: parsed.data.name,
+      email: parsed.data.email,
+      message: parsed.data.message,
+      statut: 'non_lu',
+    })
+    if (storageError) return genericError(safeLocale)
+    messageSaved = true
+
+    if (!apiKey || !from || error || !profile?.email) {
+      return {
+        status: 'success',
+        message: safeLocale === 'en'
+          ? 'Your message is saved. Email notifications are not configured yet.'
+          : 'Ton message est enregistré. La notification par e-mail n’est pas encore configurée.',
+      }
+    }
 
     const name = escapeHtml(parsed.data.name)
     const email = escapeHtml(parsed.data.email)
@@ -86,12 +102,27 @@ export async function sendContactMessage(
       signal: AbortSignal.timeout(10_000),
     })
 
-    if (!response.ok) return genericError(safeLocale)
+    if (!response.ok) {
+      return {
+        status: 'success',
+        message: safeLocale === 'en'
+          ? 'Your message is saved. Email notification could not be sent.'
+          : 'Ton message est enregistré, mais la notification par e-mail n’a pas pu être envoyée.',
+      }
+    }
     return {
       status: 'success',
       message: safeLocale === 'en' ? 'Your message has been sent.' : 'Ton message a bien été envoyé.',
     }
   } catch {
+    if (messageSaved) {
+      return {
+        status: 'success',
+        message: safeLocale === 'en'
+          ? 'Your message is saved. Email notification could not be sent.'
+          : 'Ton message est enregistré, mais la notification par e-mail n’a pas pu être envoyée.',
+      }
+    }
     return genericError(safeLocale)
   }
 }

@@ -12,6 +12,7 @@ export function ContactForm({ locale, copy }: { locale: Locale; copy: SiteMessag
   const [state, action, pending] = useActionState(sendContactMessage.bind(null, locale), initialState)
   const [clientError, setClientError] = useState('')
   const formRef = useRef<HTMLFormElement>(null)
+  const clientSchema = contactSchema.omit({ startedAt: true })
 
   const refreshStartTime = useCallback(() => {
     const field = formRef.current?.elements.namedItem('startedAt')
@@ -31,9 +32,18 @@ export function ContactForm({ locale, copy }: { locale: Locale; copy: SiteMessag
 
   function validateBeforeSubmit(event: FormEvent<HTMLFormElement>) {
     const formData = new FormData(event.currentTarget)
-    if (!contactSchema.safeParse(Object.fromEntries(formData.entries())).success) {
+    const result = clientSchema.safeParse(Object.fromEntries(formData.entries()))
+    if (!result.success) {
       event.preventDefault()
-      setClientError(copy.invalidMessage)
+      const fields = new Set(result.error.issues.map((issue) => issue.path[0]))
+      setClientError(fields.has('name') ? copy.invalidName : fields.has('email') ? copy.invalidEmail : copy.invalidMessage)
+      return
+    }
+    const startedAt = formData.get('startedAt')
+    if (typeof startedAt !== 'string' || !/^\d+$/.test(startedAt) || Number(startedAt) <= 0) {
+      event.preventDefault()
+      refreshStartTime()
+      setClientError(copy.formPreparing)
       return
     }
     setClientError('')
