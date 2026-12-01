@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import { LoginForm } from './login-form'
 
 export const metadata: Metadata = {
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default async function AdminLoginPage({
+async function AdminLoginContent({
   searchParams,
 }: {
   searchParams: Promise<{ erreur?: string }>
@@ -27,5 +28,28 @@ export default async function AdminLoginPage({
         <LoginForm />
       </section>
     </main>
+  )
+}
+
+export default function AdminLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ erreur?: string }>
+}) {
+  return (
+    <Suspense
+      fallback={
+        <main className="grid min-h-screen place-items-center bg-page px-4 py-12 text-foreground sm:px-6">
+          <section
+            aria-busy="true"
+            className="w-full max-w-md rounded-3xl border border-ink/10 bg-surface p-8 shadow-card sm:p-10"
+          >
+            <p role="status" className="text-muted">Chargement de la connexion…</p>
+          </section>
+        </main>
+      }
+    >
+      <AdminLoginContent searchParams={searchParams} />
+    </Suspense>
   )
 }
