@@ -7,6 +7,7 @@ const navigationLinks = [
   { href: '/admin/profil', label: 'Mon profil' },
   { href: '/admin/competences', label: 'Compétences' },
   { href: '/admin/projets', label: 'Projets' },
+  { href: '/admin/seo', label: 'Référencement' },
 ]
 
 export function AdminNavigation() {

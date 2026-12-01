@@ -8,7 +8,10 @@ const sora = Sora({ variable: "--font-sora", subsets: ["latin"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Pulart — Portfolio",
+  title: {
+    default: "Pulart — Portfolio",
+    template: "%s | Pulart",
+  },
   description: "Portfolio professionnel de Pulart.",
 };
 

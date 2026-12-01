@@ -21,6 +21,10 @@
 | 11 | J2 | 11 | Module Profil bilingue et publication publique | À vérifier | — |
 | 12 | J2 | 11 | Casse du nom et photos distinctes Hero / À propos | À vérifier | — |
 | 13 | J2 | 11 | Formulaire contact, téléchargement CV et footer | À vérifier | — |
+| 14 | J2 | 12 | Module Projets | À vérifier | caa1623 |
+| 15 | J2 | 13 | Module Compétences | Validé | 3388819 |
+| 16 | J2 | 14 | Galerie et progression de lecture | Validé | 7b20bd0 |
+| 17 | J3 | 17 | Réglages SEO et métadonnées sociales | Validé | feat: ajoute les réglages SEO |
 
 ---
 
@@ -531,3 +535,34 @@ Lint, TypeScript et `git diff --check` passent. Le rendu animé et la position a
 
 **8. Leçon retenue**
 La galerie réutilise les projets et photos déjà administrables, sans inventer de contenu ni ajouter de table.
+
+---
+
+## Entrée 17 — Étape 17 : réglages SEO et métadonnées sociales
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Validé
+- **Objectif** : administrer les métadonnées bilingues du portfolio et les exposer aux moteurs et plateformes de partage.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/17-module-seo.md`.
+
+**2. Résultat obtenu**
+Page Admin `/admin/seo` avec titres, descriptions, image de partage et publication. Les métadonnées Open Graph et Twitter sont localisées sur l’accueil et les pages de projets ; le profil public et son image Hero servent de repli. Le schéma Supabase existant est réutilisé sans migration.
+
+**3. Problème rencontré**
+Aucun problème bloquant rapporté pendant la validation.
+
+**4. Prompt amélioré**
+À compléter si un écart apparaît pendant les contrôles.
+
+**5. Résultat final**
+Module SEO validé par l’utilisateur.
+
+**6. Vérification**
+`git diff --check` passe. Vérification finale acceptée par l’utilisateur.
+
+**7. Commit lié** : `feat: ajoute les réglages SEO`.
+
+**8. Leçon retenue**
+Conserver une source de repli issue du profil afin que les pages publiques gardent des métadonnées utiles avant la configuration SEO.

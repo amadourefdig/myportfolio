@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import fr from "@/messages/fr.json";
 import en from "@/messages/en.json";
@@ -10,6 +12,33 @@ export const instant = false;
 
 interface ProjectPageProps {
   params: Promise<{ locale: string; slug: string }>;
+}
+
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  await connection();
+  const { locale: routeLocale, slug } = await params;
+  if (routeLocale !== "fr" && routeLocale !== "en") notFound();
+
+  const locale: Locale = routeLocale;
+  const project = await getPublishedProject(locale, slug);
+  if (!project) notFound();
+
+  return {
+    title: project.title,
+    description: project.shortDescription,
+    openGraph: {
+      type: "article",
+      title: project.title,
+      description: project.shortDescription,
+      images: [{ url: project.image.src, alt: project.image.alt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.shortDescription,
+      images: [project.image.src],
+    },
+  };
 }
 
 async function ProjectPageContent({ params }: ProjectPageProps) {
