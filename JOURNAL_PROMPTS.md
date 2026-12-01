@@ -32,6 +32,7 @@
 | 22 | J3 | 22 | Boîte de réception des messages | Migration appliquée, à vérifier | — |
 | 23 | J3 | 23 | Mode maintenance et sidebar Admin | Migration appliquée, à vérifier | — |
 | 24 | J3 | 24 | Identité visuelle de l’Admin | À vérifier | — |
+| 25 | J3 | 25 | Logo distinct en thème sombre | Migration à valider | — |
 
 ---
 
@@ -738,3 +739,25 @@ Le shell Admin reçoit le logo enregistré et l’affiche avec un texte de marqu
 Téléverser le logo et le favicon depuis `/admin/profil`, enregistrer, vérifier le logo dans la sidebar/en-tête de l’Admin et le favicon sur `/admin` et `/admin/login`. En l’absence d’assets, le logo texte et le favicon par défaut restent visibles.
 
 **4. Commit lié** : à créer après vérification.
+
+---
+
+## Entrée 25 — Étape 25 : logo distinct en thème sombre
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Code prêt, migration à valider puis vérification manuelle
+- **Objectif** : téléverser un logo alternatif pour le thème sombre et l’afficher selon le thème dans le portfolio et l’Admin.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/25-logo-mode-sombre.md`.
+
+**2. Résultat obtenu**
+Le formulaire Profil accepte un logo sombre facultatif. Le site public et l’Admin choisissent le logo selon la classe de thème. En l’absence de logo sombre, le logo clair reste utilisé.
+
+**3. Migration proposée**
+La migration `20261201040000_profile_dark_logo.sql` ajoute `logo_sombre_url` à `profil`, sans modifier les politiques RLS. Une copie est disponible dans `supabase/proposals/25-profile-dark-logo.sql` pour relecture.
+
+**4. Vérification**
+Après application de la migration : téléverser un logo sombre depuis `/admin/profil`, confirmer le remplacement si nécessaire, vérifier le logo en mode clair et sombre sur le site et dans l’Admin, puis vérifier le repli sur le logo clair lorsque le logo sombre n’est pas renseigné.
+
+**5. Commit lié** : à créer après validation.

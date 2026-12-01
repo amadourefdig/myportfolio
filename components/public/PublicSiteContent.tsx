@@ -17,7 +17,7 @@ export async function PublicSiteContent({ locale, messages, children }: { locale
   const profile = await getPublishedProfile(locale)
   return <>
     <ScrollProgress label={messages.navigation.scrollProgressLabel} />
-    <SiteHeader locale={locale} copy={messages.navigation} logoUrl={profile?.logoUrl} />
+    <SiteHeader locale={locale} copy={messages.navigation} logoUrl={profile?.logoUrl} logoDarkUrl={profile?.darkLogoUrl} />
     {children}
     <SiteFooter locale={locale} copy={messages.footer} />
   </>

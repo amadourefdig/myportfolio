@@ -78,7 +78,7 @@ export async function saveProfile(
 
   if (currentError) return failure('Impossible de charger le profil. Réessaie plus tard.')
   const current = currentData as unknown as ProfileRecord | null
-  const { photo, heroPhoto, galleryPhoto, logo, favicon, cv } = parsed.data
+  const { photo, heroPhoto, galleryPhoto, logo, logoDark, favicon, cv } = parsed.data
   const { error: heroColumnError } = await supabase.from('profil').select('photo_hero_url').eq('id', 1).maybeSingle()
   const heroColumnAvailable = !heroColumnError
   if (heroPhoto && !heroColumnAvailable) {
@@ -94,10 +94,16 @@ export async function saveProfile(
   if ((logo || favicon) && !brandColumnsAvailable) {
     return failure('La base doit d’abord recevoir la migration du logo et du favicon.', { [logo ? 'logo' : 'favicon']: 'Migration de la base requise.' })
   }
+  const { error: darkLogoColumnError } = await supabase.from('profil').select('logo_sombre_url').eq('id', 1).maybeSingle()
+  const darkLogoColumnAvailable = !darkLogoColumnError
+  if (logoDark && !darkLogoColumnAvailable) {
+    return failure('La base doit d’abord recevoir la migration du logo sombre.', { logoDark: 'Migration de la base requise.' })
+  }
   const replacePhotoConfirmed = formData.get('confirmPhotoReplacement') === 'on'
   const replaceHeroPhotoConfirmed = formData.get('confirmHeroPhotoReplacement') === 'on'
   const replaceGalleryPhotoConfirmed = formData.get('confirmGalleryPhotoReplacement') === 'on'
   const replaceLogoConfirmed = formData.get('confirmLogoReplacement') === 'on'
+  const replaceLogoDarkConfirmed = formData.get('confirmLogoDarkReplacement') === 'on'
   const replaceFaviconConfirmed = formData.get('confirmFaviconReplacement') === 'on'
   const replaceCvConfirmed = formData.get('confirmCvReplacement') === 'on'
 
@@ -113,6 +119,9 @@ export async function saveProfile(
   if (logo && current?.logo_url && !replaceLogoConfirmed) {
     return failure('Confirme le remplacement du logo actuel.', { logo: 'Confirmation requise.' })
   }
+  if (logoDark && current?.logo_sombre_url && !replaceLogoDarkConfirmed) {
+    return failure('Confirme le remplacement du logo sombre actuel.', { logoDark: 'Confirmation requise.' })
+  }
   if (favicon && current?.favicon_url && !replaceFaviconConfirmed) {
     return failure('Confirme le remplacement du favicon actuel.', { favicon: 'Confirmation requise.' })
   }
@@ -121,10 +130,10 @@ export async function saveProfile(
   }
 
   try {
-    for (const file of [photo, heroPhoto, galleryPhoto, logo, favicon, cv]) {
+    for (const file of [photo, heroPhoto, galleryPhoto, logo, logoDark, favicon, cv]) {
       if (file && !(await validFileSignature(file, file === favicon))) {
         return failure('Le contenu du fichier ne correspond pas à son format.', {
-          [file === photo ? 'photo' : file === heroPhoto ? 'heroPhoto' : file === galleryPhoto ? 'galleryPhoto' : file === logo ? 'logo' : file === favicon ? 'favicon' : 'cv']: 'Fichier invalide.',
+          [file === photo ? 'photo' : file === heroPhoto ? 'heroPhoto' : file === galleryPhoto ? 'galleryPhoto' : file === logo ? 'logo' : file === logoDark ? 'logoDark' : file === favicon ? 'favicon' : 'cv']: 'Fichier invalide.',
         })
       }
     }
@@ -137,6 +146,7 @@ export async function saveProfile(
   let heroPhotoUrl = current?.photo_hero_url ?? null
   let galleryPhotoUrl = current?.photo_galerie_url ?? null
   let logoUrl = current?.logo_url ?? null
+  let darkLogoUrl = current?.logo_sombre_url ?? null
   let faviconUrl = current?.favicon_url ?? null
   let cvUrl = current?.url_cv ?? null
 
@@ -162,6 +172,7 @@ export async function saveProfile(
     if (heroPhoto) heroPhotoUrl = await uploadFile(heroPhoto, 'images')
     if (galleryPhoto) galleryPhotoUrl = await uploadFile(galleryPhoto, 'images')
     if (logo) logoUrl = await uploadFile(logo, 'images')
+    if (logoDark) darkLogoUrl = await uploadFile(logoDark, 'images')
     if (favicon) faviconUrl = await uploadFile(favicon, 'images')
     if (cv) cvUrl = await uploadFile(cv, 'cv')
 
@@ -183,6 +194,7 @@ export async function saveProfile(
       ...(heroColumnAvailable ? { photo_hero_url: heroPhotoUrl } : {}),
       ...(galleryColumnAvailable ? { photo_galerie_url: galleryPhotoUrl } : {}),
       ...(brandColumnsAvailable ? { logo_url: logoUrl, favicon_url: faviconUrl } : {}),
+      ...(darkLogoColumnAvailable ? { logo_sombre_url: darkLogoUrl } : {}),
     }
     const { error } = await supabase.from('profil').upsert(profileUpdate, { onConflict: 'id' })
 
@@ -204,6 +216,9 @@ export async function saveProfile(
       : null,
     logo && current?.logo_url && replaceLogoConfirmed
       ? { bucket: 'images' as const, path: getStoragePath(current.logo_url, 'images') }
+      : null,
+    logoDark && current?.logo_sombre_url && replaceLogoDarkConfirmed
+      ? { bucket: 'images' as const, path: getStoragePath(current.logo_sombre_url, 'images') }
       : null,
     favicon && current?.favicon_url && replaceFaviconConfirmed
       ? { bucket: 'images' as const, path: getStoragePath(current.favicon_url, 'images') }

@@ -14,11 +14,12 @@ interface SiteHeaderProps {
   locale: Locale;
   copy: SiteMessages["navigation"];
   logoUrl?: string | null;
+  logoDarkUrl?: string | null;
 }
 
 const sectionIds = ["gallery", "about", "skills", "projects", "experience", "contact"] as const;
 
-export function SiteHeader({ locale, copy, logoUrl }: SiteHeaderProps) {
+export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -96,7 +97,8 @@ export function SiteHeader({ locale, copy, logoUrl }: SiteHeaderProps) {
             href={`/${locale}`}
             className="inline-flex min-h-11 items-center font-heading text-xl font-bold text-foreground"
           >
-            {logoUrl ? <Image src={logoUrl} alt="Pulart" width={160} height={52} priority className="h-10 w-auto max-w-36 object-contain" /> : 'Pulart'}
+            {logoUrl ? <Image src={logoUrl} alt="Pulart" width={160} height={52} priority className={`h-10 w-auto max-w-36 object-contain ${logoDarkUrl ? 'dark:hidden' : ''}`} /> : <span className={logoDarkUrl ? 'dark:hidden' : ''}>Pulart</span>}
+            {logoDarkUrl && <Image src={logoDarkUrl} alt="Pulart" width={160} height={52} priority className="hidden h-10 w-auto max-w-36 object-contain dark:block" />}
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label={copy.mainLabel}>
