@@ -32,7 +32,7 @@ export default async function HomePage({
   const messages = locale === "fr" ? fr : en;
 
   return (
-    <main className="flex flex-1 flex-col">
+    <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
       <Suspense fallback={<div className="min-h-screen bg-page" aria-hidden="true" />}>
         <Hero locale={locale} copy={messages.hero} />
       </Suspense>

@@ -726,7 +726,7 @@ L’accès public FR/EN et l’accès Admin sont disponibles en ligne. Le mode m
 ## Entrée 29 — Apparitions au défilement
 - **Date et jour** : J3 / 1er décembre 2026
 - **Outil** : Codex
-- **Statut** : Code prêt, validation visuelle utilisateur en attente
+- **Statut** : Commit et push effectués
 - **Objectif** : ajouter des animations d’entrée discrètes aux sections du portfolio.
 
 **1. Prompt initial (CREATE)**
@@ -736,12 +736,34 @@ Ajouter des animations sobres au site, sans bibliothèque externe, en respectant
 Les titres de section, cartes de projet, compétences, expériences, formulaire, galerie et contenus des pages de projet apparaissent progressivement au défilement avec un fondu et une montée de 24 px. Les cartes d’une même liste sont légèrement décalées. Le comportement est désactivé pour les visiteurs ayant choisi « réduire les animations » et le contenu reste visible si `IntersectionObserver` n’est pas disponible.
 
 **3. Fichiers concernés**
-`app/globals.css`, `components/public/ScrollRevealObserver.tsx`, `components/public/PublicSiteContent.tsx`, `components/public/SectionHeading.tsx`, `components/public/AboutSection.tsx`, `components/public/SkillGroups.tsx`, `components/public/ProjectsSection.tsx`, `components/public/ExperienceSection.tsx`, `components/public/ContactForm.tsx`, `components/public/GallerySection.tsx`, `components/public/GalleryOrbit.tsx`, `components/public/ProjectDetail.tsx`.
+`app/globals.css`, `components/public/ScrollRevealObserver.tsx`, `components/public/PublicSiteContent.tsx`, `components/public/SectionHeading.tsx`, `components/public/AboutSection.tsx`, `components/public/SkillGroups.tsx`, `components/public/ProjectsSection.tsx`, `components/public/ExperienceSection.tsx`, `components/public/ContactForm.tsx`, `components/public/GallerySection.tsx`, `components/public/GalleryOrbit.tsx`, `components/public/ProjectDetail.tsx`, `components/public/Hero.tsx`, `components/public/ProjectCard.tsx`, `components/public/SiteHeader.tsx`.
 
 **4. Vérification**
-ESLint, TypeScript et `git diff --check` passent. Parcourir l’accueil et une page projet en faisant défiler la page ; vérifier le chargement direct avec une ancre, le thème clair/sombre, FR/EN et `prefers-reduced-motion`.
+ESLint, TypeScript et `git diff --check` passent. Le code a été poussé sur `main` ; contrôler visuellement l’accueil et une page projet, ainsi que le thème clair/sombre, FR/EN et `prefers-reduced-motion`.
 
-**5. Commit lié** : à créer après vérification.
+**5. Commit lié** : `b0cd50a` — `style: animer les transitions du portfolio`.
+
+---
+
+## Entrée 30 — Navigation accessible au clavier
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Code prêt, validation utilisateur en attente
+- **Objectif** : permettre de passer directement au contenu et de garder le focus dans le menu mobile.
+
+**1. Prompt initial (CREATE)**
+Effectuer la revue finale d’accessibilité et d’affichage responsive du portfolio ; corriger les défauts concrets relevés.
+
+**2. Résultat obtenu**
+La navigation comprend un lien bilingue « Aller au contenu principal ». Le menu plein écran retient désormais le focus pendant la navigation au clavier, Échap le ferme et replace le focus sur son bouton, et le choix d’une section déplace ensuite le focus sur son titre.
+
+**3. Fichiers concernés**
+`messages/fr.json`, `messages/en.json`, `components/public/SiteHeader.tsx`, `components/public/SectionHeading.tsx`, `components/public/GallerySection.tsx`, `app/[locale]/(public)/page.tsx`, `components/public/ProjectDetail.tsx`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab révèle le lien d’accès direct, qu’il cible le contenu, que Tab et Maj+Tab restent dans le menu mobile, qu’Échap le ferme, et qu’une section choisie reçoit le focus. Refaire en FR/EN.
+
+**5. Commit lié** : à créer après validation.
 
 ---
 

@@ -24,7 +24,7 @@ export async function GallerySection({ copy, locale }: { copy: SiteMessages["gal
       <Container>
         <header className="gallery-heading" data-scroll-reveal>
           <p className="gallery-eyebrow">{copy.eyebrow}</p>
-          <h2 id="gallery-heading" className="gallery-title">
+          <h2 id="gallery-heading" tabIndex={-1} className="gallery-title">
             <span>{copy.heading}</span>{" "}
             <span className="gallery-title-emphasis">{copy.headingAccent}</span>
           </h2>

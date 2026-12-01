@@ -1,6 +1,7 @@
 {
   "navigation": {
     "mainLabel": "Main navigation",
+    "skipToContent": "Skip to main content",
     "about": "About",
     "gallery": "Gallery",
     "skills": "Skills",

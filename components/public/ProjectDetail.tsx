@@ -18,7 +18,7 @@ export function ProjectDetail({ copy, locale, project }: ProjectDetailProps) {
     .filter((paragraph) => paragraph.trim().length > 0);
 
   return (
-    <main className="flex flex-1 flex-col bg-page pb-16 pt-36 text-foreground lg:pb-24 lg:pt-44">
+    <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col bg-page pb-16 pt-36 text-foreground lg:pb-24 lg:pt-44">
       <Container>
         <Link href={`/${locale}#projects`} className={buttonVariants({ variant: "text" })}>
           <ArrowLeft aria-hidden="true" className="size-5" />

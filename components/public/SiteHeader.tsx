@@ -3,7 +3,7 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/shared/Container";
 import { LanguageSwitcher } from "@/components/public/LanguageSwitcher";
@@ -24,6 +24,7 @@ export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderPro
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
+  const mobileNavigationRef = useRef<HTMLElement>(null);
 
   const links = [
     { id: "gallery", href: `/${locale}#gallery`, label: copy.gallery },
@@ -89,8 +90,34 @@ export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderPro
     setIsMenuOpen(false);
   }
 
+  function keepFocusInsideMobileMenu(event: ReactKeyboardEvent<HTMLElement>) {
+    if (event.key !== "Tab") return;
+
+    const focusableElements = mobileNavigationRef.current?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    if (!focusableElements?.length) return;
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  }
+
   return (
     <header className="site-header fixed inset-x-0 top-0 z-50 bg-page text-foreground backdrop-blur-md">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:min-h-11 focus:rounded-xl focus:bg-surface focus:px-4 focus:py-2 focus:font-semibold focus:text-link focus:shadow-card"
+      >
+        {copy.skipToContent}
+      </a>
       <div className="border-b border-foreground/10">
         <Container className="flex h-20 items-center justify-between gap-4">
           <Link
@@ -152,9 +179,11 @@ export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderPro
 
       {isMenuOpen ? (
         <nav
+          ref={mobileNavigationRef}
           id="mobile-navigation"
           className="mobile-navigation-panel fixed inset-0 z-40 flex flex-col gap-4 overflow-y-auto bg-page px-4 pb-8 pt-24 text-foreground lg:hidden"
           aria-label={copy.mainLabel}
+          onKeyDown={keepFocusInsideMobileMenu}
         >
           {links.map((link, index) => (
             <Link
@@ -165,6 +194,9 @@ export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderPro
               onClick={() => {
                 setActiveSection(link.id);
                 closeMenu();
+                window.setTimeout(() => {
+                  document.getElementById(`${link.id}-heading`)?.focus();
+                }, 0);
               }}
               className={`inline-flex min-h-12 items-center rounded-xl px-4 font-heading text-2xl font-semibold transition-colors hover:bg-foreground/5 ${activeSection === link.id ? "bg-link/10 text-link" : "text-foreground"}`}
             >

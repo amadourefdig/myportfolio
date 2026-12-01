@@ -10,7 +10,7 @@ export function SectionHeading({ id, eyebrow, heading }: SectionHeadingProps) {
       <p className="font-heading text-sm font-semibold uppercase tracking-micro-label text-link">
         {eyebrow}
       </p>
-      <h2 id={id} className="mt-4 max-w-prose font-heading text-h2 font-semibold text-foreground">
+      <h2 id={id} tabIndex={-1} className="mt-4 max-w-prose font-heading text-h2 font-semibold text-foreground">
         {heading}
       </h2>
     </div>
