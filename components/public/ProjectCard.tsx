@@ -35,7 +35,7 @@ export function ProjectCard({
   children,
 }: ProjectCardProps) {
   return (
-    <Card>
+    <Card className="flex h-full flex-col">
       <div className="relative aspect-video overflow-hidden bg-surface">
         <Image
           src={image.src}
@@ -45,7 +45,7 @@ export function ProjectCard({
           className="object-cover grayscale group-hover:grayscale-0"
         />
       </div>
-      <div className="flex flex-col gap-4 p-6">
+      <div className="flex flex-1 flex-col gap-4 p-6">
         <p className="font-heading text-sm font-semibold uppercase tracking-micro-label text-muted">
           N°{String(number).padStart(2, "0")}
         </p>
@@ -65,9 +65,10 @@ export function ProjectCard({
             ))}
           </ul>
         ) : null}
-        {children}
-        {links.demo || links.code ? (
-          <div className="flex flex-wrap gap-2">
+        {children || links.demo || links.code ? (
+          <div className="mt-auto grid justify-items-start gap-2 pt-2">
+            {children}
+            {links.demo || links.code ? <div className="flex flex-wrap gap-2">
             {links.demo ? (
               <a
                 className={cn(buttonVariants({ variant: "text" }))}
@@ -88,6 +89,7 @@ export function ProjectCard({
                 {labels.code}
               </a>
             ) : null}
+            </div> : null}
           </div>
         ) : null}
       </div>

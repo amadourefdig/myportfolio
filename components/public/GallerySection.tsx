@@ -19,10 +19,10 @@ export async function GallerySection({ copy, locale }: { copy: SiteMessages["gal
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="gallery-section scroll-mt-24 overflow-hidden bg-page pt-16 text-foreground lg:pt-24"
+      className="gallery-section scroll-mt-24 overflow-hidden bg-page pt-16 text-foreground md:pt-20 lg:pt-24"
     >
       <Container>
-        <header className="gallery-heading">
+        <header className="gallery-heading" data-scroll-reveal>
           <p className="gallery-eyebrow">{copy.eyebrow}</p>
           <h2 id="gallery-heading" className="gallery-title">
             <span>{copy.heading}</span>{" "}

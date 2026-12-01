@@ -9,9 +9,9 @@ export async function ContactSection({ copy, locale }: { copy: SiteMessages["con
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 bg-surface py-16 text-foreground lg:py-24"
+      className="scroll-mt-24 bg-surface py-16 text-foreground md:py-20 lg:py-24"
     >
-      <Container className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
+      <Container className="grid gap-8 xl:grid-cols-[0.8fr_1.2fr] xl:items-start xl:gap-16">
         <SectionHeading id="contact-heading" eyebrow={copy.eyebrow} heading={copy.heading} />
         <ContactForm locale={locale} copy={copy} />
       </Container>

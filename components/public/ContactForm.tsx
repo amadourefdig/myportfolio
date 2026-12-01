@@ -6,7 +6,7 @@ import type { Locale, SiteMessages } from '@/lib/messages'
 import { sendContactMessage, type ContactActionState } from '@/app/[locale]/(public)/contact/actions'
 
 const initialState: ContactActionState = { status: 'idle', message: '' }
-const inputClassName = 'min-h-12 w-full rounded-xl border border-ink/20 bg-page px-4 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link'
+const inputClassName = 'min-h-12 w-full rounded-xl border border-foreground/30 bg-page px-4 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link'
 
 export function ContactForm({ locale, copy }: { locale: Locale; copy: SiteMessages['contact'] }) {
   const [state, action, pending] = useActionState(sendContactMessage.bind(null, locale), initialState)
@@ -50,7 +50,7 @@ export function ContactForm({ locale, copy }: { locale: Locale; copy: SiteMessag
   }
 
   return (
-    <form ref={formRef} action={action} onSubmit={validateBeforeSubmit} className="glass-surface grid gap-5 rounded-2xl p-6 md:p-8">
+    <form ref={formRef} action={action} onSubmit={validateBeforeSubmit} data-scroll-reveal className="glass-surface grid w-full max-w-3xl gap-5 rounded-2xl p-6 md:p-8">
       <input type="hidden" name="startedAt" defaultValue="" />
       <div aria-hidden="true" className="absolute -left-[10000px] top-auto size-px overflow-hidden">
         <label htmlFor="contact-website">Website</label>
@@ -74,7 +74,7 @@ export function ContactForm({ locale, copy }: { locale: Locale; copy: SiteMessag
           {state.message}
         </p>
       )}
-      <button type="submit" disabled={pending} className="inline-flex min-h-12 w-fit items-center justify-center rounded-xl bg-gold px-5 font-heading text-lg font-semibold text-ink transition-colors hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:cursor-not-allowed disabled:opacity-60">
+      <button type="submit" disabled={pending} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-gold px-5 font-heading text-lg font-semibold text-ink transition-colors hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit">
         {pending ? copy.sendingLabel : copy.submitLabel}
       </button>
     </form>

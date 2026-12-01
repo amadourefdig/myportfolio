@@ -723,6 +723,28 @@ L’accès public FR/EN et l’accès Admin sont disponibles en ligne. Le mode m
 
 ---
 
+## Entrée 28 — Ergonomie et mise en page du portfolio
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Code prêt, validation visuelle utilisateur en attente
+- **Objectif** : améliorer la lisibilité et la cohérence responsive de l’ensemble du portfolio avant l’étape des animations.
+
+**1. Prompt initial (CREATE)**
+Améliorer l’ergonomie, la lisibilité et les mises en page sur tout le site, avant de passer aux animations.
+
+**2. Résultat obtenu**
+Les sections gardent une mise en page empilée jusqu’aux grands écrans, les projets profitent d’une grille qui s’adapte au nombre de créations et leurs commandes restent alignées. Les espacements sont plus progressifs entre mobile, tablette et ordinateur. Les champs du formulaire de contact ont un contour mieux visible dans les deux thèmes, les actions sont plus faciles à toucher sur mobile, les paragraphes du parcours sont limités en largeur et le pied de page suit le contraste prévu dans les règles de design. Aucune nouvelle animation n’a été ajoutée.
+
+**3. Fichiers concernés**
+`components/public/AboutSection.tsx`, `components/public/ContactForm.tsx`, `components/public/ContactSection.tsx`, `components/public/ExperienceSection.tsx`, `components/public/GallerySection.tsx`, `components/public/Hero.tsx`, `components/public/ProjectCard.tsx`, `components/public/ProjectsSection.tsx`, `components/public/SiteFooter.tsx`, `components/public/SkillsSection.tsx`.
+
+**4. Vérification**
+ESLint, TypeScript et `git diff --check` passent. Vérifier le portfolio en FR et EN, en clair et sombre, aux largeurs mobile, tablette et ordinateur : navigation, sections, grille de projets, formulaire de contact et pied de page.
+
+**5. Commit lié** : à créer après vérification.
+
+---
+
 ## Entrée 24 — Étape 24 : identité visuelle de l’Admin
 - **Date et jour** : J3 / 1er décembre 2026
 - **Outil** : Codex
@@ -783,3 +805,25 @@ L’Admin expose son propre manifeste PWA et génère deux tailles d’icône à
 ESLint et TypeScript passent. Après déploiement, ouvrir `/admin`, vérifier le manifeste et les icônes PNG, puis utiliser l’option du navigateur « Installer » ou « Ajouter à l’écran d’accueil ». Vérifier que l’application s’ouvre sur `/admin` en fenêtre autonome. Le mode hors ligne n’est pas inclus.
 
 **5. Commit lié** : à créer après vérification.
+
+---
+
+## Entrée 27 — Étape 27 : affichage des compétences
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Code prêt, vérification visuelle à faire
+- **Objectif** : améliorer la lisibilité de la section Compétences et réduire sa longueur initiale.
+
+**1. Prompt initial (CREATE)**
+Optimiser l’UX et l’UI de l’affichage des compétences, notamment avec une commande « Voir plus ».
+
+**2. Résultat obtenu**
+La section affiche d’abord deux catégories afin de garder une grille équilibrée, puis révèle les autres avec un bouton accessible « Voir plus » / « Voir moins ». Le titre et le compteur peuvent passer sur deux lignes sans se chevaucher. La section garde une colonne jusqu’aux grands écrans, et le bouton s’étend sur toute la largeur sur mobile. Les cartes indiquent le nombre de compétences par catégorie et les niveaux affichent aussi leur valeur numérique. Les libellés sont bilingues.
+
+**3. Fichiers concernés**
+`components/public/SkillsSection.tsx`, `components/public/SkillGroups.tsx`, `messages/fr.json`, `messages/en.json`.
+
+**4. Vérification**
+ESLint, TypeScript et `git diff --check` passent. Contrôler visuellement les vues FR et EN avec 0, 3 et plus de 3 catégories; utiliser le bouton au clavier et vérifier `aria-expanded`. Vérifier les deux thèmes et l’affichage mobile.
+
+**5. Commit lié** : à créer après validation.

@@ -46,7 +46,13 @@
     "eyebrow": "Skills",
     "heading": "My skills",
     "emptyState": "Add your actual skills in the Admin area to display them here.",
-    "levelLabel": "Level"
+    "levelLabel": "Level",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "categorySingular": "category",
+    "categoryPlural": "categories",
+    "skillSingular": "skill",
+    "skillPlural": "skills"
   },
   "projects": {
     "eyebrow": "Projects",

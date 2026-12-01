@@ -37,14 +37,14 @@ export async function Hero({ locale, copy }: HeroProps) {
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <Link
               href={`/${locale}#projects`}
-              className={buttonVariants({ variant: "cta" })}
+              className={buttonVariants({ variant: "cta", className: "w-full sm:w-fit" })}
             >
               {copy.projectsAction}
               <ArrowDownRight aria-hidden="true" className="size-5" />
             </Link>
             <Link
               href={`/${locale}#contact`}
-              className={buttonVariants({ variant: "secondary" })}
+              className={buttonVariants({ variant: "secondary", className: "w-full sm:w-fit" })}
             >
               {copy.contactAction}
               <ArrowUpRight aria-hidden="true" className="size-5" />

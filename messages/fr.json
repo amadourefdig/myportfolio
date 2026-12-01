@@ -46,7 +46,13 @@
     "eyebrow": "Compétences",
     "heading": "Mes compétences",
     "emptyState": "Ajoute tes compétences réelles depuis l’espace Admin pour les afficher ici.",
-    "levelLabel": "Niveau"
+    "levelLabel": "Niveau",
+    "showMore": "Voir plus",
+    "showLess": "Voir moins",
+    "categorySingular": "catégorie",
+    "categoryPlural": "catégories",
+    "skillSingular": "compétence",
+    "skillPlural": "compétences"
   },
   "projects": {
     "eyebrow": "Projets",
