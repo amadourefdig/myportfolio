@@ -661,7 +661,7 @@ Ajouter des colonnes nullable pour les deux URL, conserver un repli vers le favi
 À vérifier après enregistrement de vraies images depuis l’Admin.
 
 **6. Vérification**
-La migration `20261201010000` figure dans l’historique distant Supabase. ESLint, TypeScript et `git diff --check` passent. Téléverser logo et favicon, puis vérifier navbar et onglet du navigateur sur `/fr` et `/en`, en clair/sombre et sur mobile.
+La migration `20261201010000` figure dans l’historique distant Supabase. ESLint, TypeScript et `git diff --check` passent. La navigation publique FR/EN et les deux thèmes ont été contrôlés en ligne. Le formulaire contact est affiché, mais aucun envoi réel n’a été déclenché. Le favicon et le rendu mobile restent à contrôler visuellement.
 
 **7. Commit lié** : `feat: complète les réglages visuels et sociaux`.
 
@@ -692,7 +692,7 @@ Valider séparément les champs visibles du formulaire et garder le contrôle du
 La validation côté navigateur ne signale plus le champ de délai comme une erreur de texte et indique si le nom ou l’e-mail est invalide. La politique d’insertion publique limitée est appliquée sur Supabase. En l’absence de configuration Resend, le message est enregistré et le formulaire l’indique clairement.
 
 **6. Vérification**
-La migration `20261201020000` figure dans l’historique distant Supabase. ESLint ciblé et `git diff --check` passent. Contrôler l’envoi du formulaire FR/EN, la notification e-mail, l’accès Admin, le statut lu/non lu et la confirmation avant suppression.
+La migration `20261201020000` figure dans l’historique distant Supabase. ESLint ciblé et `git diff --check` passent. Le formulaire et ses trois champs sont présents en FR et en EN sur le site en ligne. Aucun message de test n’a été envoyé : la notification e-mail, la réception Admin et le statut lu/non lu restent donc à contrôler.
 
 **7. Commit lié** : à créer après validation.
 
@@ -717,7 +717,7 @@ Ajout d’un module Admin pour régler le titre, le message et le libellé bilin
 La migration `20261201030000_maintenance_mode.sql` ajoute les champs à `apparence` et vérifie en base que le contenu et la destination sont complets lorsque la maintenance est activée. Elle conserve les politiques RLS existantes. Après validation de l’utilisateur, elle a été appliquée au projet Supabase `amadourefdig`.
 
 **4. Vérification**
-À effectuer : enregistrer les textes dans les deux langues, activer la maintenance, contrôler les pages publiques FR/EN et les détails de projets, vérifier le CTA, l’accès Admin et la navigation sidebar mobile/desktop, puis désactiver la maintenance et confirmer le retour du site.
+L’accès public FR/EN et l’accès Admin sont disponibles en ligne. Le mode maintenance, son CTA et le panneau mobile n’ont pas été activés pendant cette passe, afin de ne pas modifier l’état public du site. Ils restent à vérifier manuellement, avec retour du mode maintenance à l’état initial.
 
 **5. Commit lié** : à créer après vérification.
 
@@ -736,7 +736,7 @@ Afficher le logo Pulart dans l’en-tête de l’Admin et appliquer le favicon e
 Le shell Admin reçoit le logo enregistré et l’affiche avec un texte de marque de repli. Le layout racine `/admin` utilise le favicon du profil publié, y compris sur la page de connexion. La sauvegarde du profil revalide aussi le layout Admin.
 
 **3. Vérification**
-Téléverser le logo et le favicon depuis `/admin/profil`, enregistrer, vérifier le logo dans la sidebar/en-tête de l’Admin et le favicon sur `/admin` et `/admin/login`. En l’absence d’assets, le logo texte et le favicon par défaut restent visibles.
+La page `/admin/profil` est accessible en ligne ; l’en-tête Admin affiche le logo enregistré et les modules restent navigables depuis la sidebar. Le thème clair et le thème sombre ont été visualisés. Le favicon sur `/admin` et `/admin/login` n’a pas été vérifié indépendamment dans l’onglet du navigateur.
 
 **4. Commit lié** : à créer après vérification.
 
@@ -754,10 +754,10 @@ Voir `prompts/25-logo-mode-sombre.md`.
 **2. Résultat obtenu**
 Le formulaire Profil accepte un logo sombre facultatif. Le site public et l’Admin choisissent le logo selon la classe de thème. En l’absence de logo sombre, le logo clair reste utilisé.
 
-**3. Migration proposée**
-La migration `20261201040000_profile_dark_logo.sql` ajoute `logo_sombre_url` à `profil`, sans modifier les politiques RLS. Une copie est disponible dans `supabase/proposals/25-profile-dark-logo.sql` pour relecture.
+**3. Migration appliquée**
+La migration `20261201040000_profile_dark_logo.sql` ajoute `logo_sombre_url` à `profil`, sans modifier les politiques RLS. Elle a été appliquée au projet Supabase `amadourefdig` après autorisation de l’utilisateur.
 
 **4. Vérification**
-Après application de la migration : téléverser un logo sombre depuis `/admin/profil`, confirmer le remplacement si nécessaire, vérifier le logo en mode clair et sombre sur le site et dans l’Admin, puis vérifier le repli sur le logo clair lorsque le logo sombre n’est pas renseigné.
+La page Admin en ligne charge les deux URL de logo enregistrées. Le changement clair/sombre a été vérifié visuellement dans l’Admin, puis le thème sombre a été restauré. Le portfolio public charge en FR et EN ; son basculement clair/sombre fonctionne aussi. Le logo sombre paraît peu contrasté sur l’en-tête sombre : à revoir avec un visuel plus clair. Le repli sans logo sombre et le rendu mobile n’ont pas été vérifiés.
 
 **5. Commit lié** : à créer après validation.
