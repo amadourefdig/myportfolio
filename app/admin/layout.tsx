@@ -23,11 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
     }
 
     return {
+      manifest: '/admin/manifest.webmanifest',
       icons: { icon: faviconUrl ?? '/favicon-default.ico' },
       robots: { index: false, follow: false },
     }
   } catch {
     return {
+      manifest: '/admin/manifest.webmanifest',
       icons: { icon: '/favicon-default.ico' },
       robots: { index: false, follow: false },
     }

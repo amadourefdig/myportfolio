@@ -761,3 +761,25 @@ La migration `20261201040000_profile_dark_logo.sql` ajoute `logo_sombre_url` à 
 La page Admin en ligne charge les deux URL de logo enregistrées. Le changement clair/sombre a été vérifié visuellement dans l’Admin, puis le thème sombre a été restauré. Le portfolio public charge en FR et EN ; son basculement clair/sombre fonctionne aussi. Le logo sombre paraît peu contrasté sur l’en-tête sombre : à revoir avec un visuel plus clair. Le repli sans logo sombre et le rendu mobile n’ont pas été vérifiés.
 
 **5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 26 — Étape 26 : Admin installable comme application
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Code prêt, vérification après déploiement
+- **Objectif** : permettre d’ajouter l’espace Admin à l’écran d’accueil comme application autonome, avec le favicon personnalisé comme icône.
+
+**1. Prompt initial (CREATE)**
+Ajouter un manifeste limité à `/admin`, un affichage autonome et des icônes PNG 192×192 et 512×512 générées depuis le favicon configuré dans le profil. Réutiliser le champ favicon existant afin d’éviter une nouvelle migration.
+
+**2. Résultat obtenu**
+L’Admin expose son propre manifeste PWA et génère deux tailles d’icône à la demande à partir du favicon téléversé. Si aucun favicon personnalisé n’est présent, le manifeste utilise le favicon Pulart par défaut. Le champ de profil précise maintenant que le favicon sert aussi d’icône d’application.
+
+**3. Fichiers concernés**
+`app/admin/layout.tsx`, `app/admin/manifest.ts`, `app/admin/pwa-icon-192/icon.tsx`, `app/admin/pwa-icon-512/icon.tsx`, `lib/admin/create-pwa-icon.tsx`, `app/admin/(dashboard)/profil/profile-form.tsx`.
+
+**4. Vérification**
+ESLint et TypeScript passent. Après déploiement, ouvrir `/admin`, vérifier le manifeste et les icônes PNG, puis utiliser l’option du navigateur « Installer » ou « Ajouter à l’écran d’accueil ». Vérifier que l’application s’ouvre sur `/admin` en fenêtre autonome. Le mode hors ligne n’est pas inclus.
+
+**5. Commit lié** : à créer après vérification.
