@@ -36,7 +36,7 @@ export function ProjectDetail({ copy, locale, project }: ProjectDetailProps) {
             {project.shortDescription}
           </p>
 
-          <div className="relative mt-8 aspect-video overflow-hidden rounded-2xl bg-surface">
+          <div data-scroll-reveal className="relative mt-8 aspect-video overflow-hidden rounded-2xl bg-surface">
             <Image
               src={project.image.src}
               alt={project.image.alt}
@@ -47,8 +47,8 @@ export function ProjectDetail({ copy, locale, project }: ProjectDetailProps) {
             />
           </div>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16">
-            <section aria-labelledby="project-description-heading">
+          <div className="mt-12 grid gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16" data-scroll-reveal-stagger>
+            <section data-scroll-reveal aria-labelledby="project-description-heading">
               <h2
                 id="project-description-heading"
                 className="font-heading text-2xl font-semibold text-foreground md:text-h3"
@@ -64,7 +64,7 @@ export function ProjectDetail({ copy, locale, project }: ProjectDetailProps) {
               </div>
             </section>
 
-            <aside className="glass-surface rounded-2xl p-6 md:p-8">
+            <aside data-scroll-reveal className="glass-surface rounded-2xl p-6 md:p-8">
               <h2 className="font-heading text-xl font-semibold text-foreground">
                 {copy.technologiesHeading}
               </h2>

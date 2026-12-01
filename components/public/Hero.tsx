@@ -20,38 +20,38 @@ export async function Hero({ locale, copy }: HeroProps) {
       className="hero-atmosphere relative flex items-center overflow-hidden bg-page pb-16 pt-36 text-foreground lg:pb-24 lg:pt-44"
     >
       <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-        <div className="hero-reveal relative z-10">
-          <p className="mb-6 font-heading text-sm font-semibold uppercase tracking-micro-label text-link">
+        <div className="relative z-10">
+          <p className="hero-reveal hero-reveal--eyebrow mb-6 font-heading text-sm font-semibold uppercase tracking-micro-label text-link">
             {copy.eyebrow}
           </p>
-          <h1 id="hero-heading" className="max-w-prose break-words font-heading text-hero font-bold text-foreground">
+          <h1 id="hero-heading" className="hero-reveal hero-reveal--title max-w-prose break-words font-heading text-hero font-bold text-foreground">
             {profile?.name || copy.fallbackName}
           </h1>
-          <h2 className="mt-6 max-w-prose font-heading text-2xl font-semibold text-gold-text md:text-h3">
+          <h2 className="hero-reveal hero-reveal--subtitle mt-6 max-w-prose font-heading text-2xl font-semibold text-gold-text md:text-h3">
             {profile?.title || copy.fallbackTitle}
           </h2>
-          <p className="mt-6 max-w-prose text-base text-muted lg:text-lg">
+          <p className="hero-reveal hero-reveal--introduction mt-6 max-w-prose text-base text-muted lg:text-lg">
             {profile?.introduction || copy.fallbackIntroduction}
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <Link
               href={`/${locale}#projects`}
-              className={buttonVariants({ variant: "cta", className: "w-full sm:w-fit" })}
+              className={buttonVariants({ variant: "cta", className: "hero-reveal hero-reveal--action-first w-full sm:w-fit" })}
             >
               {copy.projectsAction}
               <ArrowDownRight aria-hidden="true" className="size-5" />
             </Link>
             <Link
               href={`/${locale}#contact`}
-              className={buttonVariants({ variant: "secondary", className: "w-full sm:w-fit" })}
+              className={buttonVariants({ variant: "secondary", className: "hero-reveal hero-reveal--action-second w-full sm:w-fit" })}
             >
               {copy.contactAction}
               <ArrowUpRight aria-hidden="true" className="size-5" />
             </Link>
           </div>
 
-          <div className="signature-line mt-12" aria-hidden="true">
+          <div className="hero-reveal hero-reveal--signature signature-line mt-12" aria-hidden="true">
             <span className="signature-segment signature-segment--accent" />
             <span className="signature-segment signature-segment--blue" />
             <span className="signature-segment signature-segment--separator" />

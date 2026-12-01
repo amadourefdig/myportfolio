@@ -723,6 +723,28 @@ L’accès public FR/EN et l’accès Admin sont disponibles en ligne. Le mode m
 
 ---
 
+## Entrée 29 — Apparitions au défilement
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Code prêt, validation visuelle utilisateur en attente
+- **Objectif** : ajouter des animations d’entrée discrètes aux sections du portfolio.
+
+**1. Prompt initial (CREATE)**
+Ajouter des animations sobres au site, sans bibliothèque externe, en respectant la préférence de réduction des animations.
+
+**2. Résultat obtenu**
+Les titres de section, cartes de projet, compétences, expériences, formulaire, galerie et contenus des pages de projet apparaissent progressivement au défilement avec un fondu et une montée de 24 px. Les cartes d’une même liste sont légèrement décalées. Le comportement est désactivé pour les visiteurs ayant choisi « réduire les animations » et le contenu reste visible si `IntersectionObserver` n’est pas disponible.
+
+**3. Fichiers concernés**
+`app/globals.css`, `components/public/ScrollRevealObserver.tsx`, `components/public/PublicSiteContent.tsx`, `components/public/SectionHeading.tsx`, `components/public/AboutSection.tsx`, `components/public/SkillGroups.tsx`, `components/public/ProjectsSection.tsx`, `components/public/ExperienceSection.tsx`, `components/public/ContactForm.tsx`, `components/public/GallerySection.tsx`, `components/public/GalleryOrbit.tsx`, `components/public/ProjectDetail.tsx`.
+
+**4. Vérification**
+ESLint, TypeScript et `git diff --check` passent. Parcourir l’accueil et une page projet en faisant défiler la page ; vérifier le chargement direct avec une ancre, le thème clair/sombre, FR/EN et `prefers-reduced-motion`.
+
+**5. Commit lié** : à créer après vérification.
+
+---
+
 ## Entrée 28 — Ergonomie et mise en page du portfolio
 - **Date et jour** : J3 / 1er décembre 2026
 - **Outil** : Codex

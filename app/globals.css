@@ -166,7 +166,61 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
   animation-delay: 120ms;
 }
 
+.hero-reveal--eyebrow { animation-delay: 40ms; }
+.hero-reveal--title { animation-delay: 90ms; }
+.hero-reveal--subtitle { animation-delay: 140ms; }
+.hero-reveal--introduction { animation-delay: 190ms; }
+.hero-reveal--action-first { animation-delay: 240ms; }
+.hero-reveal--action-second { animation-delay: 290ms; }
+.hero-reveal--signature { animation-delay: 340ms; }
+
+.project-image {
+  transition: transform 300ms ease-out;
+}
+
+.group:hover .project-image {
+  filter: grayscale(0);
+  transform: scale(1.04);
+}
+
+.mobile-navigation-panel {
+  animation: mobile-navigation-in 300ms ease-out both;
+}
+
+.has-scroll-reveal [data-scroll-reveal] {
+  transition:
+    opacity 600ms ease-out,
+    transform 600ms ease-out;
+  transition-delay: var(--scroll-reveal-delay, 0ms);
+}
+
+.has-scroll-reveal [data-scroll-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+}
+
+.has-scroll-reveal [data-scroll-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+[data-scroll-reveal-stagger] > :nth-child(2) { --scroll-reveal-delay: 80ms; }
+[data-scroll-reveal-stagger] > :nth-child(3) { --scroll-reveal-delay: 160ms; }
+[data-scroll-reveal-stagger] > :nth-child(4) { --scroll-reveal-delay: 240ms; }
+
 @keyframes pulart-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobile-navigation-in {
   from {
     opacity: 0;
     transform: translateY(24px);
@@ -181,6 +235,24 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
 @media (prefers-reduced-motion: reduce) {
   .hero-reveal {
     animation: none;
+  }
+
+  .project-image {
+    transition: none;
+  }
+
+  .group:hover .project-image {
+    transform: none;
+  }
+
+  .mobile-navigation-panel {
+    animation: none;
+  }
+
+  .has-scroll-reveal [data-scroll-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

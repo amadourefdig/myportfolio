@@ -47,6 +47,7 @@ export function GalleryOrbit({
     <div
       ref={orbitRef}
       className="gallery-orbit mx-auto"
+      data-scroll-reveal
       role="region"
       aria-label={projectLabel}
       aria-describedby="gallery-drag-label"

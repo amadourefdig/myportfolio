@@ -6,7 +6,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ id, eyebrow, heading }: SectionHeadingProps) {
   return (
-    <div>
+    <div data-scroll-reveal>
       <p className="font-heading text-sm font-semibold uppercase tracking-micro-label text-link">
         {eyebrow}
       </p>

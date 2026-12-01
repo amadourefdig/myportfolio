@@ -153,7 +153,7 @@ export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderPro
       {isMenuOpen ? (
         <nav
           id="mobile-navigation"
-          className="fixed inset-0 z-40 flex flex-col gap-4 overflow-y-auto bg-page px-4 pb-8 pt-24 text-foreground lg:hidden"
+          className="mobile-navigation-panel fixed inset-0 z-40 flex flex-col gap-4 overflow-y-auto bg-page px-4 pb-8 pt-24 text-foreground lg:hidden"
           aria-label={copy.mainLabel}
         >
           {links.map((link, index) => (

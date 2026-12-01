@@ -42,7 +42,7 @@ export function ProjectCard({
           alt={image.alt}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="object-cover grayscale group-hover:grayscale-0"
+          className="project-image object-cover grayscale"
         />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">
