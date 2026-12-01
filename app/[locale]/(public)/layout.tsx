@@ -5,9 +5,7 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
-import { SiteFooter } from "@/components/public/SiteFooter";
-import { SiteHeader } from "@/components/public/SiteHeader";
-import { ScrollProgress } from "@/components/public/ScrollProgress";
+import { PublicSiteContent } from "@/components/public/PublicSiteContent";
 import { getPublishedSeo } from "@/lib/queries/seo";
 import { getPublishedProfile } from "@/lib/queries/profile";
 import type { Locale } from "@/lib/messages";
@@ -70,11 +68,10 @@ export default async function PublicLayout({ children, params }: PublicLayoutPro
 
   return (
     <div lang={locale} className="flex min-h-screen flex-col">
-      <ScrollProgress label={messages.navigation.scrollProgressLabel} />
-      <Suspense fallback={null}><SiteHeader locale={locale} copy={messages.navigation} logoUrl={(await getPublishedProfile(locale))?.logoUrl} /></Suspense>
-      {children}
-      <Suspense fallback={<footer className="min-h-28 bg-page" aria-hidden="true" />}>
-        <SiteFooter locale={locale} copy={messages.footer} />
+      <Suspense fallback={<div className="min-h-screen bg-page" aria-hidden="true" />}>
+        <PublicSiteContent locale={locale} messages={messages}>
+          {children}
+        </PublicSiteContent>
       </Suspense>
     </div>
   );

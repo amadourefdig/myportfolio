@@ -30,6 +30,7 @@
 | 20 | J3 | 20 | Bascule du thème dans l’Admin | Validé | feat: complète les réglages visuels et sociaux |
 | 21 | J3 | 21 | Logo de navigation et favicon administrables | Validé | feat: complète les réglages visuels et sociaux |
 | 22 | J3 | 22 | Boîte de réception des messages | Migration appliquée, à vérifier | — |
+| 23 | J3 | 23 | Mode maintenance et sidebar Admin | Migration appliquée, à vérifier | — |
 
 ---
 
@@ -695,3 +696,25 @@ La migration `20261201020000` figure dans l’historique distant Supabase. ESLin
 
 **8. Leçon retenue**
 La politique RLS doit permettre l’insertion publique minimale, sans accorder au public la lecture des messages.
+
+---
+
+## Entrée 23 — Étape 23 : mode maintenance administrable
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Migration appliquée, vérification manuelle à faire
+- **Objectif** : activer une page de maintenance bilingue depuis l’Admin, avec un CTA configurable, tout en maintenant l’accès Admin et en affichant sa navigation dans une sidebar responsive.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/23-mode-maintenance.md`.
+
+**2. Résultat obtenu**
+Ajout d’un module Admin pour régler le titre, le message et le libellé bilingues, l’URL du CTA et l’état du mode maintenance. Le site public remplace ses pages par la page de maintenance activée ; `/admin` reste indépendant. La navigation Admin est maintenant dans une sidebar desktop et un panneau repliable sur mobile.
+
+**3. Migration proposée**
+La migration `20261201030000_maintenance_mode.sql` ajoute les champs à `apparence` et vérifie en base que le contenu et la destination sont complets lorsque la maintenance est activée. Elle conserve les politiques RLS existantes. Après validation de l’utilisateur, elle a été appliquée au projet Supabase `amadourefdig`.
+
+**4. Vérification**
+À effectuer : enregistrer les textes dans les deux langues, activer la maintenance, contrôler les pages publiques FR/EN et les détails de projets, vérifier le CTA, l’accès Admin et la navigation sidebar mobile/desktop, puis désactiver la maintenance et confirmer le retour du site.
+
+**5. Commit lié** : à créer après vérification.
