@@ -896,3 +896,25 @@ La section affiche d’abord deux catégories afin de garder une grille équilib
 ESLint, TypeScript et `git diff --check` passent. Contrôler visuellement les vues FR et EN avec 0, 3 et plus de 3 catégories; utiliser le bouton au clavier et vérifier `aria-expanded`. Vérifier les deux thèmes et l’affichage mobile.
 
 **5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 30 — Étude de cas des projets
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Prêt à valider
+- **Objectif** : rendre la page de détail des projets plus immersive et éditoriale, sans ajouter d’informations qui ne figurent pas dans le contenu du projet.
+
+**1. Prompt initial (CREATE)**
+Transformer la page de détail du projet en étude de cas visuelle avec une hiérarchie claire, un visuel principal valorisé, un aperçu du projet, ses technologies et un accès évident au lien existant.
+
+**2. Résultat obtenu**
+La page présente un lien de retour, un en-tête d’étude de cas avec le titre et le résumé du projet, un accès direct à la section « En bref », une grande image légendée, puis la description, les technologies et les liens existants. La mise en page est adaptée aux petits écrans et le panneau des technologies reste visible sur les grands écrans. Les nouveaux libellés sont disponibles en français et en anglais. Aucun contenu de projet ni donnée de base n’a été inventé ou modifié.
+
+**3. Fichiers concernés**
+`components/public/ProjectDetail.tsx`, `messages/fr.json`, `messages/en.json`.
+
+**4. Vérification**
+TypeScript, ESLint et `git diff --check` passent. La page Safe With Adja Awa a été vérifiée visuellement en français et en anglais, en thème sombre et clair. Le thème sombre initial a été restauré. La navigation peut faire passer « À propos » sur deux lignes dans une fenêtre de largeur intermédiaire ; le rendu mobile reste à vérifier.
+
+**5. Commit lié** : à créer après validation.

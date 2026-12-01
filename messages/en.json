@@ -104,6 +104,8 @@
   "projectDetail": {
     "backToProjects": "Back to projects",
     "projectLabel": "Project",
+    "caseStudyLabel": "Case study",
+    "overviewLabel": "Overview",
     "descriptionHeading": "About this project",
     "technologiesHeading": "Technologies",
     "demoLink": "View project",

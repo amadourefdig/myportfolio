@@ -104,6 +104,8 @@
   "projectDetail": {
     "backToProjects": "Retour aux projets",
     "projectLabel": "Projet",
+    "caseStudyLabel": "Étude de cas",
+    "overviewLabel": "En bref",
     "descriptionHeading": "À propos du projet",
     "technologiesHeading": "Technologies",
     "demoLink": "Voir le projet",
