@@ -33,9 +33,12 @@ function hasExpectedSignature(bytes: Uint8Array, mimeType: string) {
   return false
 }
 
-async function validFileSignature(file: File) {
-  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer())
-  return hasExpectedSignature(bytes, file.type)
+async function validFileSignature(file: File, requireSquarePng = false) {
+  const bytes = new Uint8Array(await file.slice(0, requireSquarePng ? 24 : 12).arrayBuffer())
+  if (!hasExpectedSignature(bytes, file.type)) return false
+  if (!requireSquarePng) return true
+  const dimensions = new DataView(bytes.buffer)
+  return dimensions.getUint32(16) > 0 && dimensions.getUint32(16) === dimensions.getUint32(20)
 }
 
 function getStoragePath(urlValue: string | null, bucket: 'images' | 'cv') {
@@ -75,7 +78,7 @@ export async function saveProfile(
 
   if (currentError) return failure('Impossible de charger le profil. Réessaie plus tard.')
   const current = currentData as unknown as ProfileRecord | null
-  const { photo, heroPhoto, galleryPhoto, cv } = parsed.data
+  const { photo, heroPhoto, galleryPhoto, logo, favicon, cv } = parsed.data
   const { error: heroColumnError } = await supabase.from('profil').select('photo_hero_url').eq('id', 1).maybeSingle()
   const heroColumnAvailable = !heroColumnError
   if (heroPhoto && !heroColumnAvailable) {
@@ -86,9 +89,16 @@ export async function saveProfile(
   if (galleryPhoto && !galleryColumnAvailable) {
     return failure('La base doit d’abord recevoir la migration de la photo de la Galerie.', { galleryPhoto: 'Migration de la base requise.' })
   }
+  const { error: brandColumnsError } = await supabase.from('profil').select('logo_url,favicon_url').eq('id', 1).maybeSingle()
+  const brandColumnsAvailable = !brandColumnsError
+  if ((logo || favicon) && !brandColumnsAvailable) {
+    return failure('La base doit d’abord recevoir la migration du logo et du favicon.', { [logo ? 'logo' : 'favicon']: 'Migration de la base requise.' })
+  }
   const replacePhotoConfirmed = formData.get('confirmPhotoReplacement') === 'on'
   const replaceHeroPhotoConfirmed = formData.get('confirmHeroPhotoReplacement') === 'on'
   const replaceGalleryPhotoConfirmed = formData.get('confirmGalleryPhotoReplacement') === 'on'
+  const replaceLogoConfirmed = formData.get('confirmLogoReplacement') === 'on'
+  const replaceFaviconConfirmed = formData.get('confirmFaviconReplacement') === 'on'
   const replaceCvConfirmed = formData.get('confirmCvReplacement') === 'on'
 
   if (photo && current?.photo_url && !replacePhotoConfirmed) {
@@ -100,15 +110,21 @@ export async function saveProfile(
   if (galleryPhoto && current?.photo_galerie_url && !replaceGalleryPhotoConfirmed) {
     return failure('Confirme le remplacement de la photo centrale de la Galerie.', { galleryPhoto: 'Confirmation requise.' })
   }
+  if (logo && current?.logo_url && !replaceLogoConfirmed) {
+    return failure('Confirme le remplacement du logo actuel.', { logo: 'Confirmation requise.' })
+  }
+  if (favicon && current?.favicon_url && !replaceFaviconConfirmed) {
+    return failure('Confirme le remplacement du favicon actuel.', { favicon: 'Confirmation requise.' })
+  }
   if (cv && current?.url_cv && !replaceCvConfirmed) {
     return failure('Confirme le remplacement du CV actuel.', { cv: 'Confirmation requise.' })
   }
 
   try {
-    for (const file of [photo, heroPhoto, galleryPhoto, cv]) {
-      if (file && !(await validFileSignature(file))) {
+    for (const file of [photo, heroPhoto, galleryPhoto, logo, favicon, cv]) {
+      if (file && !(await validFileSignature(file, file === favicon))) {
         return failure('Le contenu du fichier ne correspond pas à son format.', {
-          [file === photo ? 'photo' : file === heroPhoto ? 'heroPhoto' : file === galleryPhoto ? 'galleryPhoto' : 'cv']: 'Fichier invalide.',
+          [file === photo ? 'photo' : file === heroPhoto ? 'heroPhoto' : file === galleryPhoto ? 'galleryPhoto' : file === logo ? 'logo' : file === favicon ? 'favicon' : 'cv']: 'Fichier invalide.',
         })
       }
     }
@@ -120,6 +136,8 @@ export async function saveProfile(
   let photoUrl = current?.photo_url ?? null
   let heroPhotoUrl = current?.photo_hero_url ?? null
   let galleryPhotoUrl = current?.photo_galerie_url ?? null
+  let logoUrl = current?.logo_url ?? null
+  let faviconUrl = current?.favicon_url ?? null
   let cvUrl = current?.url_cv ?? null
 
   async function uploadFile(file: File, bucket: 'images' | 'cv') {
@@ -143,6 +161,8 @@ export async function saveProfile(
     if (photo) photoUrl = await uploadFile(photo, 'images')
     if (heroPhoto) heroPhotoUrl = await uploadFile(heroPhoto, 'images')
     if (galleryPhoto) galleryPhotoUrl = await uploadFile(galleryPhoto, 'images')
+    if (logo) logoUrl = await uploadFile(logo, 'images')
+    if (favicon) faviconUrl = await uploadFile(favicon, 'images')
     if (cv) cvUrl = await uploadFile(cv, 'cv')
 
     const profileUpdate = {
@@ -162,6 +182,7 @@ export async function saveProfile(
       url_cv: cvUrl,
       ...(heroColumnAvailable ? { photo_hero_url: heroPhotoUrl } : {}),
       ...(galleryColumnAvailable ? { photo_galerie_url: galleryPhotoUrl } : {}),
+      ...(brandColumnsAvailable ? { logo_url: logoUrl, favicon_url: faviconUrl } : {}),
     }
     const { error } = await supabase.from('profil').upsert(profileUpdate, { onConflict: 'id' })
 
@@ -181,13 +202,19 @@ export async function saveProfile(
     galleryPhoto && current?.photo_galerie_url && replaceGalleryPhotoConfirmed
       ? { bucket: 'images' as const, path: getStoragePath(current.photo_galerie_url, 'images') }
       : null,
+    logo && current?.logo_url && replaceLogoConfirmed
+      ? { bucket: 'images' as const, path: getStoragePath(current.logo_url, 'images') }
+      : null,
+    favicon && current?.favicon_url && replaceFaviconConfirmed
+      ? { bucket: 'images' as const, path: getStoragePath(current.favicon_url, 'images') }
+      : null,
     cv && current?.url_cv && replaceCvConfirmed
       ? { bucket: 'cv' as const, path: getStoragePath(current.url_cv, 'cv') }
       : null,
   ].filter((file): file is { bucket: 'images' | 'cv'; path: string } => Boolean(file?.path))
 
   await Promise.all(oldFilesToRemove.map(({ bucket, path }) => supabase.storage.from(bucket).remove([path])))
-  revalidatePath('/[locale]', 'page')
+  revalidatePath('/[locale]', 'layout')
 
   return { status: 'success', message: 'Profil enregistré.', fieldErrors: {} }
 }

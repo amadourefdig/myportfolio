@@ -8,30 +8,40 @@ export const getPublishedProfile = cache(async (locale: Locale): Promise<Localiz
     const supabase = createPublicClient()
     const { data, error } = await supabase
       .from('profil')
-      .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url, photo_hero_url, photo_galerie_url')
+      .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url, photo_hero_url, photo_galerie_url, logo_url, favicon_url')
       .eq('id', 1)
       .eq('publie', true)
       .maybeSingle()
 
     let profile: ProfileRecord | null = data as unknown as ProfileRecord | null
     if (error) {
-      const heroResult = await supabase
+      const galleryResult = await supabase
         .from('profil')
-        .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url, photo_hero_url')
+        .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url, photo_hero_url, photo_galerie_url')
         .eq('id', 1)
         .eq('publie', true)
         .maybeSingle()
-      if (heroResult.error) {
-        const legacyResult = await supabase
+      if (galleryResult.error) {
+        const heroResult = await supabase
           .from('profil')
-          .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url')
+          .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url, photo_hero_url')
           .eq('id', 1)
           .eq('publie', true)
           .maybeSingle()
-        if (legacyResult.error) return null
-        profile = legacyResult.data as unknown as ProfileRecord | null
+        if (heroResult.error) {
+          const legacyResult = await supabase
+            .from('profil')
+            .select('nom_fr, nom_en, titre_fr, titre_en, accroche_fr, accroche_en, a_propos_fr, a_propos_en, email, whatsapp, url_cv, photo_url')
+            .eq('id', 1)
+            .eq('publie', true)
+            .maybeSingle()
+          if (legacyResult.error) return null
+          profile = legacyResult.data as unknown as ProfileRecord | null
+        } else {
+          profile = heroResult.data as unknown as ProfileRecord | null
+        }
       } else {
-        profile = heroResult.data as unknown as ProfileRecord | null
+        profile = galleryResult.data as unknown as ProfileRecord | null
       }
     }
 
@@ -47,6 +57,8 @@ export const getPublishedProfile = cache(async (locale: Locale): Promise<Localiz
       photoUrl: profile.photo_url,
       heroPhotoUrl: profile.photo_hero_url ?? null,
       galleryPhotoUrl: profile.photo_galerie_url ?? null,
+      logoUrl: profile.logo_url ?? null,
+      faviconUrl: profile.favicon_url ?? null,
     }
   } catch {
     return null

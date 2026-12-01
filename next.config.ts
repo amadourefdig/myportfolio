@@ -6,8 +6,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   experimental: {
     serverActions: {
-      // Le profil accepte trois photos (2 Mo chacune) et un CV (5 Mo).
-      bodySizeLimit: '12mb',
+      // Le profil accepte cinq images (deux jusqu’à 2 Mo, favicon 512 Ko) et un CV de 5 Mo.
+      bodySizeLimit: '16mb',
     },
   },
   images: {

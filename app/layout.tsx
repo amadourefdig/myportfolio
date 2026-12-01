@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     template: "%s | Pulart",
   },
   description: "Portfolio professionnel de Pulart.",
+  icons: { icon: "/favicon-default.ico" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

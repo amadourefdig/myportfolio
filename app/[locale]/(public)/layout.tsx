@@ -54,6 +54,7 @@ export async function generateMetadata({ params }: Pick<PublicLayoutProps, "para
       description,
       ...(image ? { images: [image] } : {}),
     },
+    icons: { icon: profile?.faviconUrl ?? '/favicon-default.ico' },
   };
 }
 
@@ -70,7 +71,7 @@ export default async function PublicLayout({ children, params }: PublicLayoutPro
   return (
     <div lang={locale} className="flex min-h-screen flex-col">
       <ScrollProgress label={messages.navigation.scrollProgressLabel} />
-      <SiteHeader locale={locale} copy={messages.navigation} />
+      <Suspense fallback={null}><SiteHeader locale={locale} copy={messages.navigation} logoUrl={(await getPublishedProfile(locale))?.logoUrl} /></Suspense>
       {children}
       <Suspense fallback={<footer className="min-h-28 bg-page" aria-hidden="true" />}>
         <SiteFooter locale={locale} copy={messages.footer} />

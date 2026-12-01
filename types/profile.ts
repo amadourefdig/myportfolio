@@ -15,6 +15,8 @@ export interface ProfileRecord {
   photo_url: string | null;
   photo_hero_url: string | null;
   photo_galerie_url: string | null;
+  logo_url: string | null;
+  favicon_url: string | null;
 }
 
 export interface LocalizedProfile {
@@ -28,4 +30,6 @@ export interface LocalizedProfile {
   photoUrl: string | null;
   heroPhotoUrl: string | null;
   galleryPhotoUrl: string | null;
+  logoUrl: string | null;
+  faviconUrl: string | null;
 }

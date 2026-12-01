@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState, useState, type FormEvent } from 'react'
+import Image from 'next/image'
 import { AlertCircle, CheckCircle2 } from 'lucide-react'
 import { AdminField } from '@/components/admin/AdminField'
 import {
@@ -87,7 +88,17 @@ export function ProfileForm({ profile }: ProfileFormProps) {
       </section>
 
       <section className="grid gap-6 border-t border-foreground/10 pt-8" aria-labelledby="profile-files-heading">
-        <h2 id="profile-files-heading" className="font-heading text-xl font-semibold">Photo et CV</h2>
+        <h2 id="profile-files-heading" className="font-heading text-xl font-semibold">Photos, identité visuelle et CV</h2>
+        <AdminField id="logo" label="Logo de la barre de navigation" error={errors.logo} hint="PNG ou WebP avec fond transparent conseillé · 2 Mo maximum.">
+          {profile?.logo_url && <><Image src={profile.logo_url} alt="Aperçu du logo de Pulart" width={160} height={64} className="h-16 w-fit max-w-40 rounded-lg border border-foreground/10 bg-surface object-contain p-2" /><a href={profile.logo_url} target="_blank" rel="noreferrer" className="min-h-11 w-fit text-link underline underline-offset-4">Ouvrir le logo actuel</a></>}
+          <input id="logo" name="logo" type="file" accept="image/png,image/webp" aria-invalid={Boolean(errors.logo)} aria-describedby={errors.logo ? 'logo-error' : 'logo-hint'} className="min-h-12 w-full rounded-xl border border-ink/20 bg-page p-2 text-sm text-foreground file:mr-4 file:min-h-9 file:rounded-lg file:border-0 file:bg-link file:px-3 file:font-semibold file:text-on-link" />
+          {profile?.logo_url && <label className="flex min-h-11 items-center gap-3 text-sm text-foreground"><input name="confirmLogoReplacement" type="checkbox" className="size-5 accent-link" />Je confirme le remplacement du logo actuel.</label>}
+        </AdminField>
+        <AdminField id="favicon" label="Favicon du site" error={errors.favicon} hint="Image PNG carrée, 512 Ko maximum. Un format carré reste plus lisible dans un onglet.">
+          {profile?.favicon_url && <a href={profile.favicon_url} target="_blank" rel="noreferrer" className="min-h-11 w-fit text-link underline underline-offset-4">Voir le favicon actuel</a>}
+          <input id="favicon" name="favicon" type="file" accept="image/png" aria-invalid={Boolean(errors.favicon)} aria-describedby={errors.favicon ? 'favicon-error' : 'favicon-hint'} className="min-h-12 w-full rounded-xl border border-ink/20 bg-page p-2 text-sm text-foreground file:mr-4 file:min-h-9 file:rounded-lg file:border-0 file:bg-link file:px-3 file:font-semibold file:text-on-link" />
+          {profile?.favicon_url && <label className="flex min-h-11 items-center gap-3 text-sm text-foreground"><input name="confirmFaviconReplacement" type="checkbox" className="size-5 accent-link" />Je confirme le remplacement du favicon actuel.</label>}
+        </AdminField>
         <AdminField id="photo" label="Photo de profil" error={errors.photo} hint="JPG, PNG ou WebP · 2 Mo maximum.">
           {profile?.photo_url && <a href={profile.photo_url} target="_blank" rel="noreferrer" className="min-h-11 w-fit text-link underline underline-offset-4">Voir la photo actuelle</a>}
           <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-invalid={Boolean(errors.photo)} aria-describedby={errors.photo ? 'photo-error' : 'photo-hint'} className="min-h-12 w-full rounded-xl border border-ink/20 bg-page p-2 text-sm text-foreground file:mr-4 file:min-h-9 file:rounded-lg file:border-0 file:bg-link file:px-3 file:font-semibold file:text-on-link" />

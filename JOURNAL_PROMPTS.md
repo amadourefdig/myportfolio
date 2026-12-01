@@ -26,6 +26,9 @@
 | 16 | J2 | 14 | Galerie et progression de lecture | Validé | 7b20bd0 |
 | 17 | J3 | 17 | Réglages SEO et métadonnées sociales | Validé | feat: ajoute les réglages SEO |
 | 18 | J3 | 18 | Module Expérience et formation | À vérifier | — |
+| 19 | J3 | 19 | Gestion des réseaux sociaux | À vérifier | feat: complète les réglages visuels et sociaux |
+| 20 | J3 | 20 | Bascule du thème dans l’Admin | À vérifier | feat: complète les réglages visuels et sociaux |
+| 21 | J3 | 21 | Logo de navigation et favicon administrables | À vérifier | feat: complète les réglages visuels et sociaux |
 
 ---
 
@@ -567,3 +570,96 @@ Module SEO validé par l’utilisateur.
 
 **8. Leçon retenue**
 Conserver une source de repli issue du profil afin que les pages publiques gardent des métadonnées utiles avant la configuration SEO.
+
+---
+
+## Entrée 19 — Étape 19 : gestion des réseaux sociaux
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : gérer depuis l’Admin les liens sociaux affichés dans le pied de page.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/19-liens-sociaux.md`.
+
+**2. Résultat obtenu**
+Page Admin pour ajouter, modifier, ordonner, publier, masquer et supprimer les liens de réseaux sociaux. Le pied de page lit uniquement les liens publiés, ordonnés depuis la table existante.
+
+**3. Problème rencontré**
+Aucun problème bloquant identifié pendant l’implémentation.
+
+**4. Prompt amélioré**
+À compléter après vérification manuelle.
+
+**5. Résultat final**
+À vérifier en français/anglais, en clair/sombre et sur mobile/ordinateur.
+
+**6. Vérification**
+`git diff --check` passe. Ajouter et publier un lien réel dans `/admin/liens-sociaux`, puis vérifier son affichage au pied de page. Tester l’URL invalide, le masquage, l’ordre et la confirmation avant suppression.
+
+**7. Commit lié** : à créer après validation.
+
+**8. Leçon retenue**
+Réutiliser les tables déjà prévues au schéma rend les contenus du pied de page modifiables sans migration.
+
+---
+
+## Entrée 20 — Étape 20 : bascule du thème dans l’Admin
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : pouvoir changer le thème clair/sombre directement depuis l’espace Admin.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/20-theme-admin.md`.
+
+**2. Résultat obtenu**
+Ajout d’un bouton de bascule accessible dans l’en-tête Admin. Il réutilise le fournisseur de thème global et conserve donc le même choix que le site public dans ce navigateur.
+
+**3. Problème rencontré**
+Le fournisseur `next-themes` englobait déjà `/admin`, mais aucun bouton de bascule n’était présent dans l’en-tête Admin.
+
+**4. Prompt amélioré**
+À compléter après vérification manuelle.
+
+**5. Résultat final**
+À vérifier en basculant clair/sombre dans l’Admin et en confirmant la synchronisation avec le site public.
+
+**6. Vérification**
+`git diff --check` passe. Reste à vérifier le contraste et l’affichage en mode clair/sombre, ainsi que le rendu de l’en-tête sur mobile.
+
+**7. Commit lié** : à créer après validation.
+
+**8. Leçon retenue**
+Le thème partagé s’applique à toutes les routes; chaque espace doit rendre sa commande de bascule visible s’il doit pouvoir la modifier.
+
+---
+
+## Entrée 21 — Étape 21 : logo de navigation et favicon
+- **Date et jour** : J3 / 1er décembre 2026
+- **Outil** : Codex
+- **Statut** : Migration appliquée, contrôle visuel à vérifier
+- **Objectif** : permettre de personnaliser le logo de la navbar et le favicon depuis le profil Admin.
+
+**1. Prompt initial (CREATE)**
+Voir `prompts/21-logo-et-favicon.md`.
+
+**2. Résultat obtenu**
+Le formulaire de profil reçoit deux fichiers distincts : logo PNG/WebP pour la navigation et favicon PNG carré. La navbar et les métadonnées utilisent les URL stockées dans le profil publié. Le favicon statique par défaut est préservé sous `public/favicon-default.ico`.
+
+**3. Problème rencontré**
+Le schéma existant n’avait pas de colonnes pour ces fichiers et le favicon `app/favicon.ico` de Next.js prévalait sur `generateMetadata`. La migration séparée a ajouté les deux colonnes; l’icône par défaut est conservée dans `public/`.
+
+**4. Prompt amélioré**
+Ajouter des colonnes nullable pour les deux URL, conserver un repli vers le favicon Pulart existant et ne pas appliquer la migration avant relecture.
+
+**5. Résultat final**
+À vérifier après enregistrement de vraies images depuis l’Admin.
+
+**6. Vérification**
+La migration `20261201010000` figure dans l’historique distant Supabase. ESLint, TypeScript et `git diff --check` passent. Téléverser logo et favicon, puis vérifier navbar et onglet du navigateur sur `/fr` et `/en`, en clair/sombre et sur mobile.
+
+**7. Commit lié** : `feat: complète les réglages visuels et sociaux`.
+
+**8. Leçon retenue**
+Les conventions de favicon de Next.js doivent être prises en compte pour qu’une icône enregistrée en base puisse remplacer l’icône statique.
