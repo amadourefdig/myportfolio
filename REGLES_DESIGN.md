@@ -186,7 +186,9 @@
   thèmes, et exposent leur état à l’accessibilité. Aucun bouton d'action Contact dans
   la barre ; le lien de section Contact reste dans la navigation. Sur mobile :
   bouton menu qui ouvre un panneau plein écran, fermeture par la touche Échap.
-- Pied de page : fond #0F1530, texte blanc, liens sociaux, e-mail, © année.
+- Pied de page : mode clair en Brume (#F6F7FB) avec texte Encre et liens bleus ;
+  mode sombre en Encre (#0F1530) avec texte blanc et liens cyan. Inclure les
+  liens sociaux, l'e-mail et l'année.
 
 ## 6. Images et icônes
 - Style des images : vraies photos soignées pour la photo de profil et les

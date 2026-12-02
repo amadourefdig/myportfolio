@@ -64,28 +64,28 @@ export async function SiteFooter({ locale, copy }: SiteFooterProps) {
   const whatsappNumber = profile?.whatsapp?.replace(/\D/g, "");
 
   return (
-    <footer className="site-footer bg-ink py-8 text-white">
+    <footer className="site-footer border-t border-foreground/10 bg-page py-8 text-foreground">
       <Container className="grid gap-8 md:grid-cols-[1fr_2fr] md:items-start">
         <div className="grid gap-2">
-          <Link href={`/${locale}`} className="inline-flex min-h-11 items-center font-heading text-lg font-bold text-white">Pulart</Link>
-          <p className="max-w-prose text-sm text-light-slate">{copy.summary}</p>
+          <Link href={`/${locale}`} className="inline-flex min-h-11 items-center font-heading text-lg font-bold text-foreground">Pulart</Link>
+          <p className="max-w-prose text-sm text-muted">{copy.summary}</p>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 sm:items-start">
           <div className="grid justify-items-start gap-3 text-sm">
-            {profile?.email && <a className="min-h-11 inline-flex items-center text-cyan underline underline-offset-4" href={`mailto:${profile.email}`}>{copy.emailLabel}: {profile.email}</a>}
+            {profile?.email && <a className="min-h-11 inline-flex items-center text-link underline underline-offset-4" href={`mailto:${profile.email}`}>{copy.emailLabel}: {profile.email}</a>}
             {(whatsappNumber || socialLinks.length > 0) && <nav aria-label={copy.socialLinksLabel} className="flex flex-wrap items-center gap-2">
-              {whatsappNumber && <a aria-label={`${copy.whatsappLabel} (${copy.opensNewTabNote})`} className="inline-flex size-11 items-center justify-center rounded-full border border-cyan/40 text-cyan transition-colors hover:bg-cyan/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan motion-reduce:transition-none" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer"><SocialBrandIcon icon={faWhatsapp} label="WhatsApp" /></a>}
+              {whatsappNumber && <a aria-label={`${copy.whatsappLabel} (${copy.opensNewTabNote})`} className="inline-flex size-11 items-center justify-center rounded-full border border-link/40 text-link transition-colors hover:bg-link/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link motion-reduce:transition-none" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer"><SocialBrandIcon icon={faWhatsapp} label="WhatsApp" /></a>}
               {socialLinks.map((link) => {
                 const Icon = getSocialIcon(link.network);
-                return <a key={link.id} aria-label={`${link.network} (${copy.opensNewTabNote})`} className="inline-flex size-11 items-center justify-center rounded-full border border-cyan/40 text-cyan transition-colors hover:bg-cyan/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan motion-reduce:transition-none" href={link.url} target="_blank" rel="noopener noreferrer"><SocialBrandIcon icon={Icon} label={link.network} /></a>;
+                return <a key={link.id} aria-label={`${link.network} (${copy.opensNewTabNote})`} className="inline-flex size-11 items-center justify-center rounded-full border border-link/40 text-link transition-colors hover:bg-link/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link motion-reduce:transition-none" href={link.url} target="_blank" rel="noopener noreferrer"><SocialBrandIcon icon={Icon} label={link.network} /></a>;
               })}
             </nav>}
           </div>
           <div className="grid justify-items-start gap-2 text-sm">
             {profile?.cvUrl && <a className="min-h-11 inline-flex items-center rounded-xl bg-gold px-4 font-semibold text-ink transition-colors hover:brightness-95" href="/api/cv" target="_blank" rel="noopener noreferrer">{copy.cvLabel}<span className="sr-only"> ({copy.opensNewTabNote})</span></a>}
             <div className="grid justify-items-start gap-1">
-              <p className="min-h-11 flex items-center text-light-slate">{copy.copyright} · {copy.rights}</p>
-              <a className="inline-flex min-h-11 items-center text-sm text-light-slate underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan" href="https://fontawesome.com" target="_blank" rel="noopener noreferrer">{copy.iconAttribution}</a>
+              <p className="min-h-11 flex items-center text-muted">{copy.copyright} · {copy.rights}</p>
+              <a className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link" href="https://fontawesome.com" target="_blank" rel="noopener noreferrer">{copy.iconAttribution}</a>
             </div>
           </div>
         </div>

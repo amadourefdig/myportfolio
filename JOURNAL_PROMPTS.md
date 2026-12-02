@@ -767,6 +767,28 @@ ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab 
 
 ---
 
+## Entrée 33 — Pied de page adapté aux thèmes
+- **Date et jour** : J4 / 2 décembre 2026
+- **Outil** : Codex
+- **Statut** : Correctif prêt à valider
+- **Objectif** : rendre le pied de page cohérent avec le thème clair tout en gardant un contraste adapté en thème sombre.
+
+**1. Prompt initial (CREATE)**
+Revoir le mode clair du portfolio, notamment le fond sombre du pied de page.
+
+**2. Résultat obtenu**
+Le pied de page utilise maintenant les couleurs sémantiques du thème : fond Brume et texte sombre en mode clair, fond Encre et texte clair en mode sombre. Les liens, les icônes sociales, le crédit Font Awesome et les états de focus suivent eux aussi les couleurs de lien du thème. Les règles de design décrivent désormais explicitement ce comportement.
+
+**3. Fichiers concernés**
+`components/public/SiteFooter.tsx`, `REGLES_DESIGN.md`.
+
+**4. Vérification**
+Vérifier le contraste et l’alignement des liens sociaux dans les deux thèmes et les deux langues, notamment au clavier et sur mobile. Lint, TypeScript et `git diff --check` à exécuter.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
 ## Entrée 32 — Icônes sociales et consultation du CV
 - **Date et jour** : J4 / 2 décembre 2026
 - **Outil** : Codex
