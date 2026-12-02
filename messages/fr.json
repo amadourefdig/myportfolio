@@ -59,10 +59,14 @@
   "projects": {
     "eyebrow": "Projets",
     "heading": "Sélection de projets",
-      "emptyState": "Les projets publiés dans l’espace Admin apparaîtront ici.",
-      "openProject": "Voir le projet",
-      "demoLabel": "Démo",
-      "codeLabel": "Code"
+    "singleHeading": "Le projet",
+    "emptyState": "Les projets publiés dans l’espace Admin apparaîtront ici.",
+    "openProject": "Voir le projet",
+    "featuredLabel": "À la une",
+    "reducedMotionHint": "Les projets sont affichés sans mouvement selon votre préférence.",
+    "scrollRegionLabel": "Projets publiés",
+    "demoLabel": "Démo",
+    "codeLabel": "Code"
   },
   "experience": {
     "eyebrow": "Parcours",

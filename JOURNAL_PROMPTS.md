@@ -984,3 +984,25 @@ La page présente un lien de retour, un en-tête d’étude de cas avec le titre
 TypeScript, ESLint et `git diff --check` passent. La page Safe With Adja Awa a été vérifiée visuellement en français et en anglais, en thème sombre et clair. Le thème sombre initial a été restauré. La navigation peut faire passer « À propos » sur deux lignes dans une fenêtre de largeur intermédiaire ; le rendu mobile reste à vérifier.
 
 **5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 34 — Mise en avant éditoriale des projets
+- **Date et jour** : J4 / 2 décembre 2026
+- **Outil** : Codex
+- **Statut** : À valider
+- **Objectif** : adapter au portfolio personnel certains principes de présentation des réalisations observés sur dsquaredmedia.net, sans remplacer l’identité Pulart ni masquer les projets existants.
+
+**1. Prompt initial (CREATE)**
+S’inspirer de dsquaredmedia.net pour améliorer le portfolio actuel sans perdre son contenu ni sa personnalité.
+
+**2. Résultat obtenu**
+La section reprend la présentation éditoriale compacte de « Recent work » sur `/flex`, adaptée aux tokens Pulart et à ses contenus. Après clarification, les cartes 16:9 défilent automatiquement sur la largeur disponible, sans conteneur étroit ni doublon de projet. Aucun bouton pause ni libellé d’autoplay n’est affiché ; le mouvement s’arrête au survol, au focus, hors écran et quand l’onglet est masqué. L’utilisateur a explicitement autorisé l’exception à la règle de design sur les boucles ; `REGLES_DESIGN.md` la documente. Avec `prefers-reduced-motion`, toutes les cartes sont présentées sans mouvement et une indication reste affichée. Le premier projet reste en tête et reçoit le label « À la une » / « Featured project » uniquement s’il existe d’autres projets. Avec un projet unique, la carte reste centrée, sans animation ni label de sélection, et le titre passe au singulier. Aucun projet ou contenu de projet n’a été supprimé ni inventé.
+
+**3. Fichiers concernés**
+`components/public/ProjectCard.tsx`, `components/public/ProjectCarousel.tsx`, `components/public/useProjectCarouselMotion.ts`, `components/public/ProjectsSection.tsx`, `messages/fr.json`, `messages/en.json`, `REGLES_DESIGN.md`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+ESLint, TypeScript, validation des deux fichiers JSON et `git diff --check` passent. Vérification navigateur sur le port 3000 sans redémarrage : à 1440 px, la piste occupe 1361 px sans cadre extérieur ni libellé d’autoplay ; le déplacement s’arrête au survol et au focus. Le changement dynamique de `prefers-reduced-motion` rend les cartes statiques et les replie en liste, avec une indication dédiée. FR et EN sont affichés sans bouton pause ni libellé d’autoplay. À 390 px, la piste fait 343 px et la page ne déborde pas horizontalement. Le cas d’un seul projet reste à confirmer visuellement avec une liste réelle d’un projet publié.
+
+**5. Commit lié** : à créer après validation.

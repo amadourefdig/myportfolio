@@ -17,6 +17,7 @@ interface ProjectCardProps {
     demo?: string;
     code?: string;
   };
+  featuredLabel?: string;
   labels: {
     demo: string;
     code: string;
@@ -31,6 +32,7 @@ export function ProjectCard({
   image,
   technologies,
   links,
+  featuredLabel,
   labels,
   children,
 }: ProjectCardProps) {
@@ -41,17 +43,22 @@ export function ProjectCard({
           src={image.src}
           alt={image.alt}
           fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          draggable={false}
+          sizes="(min-width: 1280px) 448px, (min-width: 768px) 50vw, 100vw"
           className="project-image object-cover grayscale"
         />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">
-        <p className="font-heading text-sm font-semibold uppercase tracking-micro-label text-muted">
-          N°{String(number).padStart(2, "0")}
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-heading text-sm font-semibold uppercase tracking-micro-label text-muted">
+          <span>N°{String(number).padStart(2, "0")}</span>
+          {featuredLabel ? (
+            <>
+              <span aria-hidden="true" className="size-1 rounded-full bg-gold" />
+              <span className="text-gold-text">{featuredLabel}</span>
+            </>
+          ) : null}
         </p>
-        <h3 className="font-heading text-2xl font-semibold text-foreground lg:text-h3">
-          {title}
-        </h3>
+        <h3 className="font-heading text-2xl font-semibold text-foreground lg:text-h3">{title}</h3>
         <p className="line-clamp-2 text-base text-muted">{description}</p>
         {technologies.length > 0 ? (
           <ul className="flex flex-wrap gap-2">
@@ -69,26 +76,26 @@ export function ProjectCard({
           <div className="mt-auto grid justify-items-start gap-2 pt-2">
             {children}
             {links.demo || links.code ? <div className="flex flex-wrap gap-2">
-            {links.demo ? (
-              <a
-                className={cn(buttonVariants({ variant: "text" }))}
-                href={links.demo}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {labels.demo}
-              </a>
-            ) : null}
-            {links.code ? (
-              <a
-                className={cn(buttonVariants({ variant: "text" }))}
-                href={links.code}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {labels.code}
-              </a>
-            ) : null}
+              {links.demo ? (
+                <a
+                  className={cn(buttonVariants({ variant: "text" }))}
+                  href={links.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {labels.demo}
+                </a>
+              ) : null}
+              {links.code ? (
+                <a
+                  className={cn(buttonVariants({ variant: "text" }))}
+                  href={links.code}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {labels.code}
+                </a>
+              ) : null}
             </div> : null}
           </div>
         ) : null}

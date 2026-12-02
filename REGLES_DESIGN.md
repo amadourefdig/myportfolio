@@ -213,6 +213,11 @@
   « réduire les animations »
 - Boucles : durée de cycle ≥ 6 s, uniquement sur des éléments décoratifs
   (jamais sur du texte), 3 maximum visibles en même temps, en pause hors écran
+- Exception autorisée pour la section Projets : les cartes publiées peuvent
+  défiler horizontalement en boucle lente, sans duplication de contenu ni
+  contrôle manuel ; suspendre le mouvement au survol, au focus, hors écran ou
+  lorsque l’onglet est masqué. Avec `prefers-reduced-motion`, afficher toutes
+  les cartes sans mouvement.
 - Durées : 300 ms pour les interactions ; 600 ms maximum pour les entrées
 - Les animations d'entrée utilisent seulement l'opacité et la transformation ;
   respecter `prefers-reduced-motion` en supprimant le mouvement.
