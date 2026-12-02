@@ -112,15 +112,15 @@ export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderPro
   }
 
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 bg-page text-foreground backdrop-blur-md">
+    <header className="site-header fixed inset-x-0 top-3 z-50 bg-transparent px-3 text-foreground sm:top-4 sm:px-4">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:min-h-11 focus:rounded-xl focus:bg-surface focus:px-4 focus:py-2 focus:font-semibold focus:text-link focus:shadow-card"
       >
         {copy.skipToContent}
       </a>
-      <div className="border-b border-foreground/10">
-        <Container className="flex h-20 items-center justify-between gap-4">
+      <div className="glass-surface mx-auto max-w-content overflow-hidden rounded-2xl shadow-card sm:rounded-full">
+        <Container className="flex h-16 items-center justify-between gap-3 sm:gap-4 lg:h-[4.5rem]">
           <Link
             href={`/${locale}`}
             className="inline-flex min-h-11 items-center font-heading text-xl font-bold text-foreground"
@@ -169,13 +169,12 @@ export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderPro
             </Button>
           </div>
         </Container>
-      </div>
-
-      <div className="signature-line w-full" aria-hidden="true">
-        <span className="signature-segment signature-segment--accent" />
-        <span className="signature-segment signature-segment--blue" />
-        <span className="signature-segment signature-segment--separator" />
-        <span className="signature-segment signature-segment--gold" />
+        <div className="signature-line w-full" aria-hidden="true">
+          <span className="signature-segment signature-segment--accent" />
+          <span className="signature-segment signature-segment--blue" />
+          <span className="signature-segment signature-segment--separator" />
+          <span className="signature-segment signature-segment--gold" />
+        </div>
       </div>
 
       {isMenuOpen ? (

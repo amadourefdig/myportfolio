@@ -45,7 +45,7 @@ export function ProjectCard({
           fill
           draggable={false}
           sizes="(min-width: 1280px) 448px, (min-width: 768px) 50vw, 100vw"
-          className="project-image object-cover grayscale"
+          className="project-image object-cover"
         />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">

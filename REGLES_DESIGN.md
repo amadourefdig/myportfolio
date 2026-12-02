@@ -83,8 +83,8 @@
 - Liens, onglet actif, bordures de boutons secondaires et anneau de focus :
   #20C0E8 (jamais #2042E8, contraste d'environ 2,6:1 sur Encre).
 - Bouton principal : inchangé (#fe0000, texte blanc en gras, 18 px et plus).
-- Photos de projets : noir et blanc par défaut, couleur au survol, comme en
-  mode clair.
+- Photos et portraits du portfolio : conserver leurs couleurs d’origine dans
+  toutes les sections et dans les deux thèmes.
 - Surface sombre (#171D3D) et Ardoise claire (#B4BBD6) sont les seules valeurs
   ajoutées pour le mode sombre ; elles ne servent jamais en mode clair.
 - Les mêmes règles de contraste s'appliquent (4,5:1 pour le texte, 3:1 pour

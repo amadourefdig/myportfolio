@@ -1006,3 +1006,25 @@ La section reprend la présentation éditoriale compacte de « Recent work » su
 ESLint, TypeScript, validation des deux fichiers JSON et `git diff --check` passent. Vérification navigateur sur le port 3000 sans redémarrage : à 1440 px, la piste occupe 1361 px sans cadre extérieur ni libellé d’autoplay ; le déplacement s’arrête au survol et au focus. Le changement dynamique de `prefers-reduced-motion` rend les cartes statiques et les replie en liste, avec une indication dédiée. FR et EN sont affichés sans bouton pause ni libellé d’autoplay. À 390 px, la piste fait 343 px et la page ne déborde pas horizontalement. Le cas d’un seul projet reste à confirmer visuellement avec une liste réelle d’un projet publié.
 
 **5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 35 — Images en couleur et navigation flottante
+- **Date et jour** : J4 / 2 décembre 2026
+- **Outil** : Codex
+- **Statut** : À valider
+- **Objectif** : afficher les images du portfolio en couleur et donner à la navigation publique une apparence flottante.
+
+**1. Prompt initial (CREATE)**
+Afficher toutes les images du site en couleur et créer une navbar suspendue sur le portfolio.
+
+**2. Résultat obtenu**
+Les filtres noir et blanc sont retirés des portraits, des cartes de projets et des images de la Galerie. La règle de design est actualisée pour préserver les couleurs originales dans les deux thèmes. La barre publique est désormais une capsule vitrée à coins arrondis, détachée du haut et des côtés de l’écran, avec la ligne signature intégrée à son bord inférieur. L’interface Admin n’est pas concernée.
+
+**3. Fichiers concernés**
+`components/public/AboutSection.tsx`, `components/public/ProjectCard.tsx`, `components/public/SiteHeader.tsx`, `app/globals.css`, `REGLES_DESIGN.md`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+TypeScript et `git diff --check` passent. Recherche effectuée : aucun filtre noir et blanc ne subsiste dans les images du portfolio. La vérification visuelle et ESLint restent à effectuer.
+
+**5. Commit lié** : à créer après validation.
