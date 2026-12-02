@@ -767,6 +767,28 @@ ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab 
 
 ---
 
+## Entrée 31 — Correction de l’enregistrement des ressources
+- **Date et jour** : J4 / 2 décembre 2026
+- **Outil** : Codex
+- **Statut** : Correctif local prêt à vérifier
+- **Objectif** : permettre l’enregistrement d’une ressource de type fichier depuis l’Admin.
+
+**1. Prompt initial (CREATE)**
+Corriger l’enregistrement d’une nouvelle ressource dans le module Cours et ressources.
+
+**2. Résultat obtenu**
+En mode fichier, le champ URL externe est absent du formulaire. La validation Zod le traitait pourtant comme obligatoire et renvoyait « expected string, received undefined » avant l’envoi au serveur. La validation considère maintenant ce champ absent comme vide ; il reste validé en HTTPS et obligatoire pour les ressources de type lien.
+
+**3. Fichier concerné**
+`lib/validations/resource.ts`.
+
+**4. Vérification**
+La cause a été observée sur `/admin/ressources` : l’erreur client apparaît avec le formulaire rempli et un fichier PDF choisi. Après déploiement du correctif, réessayer l’ajout du PDF puis une ressource de type lien. Aucun enregistrement de test n’a été ajouté à la base.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
 ## Entrée 29 — Ressources pédagogiques et certifications
 - **Date et jour** : J3 / 1er décembre 2026
 - **Outil** : Codex

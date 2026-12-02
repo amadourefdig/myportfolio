@@ -16,7 +16,10 @@ export const resourceSchema = z.object({
   module: z.string().trim().max(120).transform((value) => value || null),
   theme: z.string().trim().max(120).transform((value) => value || null),
   competenceId: z.preprocess((value) => value === '' ? null : value, z.uuid().nullable()),
-  externalUrl: z.string().trim().max(500).transform((value) => value || null).refine((value) => !value || /^https:\/\/[^\s]+$/i.test(value), 'Saisis un lien HTTPS valide.'),
+  externalUrl: z.preprocess(
+    (value) => typeof value === 'string' ? value : '',
+    z.string().trim().max(500).transform((value) => value || null).refine((value) => !value || /^https:\/\/[^\s]+$/i.test(value), 'Saisis un lien HTTPS valide.'),
+  ),
   file: fileSchema,
   confirmFileReplacement: z.preprocess((value) => value === 'on', z.boolean()),
 }).superRefine((value, context) => {
