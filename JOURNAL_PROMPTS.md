@@ -767,6 +767,28 @@ ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab 
 
 ---
 
+## Entrée 32 — Icônes sociales et consultation du CV
+- **Date et jour** : J4 / 2 décembre 2026
+- **Outil** : Codex
+- **Statut** : Code prêt à vérifier
+- **Objectif** : présenter les réseaux sociaux sous forme d’icônes horizontales et ouvrir le CV dans le navigateur sans téléchargement forcé.
+
+**1. Prompt initial (CREATE)**
+Remplacer les liens textuels des réseaux sociaux par des icônes alignées horizontalement et remplacer le téléchargement automatique du CV par un lien « Voir mon CV ».
+
+**2. Résultat obtenu**
+Le pied de page affiche WhatsApp et les réseaux configurés dans une rangée d’icônes Lucide, chacune avec un nom accessible et un focus clavier visible. Le lien du CV porte le libellé bilingue « Voir mon CV » / « View my CV » et s’ouvre dans un nouvel onglet. La route PDF utilise une disposition en ligne pour ouvrir le lecteur du navigateur.
+
+**3. Fichiers concernés**
+`components/public/SiteFooter.tsx`, `app/api/cv/route.ts`, `messages/fr.json`, `messages/en.json`.
+
+**4. Vérification**
+Vérifier le pied de page en FR/EN et dans les deux thèmes, l’accessibilité des icônes au clavier et le rendu du CV dans un nouvel onglet. Aucun nouveau fichier ni dépendance n’a été ajouté.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
 ## Entrée 31 — Correction de l’enregistrement des ressources
 - **Date et jour** : J4 / 2 décembre 2026
 - **Outil** : Codex

@@ -115,8 +115,9 @@
     "summary": "Professional portfolio",
     "emailLabel": "Email",
     "whatsappLabel": "WhatsApp",
+    "socialLinksLabel": "Social media",
     "opensNewTabNote": "opens in a new tab",
-    "cvLabel": "Download my CV",
+    "cvLabel": "View my CV",
     "copyright": "© 2026 Pulart",
     "rights": "All rights reserved"
   }

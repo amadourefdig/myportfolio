@@ -27,7 +27,7 @@ export async function GET() {
     return new Response(upstream.body, {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': "attachment; filename=\"CV.pdf\"; filename*=UTF-8''CV-Pulart.pdf",
+        'Content-Disposition': "inline; filename=\"CV.pdf\"; filename*=UTF-8''CV-Pulart.pdf",
         'Cache-Control': 'public, max-age=300',
         'X-Content-Type-Options': 'nosniff',
       },
