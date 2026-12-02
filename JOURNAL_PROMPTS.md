@@ -777,13 +777,13 @@ ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab 
 Remplacer les liens textuels des réseaux sociaux par des icônes alignées horizontalement et remplacer le téléchargement automatique du CV par un lien « Voir mon CV ».
 
 **2. Résultat obtenu**
-Le pied de page affiche WhatsApp et les réseaux configurés dans une rangée d’icônes Lucide, chacune avec un nom accessible et un focus clavier visible. Le lien du CV porte le libellé bilingue « Voir mon CV » / « View my CV » et s’ouvre dans un nouvel onglet. La route PDF utilise une disposition en ligne pour ouvrir le lecteur du navigateur.
+Le pied de page affiche WhatsApp et les réseaux configurés dans une rangée de vrais logos Font Awesome (Instagram, Facebook, WhatsApp, LinkedIn, YouTube, TikTok, X, GitHub, Behance, Dribbble, Snapchat, Pinterest, Telegram, Threads et Linktree). Les icônes ont un nom accessible et un focus clavier visible ; une icône de lien reste le repli pour un réseau non reconnu. L’attribution Font Awesome est affichée dans le pied de page. Le lien du CV porte le libellé bilingue « Voir mon CV » / « View my CV » et s’ouvre dans un nouvel onglet. La route PDF utilise une disposition en ligne pour ouvrir le lecteur du navigateur.
 
 **3. Fichiers concernés**
-`components/public/SiteFooter.tsx`, `app/api/cv/route.ts`, `messages/fr.json`, `messages/en.json`.
+`components/public/SiteFooter.tsx`, `app/api/cv/route.ts`, `messages/fr.json`, `messages/en.json`, `package.json`, `package-lock.json`, `REGLES_DESIGN.md`.
 
 **4. Vérification**
-Vérifier le pied de page en FR/EN et dans les deux thèmes, l’accessibilité des icônes au clavier et le rendu du CV dans un nouvel onglet. Aucun nouveau fichier ni dépendance n’a été ajouté.
+Le package officiel Font Awesome Free Brands est installé et seuls les logos importés sont utilisés. Font Awesome Free exige de conserver son attribution ; un lien est affiché dans le pied de page. Le rendu local en français et thème sombre montre les logos WhatsApp, Instagram, LinkedIn et Linktree alignés horizontalement, ainsi que le bouton « Voir mon CV ». ESLint, TypeScript et `git diff --check` passent. Vérifier aussi le pied de page en anglais et le rendu du CV dans un nouvel onglet.
 
 **5. Commit lié** : à créer après validation.
 

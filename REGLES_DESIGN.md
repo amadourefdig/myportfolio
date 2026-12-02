@@ -195,7 +195,9 @@
   au survol ou sur la page de détail.
 - Rapport largeur/hauteur des images de projet : 16:9 (1600 × 900 px) ;
   photo de profil : 4:5
-- Bibliothèque d'icônes unique : Lucide (livrée avec shadcn/ui), aucune autre
+- Icônes d'interface : Lucide (livrée avec shadcn/ui). Exception limitée au
+  pied de page : les liens de réseaux sociaux utilisent les vrais logos de
+  marque Font Awesome Free Brands, avec attribution visible.
 - Textes alternatifs obligatoires sur toute image porteuse de sens
   (alt vide pour les images purement décoratives)
 
@@ -277,7 +279,9 @@ L'IA n'a PAS le droit de :
 - Passer en approche « desktop first » : tout est conçu mobile d'abord.
 
 ### Images et icônes
-- Utiliser une autre bibliothèque d'icônes que Lucide.
+- Utiliser une autre bibliothèque d'icônes d'interface que Lucide. Exception :
+  les logos de marque Font Awesome Free Brands sont autorisés uniquement pour
+  les liens sociaux du pied de page, avec attribution visible.
 - Insérer une image sans texte alternatif (ou alt vide si elle est décorative).
 - Afficher une image de plus de 300 Ko ou sans next/image.
 - Utiliser des images de banque libres de droits sans mon accord, ou
