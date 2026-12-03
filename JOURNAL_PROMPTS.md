@@ -43,6 +43,7 @@
 | 46 | J5 | — | Détails de la frise en fenêtre contextuelle | À vérifier | — |
 | 47 | J5 | — | Réalisations indépendantes dans la Galerie | Migration appliquée, à vérifier | — |
 | 48 | J5 | — | Ordre de navigation et regroupement des cartes Galerie | À vérifier | — |
+| 49 | J5 | — | Suppression de la ligne colorée de la navbar | À vérifier | — |
 
 ---
 
@@ -772,6 +773,28 @@ La navigation comprend un lien bilingue « Aller au contenu principal ». Le men
 
 **4. Vérification**
 ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab révèle le lien d’accès direct, qu’il cible le contenu, que Tab et Maj+Tab restent dans le menu mobile, qu’Échap le ferme, et qu’une section choisie reçoit le focus. Refaire en FR/EN.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 49 — Suppression de la ligne colorée de la navbar
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : retirer les pointillés colorés affichés sous le logo dans la navbar.
+
+**1. Prompt initial (CREATE)**
+Retirer les pointillés colorés qui se trouvent en bas du logo dans la navbar.
+
+**2. Résultat obtenu**
+La ligne de signature a été retirée du header. La signature colorée sous le Hero est conservée.
+
+**3. Fichiers concernés**
+`components/public/SiteHeader.tsx`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+La signature du Hero reste la seule utilisation des styles partagés ; aucun style du Hero n'a été supprimé.
 
 **5. Commit lié** : à créer après validation.
 

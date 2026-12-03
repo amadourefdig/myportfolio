@@ -169,12 +169,6 @@ export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderPro
             </Button>
           </div>
         </Container>
-        <div className="signature-line w-full" aria-hidden="true">
-          <span className="signature-segment signature-segment--accent" />
-          <span className="signature-segment signature-segment--blue" />
-          <span className="signature-segment signature-segment--separator" />
-          <span className="signature-segment signature-segment--gold" />
-        </div>
       </div>
 
       {isMenuOpen ? (
