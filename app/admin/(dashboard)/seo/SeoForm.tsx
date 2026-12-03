@@ -2,6 +2,7 @@
 
 import { useActionState, useState, type FormEvent } from 'react'
 import { AdminField } from '@/components/admin/AdminField'
+import { RemoveImageButton } from '@/components/admin/RemoveImageButton'
 import { seoSchema, type SeoFieldErrors } from '@/lib/validations/seo'
 import { saveSeo, type SeoActionState } from './actions'
 
@@ -50,6 +51,7 @@ export function SeoForm({ settings, loadError = '' }: { settings: SeoValues | nu
       </AdminField>
     </div>
     <AdminField id="imageUrl" label="Image de partage" error={field('imageUrl')} hint="URL HTTPS ou HTTP. Laisse vide pour utiliser la photo du Hero.">
+      {settings?.image_partage_url && <RemoveImageButton target="seo" imageUrl={settings.image_partage_url} />}
       <input id="imageUrl" name="imageUrl" type="url" defaultValue={settings?.image_partage_url ?? ''} className={control} />
     </AdminField>
     <label htmlFor="publishSeo" className="flex min-h-11 items-center gap-3 text-foreground">

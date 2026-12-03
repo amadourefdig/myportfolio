@@ -99,14 +99,20 @@ export function GalleryOrbit({
                       aria-label={`${projectLabel} : ${project.title}`}
                     >
                       <span className="gallery-card-back" aria-hidden="true" />
-                      <Image
-                        src={project.image.src}
-                        alt={project.title}
-                        fill
-                        sizes="(min-width: 1280px) 176px, (min-width: 768px) 144px, 110px"
-                        className="gallery-card-image"
-                        draggable={false}
-                      />
+                      {project.image.src ? (
+                        <Image
+                          src={project.image.src}
+                          alt={project.title}
+                          fill
+                          sizes="(min-width: 1280px) 176px, (min-width: 768px) 144px, 110px"
+                          className="gallery-card-image"
+                          draggable={false}
+                        />
+                      ) : (
+                        <span className="gallery-card-placeholder-face gallery-card-title" aria-hidden="true">
+                          {project.title}
+                        </span>
+                      )}
                     </Link>
                   ) : (
                     <>

@@ -42,19 +42,21 @@ export function ProjectDetail({ copy, locale, project }: ProjectDetailProps) {
             </div>
           </header>
 
-          <figure data-scroll-reveal className="relative mt-6 aspect-video overflow-hidden rounded-3xl bg-surface">
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              fill
-              priority
-              sizes="(min-width: 1280px) 1200px, 100vw"
-              className="object-cover"
-            />
-            <figcaption className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-ink/75 px-4 py-2 font-heading text-xs font-semibold uppercase tracking-micro-label text-white backdrop-blur-md sm:bottom-6 sm:left-6">
-              {copy.projectLabel} · N°{String(project.number).padStart(2, "0")}
-            </figcaption>
-          </figure>
+          {project.image.src ? (
+            <figure data-scroll-reveal className="relative mt-6 aspect-video overflow-hidden rounded-3xl bg-surface">
+              <Image
+                src={project.image.src}
+                alt={project.image.alt}
+                fill
+                priority
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-ink/75 px-4 py-2 font-heading text-xs font-semibold uppercase tracking-micro-label text-white backdrop-blur-md sm:bottom-6 sm:left-6">
+                {copy.projectLabel} · N°{String(project.number).padStart(2, "0")}
+              </figcaption>
+            </figure>
+          ) : null}
 
           <div id="project-details" className="mt-12 scroll-mt-32 grid gap-8 lg:mt-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16" data-scroll-reveal-stagger>
             <section data-scroll-reveal aria-labelledby="project-description-heading" className="flex flex-col justify-center">

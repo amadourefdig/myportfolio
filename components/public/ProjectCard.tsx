@@ -38,16 +38,18 @@ export function ProjectCard({
 }: ProjectCardProps) {
   return (
     <Card className="flex h-full flex-col">
-      <div className="relative aspect-video overflow-hidden bg-surface">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          draggable={false}
-          sizes="(min-width: 1280px) 448px, (min-width: 768px) 50vw, 100vw"
-          className="project-image object-cover"
-        />
-      </div>
+      {image.src ? (
+        <div className="relative aspect-video overflow-hidden bg-surface">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            draggable={false}
+            sizes="(min-width: 1280px) 448px, (min-width: 768px) 50vw, 100vw"
+            className="project-image object-cover"
+          />
+        </div>
+      ) : null}
       <div className="flex flex-1 flex-col gap-4 p-6">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-heading text-sm font-semibold uppercase tracking-micro-label text-muted">
           <span>N°{String(number).padStart(2, "0")}</span>

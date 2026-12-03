@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       type: "article",
       title: project.title,
       description: project.shortDescription,
-      images: [{ url: project.image.src, alt: project.image.alt }],
+      images: project.image.src ? [{ url: project.image.src, alt: project.image.alt }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title: project.title,
       description: project.shortDescription,
-      images: [project.image.src],
+      images: project.image.src ? [project.image.src] : undefined,
     },
   };
 }

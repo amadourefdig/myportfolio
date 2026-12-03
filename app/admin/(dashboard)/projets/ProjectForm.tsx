@@ -1,7 +1,9 @@
 'use client'
 
+import Image from 'next/image'
 import { useActionState, useState, type FormEvent } from 'react'
 import { AdminField } from '@/components/admin/AdminField'
+import { RemoveImageButton } from '@/components/admin/RemoveImageButton'
 import { projectSchema, type ProjectFieldErrors } from '@/lib/validations/project'
 import { saveProject, type ProjectActionState } from './actions'
 
@@ -50,7 +52,13 @@ export function ProjectForm({ project }: { project: ProjectValues | null }) {
       <AdminField id="status" label="Visibilité"><select id="status" name="status" defaultValue={project?.statut ?? 'masque'} className={control}><option value="masque">Masqué</option><option value="publie">Publié</option></select></AdminField>
       <AdminField id="demoUrl" label="Lien de démonstration" error={field('demoUrl')}><input id="demoUrl" name="demoUrl" type="url" defaultValue={project?.lien_demo ?? ''} className={control} /></AdminField>
       <AdminField id="codeUrl" label="Lien du code" error={field('codeUrl')}><input id="codeUrl" name="codeUrl" type="url" defaultValue={project?.lien_code ?? ''} className={control} /></AdminField>
-      <AdminField id="image" label="Image du projet" error={field('image')} hint="JPG, PNG ou WebP, 2 Mo maximum"><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" className={control} /></AdminField>
+      <AdminField id="image" label="Image du projet" error={field('image')} hint="JPG, PNG ou WebP, 2 Mo maximum">
+        {project?.image_url && <>
+          <Image src={project.image_url} alt={project.image_alt_fr || project.titre_fr || 'Aperçu du projet'} width={480} height={270} className="h-auto max-h-56 w-fit max-w-full rounded-xl border border-foreground/10 object-contain" />
+          <RemoveImageButton target="project" recordId={project.id} imageUrl={project.image_url} />
+        </>}
+        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" className={control} />
+      </AdminField>
     </div>
     {project?.image_url && <label className="flex min-h-11 items-center gap-3 text-sm text-foreground"><input type="checkbox" name="confirmImageReplacement" className="size-5 accent-link" /> Je confirme le remplacement de l’image actuelle.</label>}
     {state.message && <p role={state.status === 'error' ? 'alert' : 'status'} className={state.status === 'error' ? 'text-error' : 'text-success'}>{state.message}</p>}

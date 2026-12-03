@@ -550,6 +550,19 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
   transition: box-shadow var(--duration-gallery-interaction) ease;
 }
 
+.gallery-card-title {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  color: var(--pulart-foreground);
+  font-family: var(--font-sora), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .gallery-card-back {
   background-color: color-mix(in srgb, var(--pulart-surface) 78%, transparent);
   backface-visibility: visible;
