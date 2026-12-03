@@ -33,6 +33,7 @@
 | 23 | J3 | 23 | Mode maintenance et sidebar Admin | Migration appliquée, à vérifier | — |
 | 24 | J3 | 24 | Identité visuelle de l’Admin | À vérifier | — |
 | 25 | J3 | 25 | Logo distinct en thème sombre | Migration à valider | — |
+| 39 | J5 | 39 | Accès à tous les projets | À vérifier | — |
 
 ---
 
@@ -1092,5 +1093,27 @@ Le composant Projets reçoit une clé basée sur la séquence des slugs publiés
 
 **4. Vérification**
 ESLint ciblé, TypeScript et `git diff --check` passent. Dans le navigateur local, les quatre projets actuels (dont Toktok) sont rendus et l’animation continue de se déplacer après le changement (−25 px en 800 ms). La clé dépend de la liste complète des slugs ; aucun projet fictif n’a été ajouté pour le test. Pour vérifier l’ajout réel, publier un projet depuis l’Admin, puis actualiser `/fr#projects` et confirmer que sa carte entre dans la boucle sans retirer les précédentes.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 39 — Accès à tous les projets
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : rendre chaque projet publié accessible depuis « Sélection de projets », notamment Toktok, sans modifier le carrousel.
+
+**1. Prompt initial (CREATE)**
+Le projet Toktok n’apparaît pas dans « Sélection de projets » ; corriger l’accès ou ajouter un lien vers tous les projets.
+
+**2. Résultat obtenu**
+Un lien bilingue « Voir tous les projets » mène à une page `/[locale]/projets` qui liste tous les projets publiés en grille et conserve les liens vers leurs pages détaillées. La sélection conserve son carrousel et son animation ; la page réutilise les projets publiés existants sans contenu inventé.
+
+**3. Fichiers concernés**
+`app/[locale]/(public)/projets/page.tsx`, `components/public/ProjectsSection.tsx`, `messages/fr.json`, `messages/en.json`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+ESLint ciblé, TypeScript, validation JSON et `git diff --check` passent. Dans le navigateur local, `/fr/projets` et `/en/projets` affichent les quatre projets publiés, dont Toktok ; le lien apparaît depuis `/fr#projects`. La grille a été vérifiée visuellement en ordinateur. Vérifier aussi les deux thèmes, le mobile et l’ouverture de la fiche Toktok.
 
 **5. Commit lié** : à créer après validation.

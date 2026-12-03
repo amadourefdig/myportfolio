@@ -60,6 +60,8 @@
     "eyebrow": "Projects",
     "heading": "Selected projects",
     "singleHeading": "The project",
+    "allProjectsHeading": "All projects",
+    "allProjectsLink": "View all projects",
     "emptyState": "Projects published in the Admin area will appear here.",
     "openProject": "View project",
     "featuredLabel": "Featured project",

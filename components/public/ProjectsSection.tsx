@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/public/SectionHeading";
 import { SectionPlaceholder } from "@/components/public/SectionPlaceholder";
 import { ProjectCarousel } from "@/components/public/ProjectCarousel";
 import { ProjectCard } from "@/components/public/ProjectCard";
+import { buttonVariants } from "@/components/ui/Button";
 import Link from "next/link";
 import type { Locale, SiteMessages } from "@/lib/messages";
 import { getPublishedProjects } from "@/lib/project-queries";
@@ -84,14 +85,24 @@ export async function ProjectsSection({ copy, locale }: { copy: SiteMessages["pr
         ) : hasSingleProject ? projectList : null}
       </Container>
       {projectList && !hasSingleProject ? (
-        <ProjectCarousel
-          key={projectCarouselKey}
-          label={copy.scrollRegionLabel}
-          dragHint={copy.dragHint}
-          reducedMotionHint={copy.reducedMotionHint}
-        >
-          {projectList}
-        </ProjectCarousel>
+        <>
+          <ProjectCarousel
+            key={projectCarouselKey}
+            label={copy.scrollRegionLabel}
+            dragHint={copy.dragHint}
+            reducedMotionHint={copy.reducedMotionHint}
+          >
+            {projectList}
+          </ProjectCarousel>
+          <Container className="mt-8 flex justify-center">
+            <Link
+              href={`/${locale}/projets`}
+              className={buttonVariants({ variant: "secondary" })}
+            >
+              {copy.allProjectsLink}
+            </Link>
+          </Container>
+        </>
       ) : null}
     </section>
   );
