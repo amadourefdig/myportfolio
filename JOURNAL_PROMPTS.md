@@ -35,6 +35,7 @@
 | 25 | J3 | 25 | Logo distinct en thème sombre | Migration à valider | — |
 | 39 | J5 | 39 | Accès à tous les projets | À vérifier | — |
 | 40 | J5 | 40 | Frise chronologique du parcours | À vérifier | — |
+| 41 | J5 | 41 | Détails interactifs de la frise | À vérifier | — |
 
 ---
 
@@ -1138,5 +1139,27 @@ Sur grand écran, les entrées alternent au-dessus et au-dessous d’une ligne d
 
 **4. Vérification**
 ESLint ciblé, TypeScript, validation JSON et `git diff --check` passent. La frise a été vérifiée dans le navigateur en français et en anglais, en thèmes clair et sombre sur ordinateur. Sur mobile (390 px), les deux entrées restent dans le parcours vertical et la largeur du document reste égale à la largeur visible, sans débordement horizontal. Les entrées réelles et leur ordre n’ont pas été modifiés ; la frise n’ajoute pas d’animation et les apparitions existantes restent régies par `prefers-reduced-motion`.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 41 — Détails interactifs de la frise
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : afficher les détails d’une expérience ou formation sélectionnée dans une carte distincte, sous la frise.
+
+**1. Prompt initial (CREATE)**
+Ajuster la frise pour que chaque étape n’affiche que son titre, son numéro et son icône ; ouvrir et fermer au clavier une carte de détail avec les seules informations disponibles dans Supabase.
+
+**2. Résultat obtenu**
+Les étapes sont des boutons avec `aria-expanded` et `aria-controls`. La sélection est visible, et son détail s’affiche sous la frise plutôt qu’en superposition. Un bouton de fermeture rend le focus à l’étape sélectionnée. Les champs absents (organisation, dates ou description) ne sont pas affichés.
+
+**3. Fichiers concernés**
+`components/public/ExperienceSection.tsx`, `components/public/ExperienceTimeline.tsx`, `components/public/ExperienceDetails.tsx`, `messages/fr.json`, `messages/en.json`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+ESLint ciblé, TypeScript, validation JSON et `git diff --check` passent. Dans le navigateur, sur mobile (390 px) en français, la carte apparaît sous la frise et aucune largeur horizontale supplémentaire n’est créée. Le clic ouvre une étape ; Entrée ouvre la suivante, puis Entrée sur « Fermer » ferme la carte et rend le focus à l’étape. `aria-expanded` reflète l’état. En anglais sur ordinateur, la carte reste sous la frise et affiche les champs réellement renseignés ; son contenu reste ouvert lors du changement de thème. Un avertissement d’hydratation apparaît sur `AboutSection` à propos de la classe globale `is-revealed`, hors des composants de la frise.
 
 **5. Commit lié** : à créer après validation.

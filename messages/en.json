@@ -79,6 +79,7 @@
     "educationLabel": "Education",
     "timelineLabel": "Experience and education timeline",
     "latestLabel": "Most recent",
+    "closeDetailLabel": "Close this step's details",
     "currentLabel": "Present"
   },
   "certifications": {

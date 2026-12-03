@@ -79,6 +79,7 @@
     "educationLabel": "Formation",
     "timelineLabel": "Frise des expériences et formations",
     "latestLabel": "Plus récente",
+    "closeDetailLabel": "Fermer le détail de cette étape",
     "currentLabel": "Aujourd’hui"
   },
   "certifications": {
