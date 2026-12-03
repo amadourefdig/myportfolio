@@ -17,7 +17,7 @@ export default async function AdminProjectsPage({ searchParams }: { searchParams
   return <section>
     <p className="font-heading text-sm font-semibold uppercase tracking-micro-label text-muted">Contenu du portfolio</p>
     <h1 className="mt-4 text-h2 font-bold">Projets</h1>
-    <p className="mt-4 max-w-prose text-muted">Crée et modifie les projets affichés sur le portfolio.</p>
+    <p className="mt-4 max-w-prose text-muted">Crée et modifie les projets affichés sur le portfolio. Pour les créations visuelles sans fiche projet, utilise le module Galerie.</p>
     <div className="mt-8 grid gap-8 lg:grid-cols-[0.65fr_1.35fr]">
       <aside className="glass-surface h-fit rounded-2xl p-5">
         <Link href="/admin/projets" className="inline-flex min-h-11 items-center rounded-xl bg-link px-4 font-semibold text-on-link">Nouveau projet</Link>

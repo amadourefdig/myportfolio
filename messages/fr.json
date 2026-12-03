@@ -42,6 +42,8 @@
     "taglineSecond": "au fil des projets",
     "emptyState": "Les créations publiées dans l’espace Admin apparaîtront ici.",
     "projectLabel": "Les créations publiées",
+    "viewCreationLabel": "Voir la réalisation",
+    "closeCreationLabel": "Fermer le détail de la réalisation",
     "avatarAlt": "Mon portrait, au centre de la Galerie"
   },
   "skills": {

@@ -42,6 +42,8 @@
     "taglineSecond": "project by project",
     "emptyState": "Published creations from the Admin area will appear here.",
     "projectLabel": "Published creations",
+    "viewCreationLabel": "View creation",
+    "closeCreationLabel": "Close creation details",
     "avatarAlt": "My portrait at the center of the gallery"
   },
   "skills": {

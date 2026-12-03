@@ -2,14 +2,16 @@ import { Container } from "@/components/shared/Container";
 import { SectionPlaceholder } from "@/components/public/SectionPlaceholder";
 import { GalleryOrbit } from "@/components/public/GalleryOrbit";
 import { getPublishedProjects } from "@/lib/project-queries";
+import { getPublishedGalleryCreations } from "@/lib/gallery-creation-queries";
 import { getPublishedProfile } from "@/lib/queries/profile";
 import type { Locale, SiteMessages } from "@/lib/messages";
 import Link from "next/link";
 import { ArrowLeftRight, ArrowUpRight, Sparkles } from "lucide-react";
 
 export async function GallerySection({ copy, locale }: { copy: SiteMessages["gallery"]; locale: Locale }) {
-  const [projects, profile] = await Promise.all([
+  const [projects, creations, profile] = await Promise.all([
     getPublishedProjects(locale),
+    getPublishedGalleryCreations(locale),
     getPublishedProfile(locale),
   ]);
 
@@ -50,12 +52,15 @@ export async function GallerySection({ copy, locale }: { copy: SiteMessages["gal
         </header>
         <GalleryOrbit
           projects={projects}
+          creations={creations}
           locale={locale}
           avatar={avatar}
           avatarAlt={copy.avatarAlt}
           projectLabel={copy.projectLabel}
+          viewCreationLabel={copy.viewCreationLabel}
+          closeCreationLabel={copy.closeCreationLabel}
         />
-        {projects.length === 0 && <SectionPlaceholder>{copy.emptyState}</SectionPlaceholder>}
+        {projects.length === 0 && creations.length === 0 && <SectionPlaceholder>{copy.emptyState}</SectionPlaceholder>}
       </Container>
     </section>
   );

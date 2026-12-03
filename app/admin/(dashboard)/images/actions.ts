@@ -74,6 +74,14 @@ export async function removePortfolioImage(
 
     const { error } = await supabase.from('projets').update({ image_url: '' }).eq('id', recordId)
     if (error) return failure('Impossible de retirer l’image du projet.')
+  } else if (target === 'gallery-creation') {
+    if (typeof recordId !== 'string' || !/^[0-9a-f-]{36}$/i.test(recordId)) return failure('Réalisation introuvable.')
+    const { data: creation, error: readError } = await supabase.from('realisations_galerie').select('image_url').eq('id', recordId).maybeSingle()
+    if (readError || !creation) return failure('Impossible de charger cette réalisation.')
+    if (creation.image_url !== imageUrl) return failure('Cette image a déjà été modifiée. Recharge la page.')
+
+    const { error } = await supabase.from('realisations_galerie').update({ image_url: '', statut: 'masque' }).eq('id', recordId)
+    if (error) return failure('Impossible de retirer l’image de la réalisation.')
   } else if (target === 'seo') {
     const { data: seo, error: readError } = await supabase.from('seo').select('image_partage_url').eq('id', 1).maybeSingle()
     if (readError || !seo) return failure('Impossible de charger les réglages de partage.')
@@ -89,12 +97,13 @@ export async function removePortfolioImage(
   let message = 'Image retirée du portfolio.'
 
   if (imagePath) {
-    const [profileResult, projectsResult, seoResult] = await Promise.all([
+    const [profileResult, projectsResult, galleryResult, seoResult] = await Promise.all([
       supabase.from('profil').select('*').eq('id', 1).maybeSingle(),
       supabase.from('projets').select('image_url'),
+      supabase.from('realisations_galerie').select('image_url'),
       supabase.from('seo').select('image_partage_url').eq('id', 1).maybeSingle(),
     ])
-    const canCheckReferences = !profileResult.error && !projectsResult.error && !seoResult.error
+    const canCheckReferences = !profileResult.error && !projectsResult.error && !galleryResult.error && !seoResult.error
 
     if (!canCheckReferences) {
       message += ' Le fichier est conservé, car ses autres utilisations n’ont pas pu être vérifiées.'
@@ -102,9 +111,10 @@ export async function removePortfolioImage(
       const profile = profileResult.data as Record<string, unknown> | null
       const profileStillUsesImage = profileImageColumns.some((column) => hasSameStorageImage(profile?.[column], imageUrl, imagePath))
       const projectStillUsesImage = projectsResult.data?.some((project) => hasSameStorageImage(project.image_url, imageUrl, imagePath)) ?? false
+      const galleryStillUsesImage = galleryResult.data?.some((creation) => hasSameStorageImage(creation.image_url, imageUrl, imagePath)) ?? false
       const seoStillUsesImage = hasSameStorageImage(seoResult.data?.image_partage_url, imageUrl, imagePath)
 
-      if (profileStillUsesImage || projectStillUsesImage || seoStillUsesImage) {
+      if (profileStillUsesImage || projectStillUsesImage || galleryStillUsesImage || seoStillUsesImage) {
         message += ' Le fichier est conservé, car il est encore utilisé ailleurs.'
       } else {
         const { error } = await supabase.storage.from('images').remove([imagePath])
@@ -118,6 +128,7 @@ export async function removePortfolioImage(
   revalidatePath('/admin', 'layout')
   revalidatePath('/admin/profil')
   revalidatePath('/admin/projets')
+  revalidatePath('/admin/realisations')
   revalidatePath('/admin/seo')
 
   return { status: 'success', message }

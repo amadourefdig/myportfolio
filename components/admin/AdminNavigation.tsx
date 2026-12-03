@@ -7,6 +7,7 @@ const navigationLinks = [
   { href: '/admin/profil', label: 'Mon profil' },
   { href: '/admin/competences', label: 'Compétences' },
   { href: '/admin/projets', label: 'Projets' },
+  { href: '/admin/realisations', label: 'Galerie' },
   { href: '/admin/experiences', label: 'Expérience et formation' },
   { href: '/admin/ressources', label: 'Cours et ressources' },
   { href: '/admin/certifications', label: 'Certifications' },

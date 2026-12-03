@@ -115,14 +115,17 @@ REGLES_DESIGN.md  REGLES_PROJET.md  JOURNAL_PROMPTS.md  README.md
 - Tests de sécurité uniquement sur mon propre projet.
 
 ## 6. Modèle de données
-Tables : profil, competences, projets, experiences, liens_sociaux, messages,
-apparence, seo, ressources, certifications.
+Tables : profil, competences, projets, realisations_galerie, experiences,
+liens_sociaux, messages, apparence, seo, ressources, certifications.
 - profil : nom, titre, accroche, photo « À propos », photo distincte du Hero,
   texte « à propos », e-mail, WhatsApp, URL du CV, statut professionnel
   (en_poste, en_stage, disponible ou freelance).
 - competences : nom, categorie, niveau, icone, ordre.
 - projets : slug, titre, description_courte, description_longue, images,
   technologies, lien_demo, lien_code, statut (publie ou masque), ordre.
+- realisations_galerie : titres, catégories et descriptions bilingues,
+  image, textes alternatifs, statut (publie ou masque) et ordre. Les créations
+  sont indépendantes des projets et s'ouvrent en détail depuis la Galerie.
 - experiences : intitule, organisation, date_debut, date_fin, description,
   type (experience ou formation).
 - ressources : titre, description, type (fichier ou lien), module, thématique,
@@ -142,6 +145,7 @@ apparence, seo, ressources, certifications.
   colonnes, suffixes _fr et _en (ex. titre_fr, titre_en, accroche_fr,
   accroche_en). Concerne profil, competences (nom, categorie), projets
   (titres et descriptions), experiences (intitule, description),
+  realisations_galerie (titre, catégorie, description et texte alternatif),
   certifications (nom, organisme, description) et seo.
   Les URL, e-mail, WhatsApp, dates, ordre et statut ne sont pas traduits.
 - Le français est obligatoire ; l'anglais est obligatoire pour publier un
@@ -155,6 +159,8 @@ apparence, seo, ressources, certifications.
   un filtre dans le code).
 - Un projet masqué n'apparaît jamais sur le site public (ni liste, ni page
   de détail, ni plan du site).
+- Une réalisation masquée n'apparaît pas dans la Galerie publique. Les
+  réalisations indépendantes ne créent pas de fiche dans la section Projets.
 - Toute suppression demande une confirmation (boîte de dialogue).
 - Champs obligatoires validés côté formulaire et côté serveur.
 - Chaque module Admin comporte : formulaire, validation, confirmation avant

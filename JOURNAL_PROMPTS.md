@@ -41,6 +41,7 @@
 | 44 | J5 | — | Animation, largeur et pictogrammes de la frise | À vérifier | — |
 | 45 | J5 | — | Animation de survol des boutons, tous thèmes | À vérifier | — |
 | 46 | J5 | — | Détails de la frise en fenêtre contextuelle | À vérifier | — |
+| 47 | J5 | — | Réalisations indépendantes dans la Galerie | Migration appliquée, à vérifier | — |
 
 ---
 
@@ -770,6 +771,28 @@ La navigation comprend un lien bilingue « Aller au contenu principal ». Le men
 
 **4. Vérification**
 ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab révèle le lien d’accès direct, qu’il cible le contenu, que Tab et Maj+Tab restent dans le menu mobile, qu’Échap le ferme, et qu’une section choisie reçoit le focus. Refaire en FR/EN.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 47 — Réalisations indépendantes dans la Galerie
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : Migration appliquée, interface à vérifier
+- **Objectif** : permettre de publier dans la Galerie des créations autonomes, distinctes des projets et de leurs fiches.
+
+**1. Prompt initial (CREATE)**
+Choisir la meilleure façon d'ajouter des réalisations supplémentaires dans la Galerie et l'implémenter.
+
+**2. Résultat obtenu**
+Un module Admin dédié permet de créer, modifier, ordonner, publier/masquer et supprimer des réalisations bilingues avec image, catégorie et description. La Galerie mélange ces créations aux projets ; les réalisations s'ouvrent en détail dans une boîte de dialogue. L'image peut être retirée depuis l'Admin.
+
+**3. Fichiers concernés**
+`supabase/proposals/48-galerie-realisations.sql`, `app/admin/(dashboard)/realisations`, `app/admin/(dashboard)/images/actions.ts`, `components/admin/AdminNavigation.tsx`, `components/public/GallerySection.tsx`, `components/public/GalleryOrbit.tsx`, `lib/gallery-creation-queries.ts`, `lib/validations/gallery-creation.ts`, `messages/fr.json`, `messages/en.json`, `app/globals.css`, `REGLES_PROJET.md`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+ESLint et TypeScript passent. La migration `20261203000000_gallery_creations.sql` est appliquée au projet Supabase `amadourefdig`. Une requête en lecture seule confirme la table, RLS activée, et les politiques `anon SELECT` publié / `authenticated ALL`. À vérifier visuellement dans l'Admin et la Galerie publique.
 
 **5. Commit lié** : à créer après validation.
 
