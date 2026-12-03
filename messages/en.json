@@ -64,6 +64,7 @@
     "openProject": "View project",
     "featuredLabel": "Featured project",
     "reducedMotionHint": "Projects are shown without movement to respect your preference.",
+    "dragHint": "Drag the projects or use the left and right arrow keys to browse them.",
     "scrollRegionLabel": "Published projects",
     "demoLabel": "Demo",
     "codeLabel": "Code"

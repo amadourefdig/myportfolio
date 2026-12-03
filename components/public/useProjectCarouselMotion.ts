@@ -2,26 +2,20 @@
 
 import type { FocusEvent } from "react";
 import { useEffect, useRef } from "react";
-
-interface ItemPosition {
-  element: HTMLElement;
-  baseLeft: number;
-  left: number;
-  width: number;
-  gapAfter: number;
-}
+import { createProjectCarouselTrack } from "@/components/public/project-carousel-track";
 
 const AUTO_SCROLL_SPEED = 22;
 
 export function useProjectCarouselMotion() {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const itemsRef = useRef<ItemPosition[]>([]);
-  const isHoveredRef = useRef(false);
   const isFocusedRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const inertiaRef = useRef(0);
   const prefersReducedMotionRef = useRef(false);
   const syncAnimationRef = useRef<() => void>(() => {});
   const revealFocusedItemRef = useRef<(item: HTMLElement) => void>(() => {});
+  const moveItemsRef = useRef<(distance: number) => void>(() => {});
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -35,6 +29,7 @@ export function useProjectCarouselMotion() {
       track.querySelectorAll<HTMLElement>("[data-project-carousel-item]"),
     );
     if (elements.length < 2) return;
+    const carouselTrack = createProjectCarouselTrack(viewport, list, elements);
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     prefersReducedMotionRef.current = motionPreference.matches;
@@ -42,64 +37,15 @@ export function useProjectCarouselMotion() {
     let isTabVisible = document.visibilityState === "visible";
     let animationFrame: number | null = null;
     let lastFrameTime = 0;
-    let positions: ItemPosition[] = [];
-
-    const applyPosition = (item: ItemPosition) => {
-      item.element.style.transform = `translate3d(${item.left - item.baseLeft}px, 0, 0)`;
-    };
     const measureItems = () => {
-      elements.forEach((element) => element.style.removeProperty("transform"));
-      const viewportBounds = viewport.getBoundingClientRect();
-      const listStyle = window.getComputedStyle(list);
-      const paddingLeft = Number.parseFloat(listStyle.paddingLeft) || 0;
-      const paddingRight = Number.parseFloat(listStyle.paddingRight) || 0;
-      const gap = Number.parseFloat(listStyle.columnGap) || 0;
-      const baseLefts = elements.map(
-        (element) => element.getBoundingClientRect().left - viewportBounds.left,
-      );
-      const widths = elements.map((element) => element.getBoundingClientRect().width);
-      const totalWidth = widths.reduce((total, width) => total + width, 0)
-        + gap * (elements.length - 1)
-        + paddingLeft
-        + paddingRight;
-      const fitsViewport = totalWidth <= viewport.clientWidth;
-      const contentWidth = viewport.clientWidth - paddingLeft - paddingRight;
-      const slotWidth = contentWidth / elements.length;
-      const lefts = fitsViewport
-        ? widths.map((width, index) => (
-          paddingLeft + index * slotWidth + (slotWidth - width) / 2
-        ))
-        : baseLefts;
-
-      positions = elements.map((element, index) => {
-        const nextIndex = (index + 1) % elements.length;
-        const nextLeft = lefts[nextIndex] + (nextIndex === 0 ? viewport.clientWidth : 0);
-        const gapAfter = fitsViewport
-          ? nextLeft - lefts[index] - widths[index]
-          : index < elements.length - 1
-            ? Math.max(0, baseLefts[index + 1] - baseLefts[index] - widths[index])
-            : gap;
-
-        return {
-          element,
-          baseLeft: baseLefts[index],
-          left: lefts[index],
-          width: widths[index],
-          gapAfter,
-        };
-      });
-      itemsRef.current = positions;
-
-      if (!prefersReducedMotionRef.current) {
-        positions.forEach(applyPosition);
-      }
+      carouselTrack.measure(!prefersReducedMotionRef.current);
     };
     const shouldAnimate = () => (
       !prefersReducedMotionRef.current
       && isVisible
       && isTabVisible
-      && !isHoveredRef.current
       && !isFocusedRef.current
+      && !isDraggingRef.current
     );
     const animate = (time: number) => {
       animationFrame = null;
@@ -111,18 +57,10 @@ export function useProjectCarouselMotion() {
       if (lastFrameTime === 0) lastFrameTime = time;
       const elapsed = Math.min((time - lastFrameTime) / 1000, 0.05);
       lastFrameTime = time;
-      const distance = AUTO_SCROLL_SPEED * elapsed;
-
-      positions.forEach((item) => {
-        item.left -= distance;
-      });
-      positions.forEach((item, index) => {
-        if (item.left + item.width < 0) {
-          const previousItem = positions[(index - 1 + positions.length) % positions.length];
-          item.left = previousItem.left + previousItem.width + previousItem.gapAfter;
-        }
-        applyPosition(item);
-      });
+      const distance = (-AUTO_SCROLL_SPEED + inertiaRef.current) * elapsed;
+      carouselTrack.moveBy(distance);
+      inertiaRef.current *= Math.exp(-4 * elapsed);
+      if (Math.abs(inertiaRef.current) < 0.05) inertiaRef.current = 0;
 
       animationFrame = window.requestAnimationFrame(animate);
     };
@@ -148,27 +86,10 @@ export function useProjectCarouselMotion() {
     };
     const onMotionChange = (event: MediaQueryListEvent) => {
       prefersReducedMotionRef.current = event.matches;
+      if (event.matches) inertiaRef.current = 0;
       measureItems();
       syncAnimation();
     };
-    const revealFocusedItem = (item: HTMLElement) => {
-      const currentItem = positions.find((position) => position.element === item);
-      if (!currentItem) return;
-
-      const viewportBounds = viewport.getBoundingClientRect();
-      const itemBounds = item.getBoundingClientRect();
-      const offset = itemBounds.left < viewportBounds.left
-        ? viewportBounds.left - itemBounds.left
-        : itemBounds.right > viewportBounds.right
-          ? viewportBounds.right - itemBounds.right
-          : 0;
-
-      positions.forEach((position) => {
-        position.left += offset;
-        applyPosition(position);
-      });
-    };
-
     const observer = new IntersectionObserver(([entry]) => {
       isVisible = entry?.isIntersecting ?? false;
       syncAnimation();
@@ -177,7 +98,8 @@ export function useProjectCarouselMotion() {
 
     measureItems();
     syncAnimationRef.current = syncAnimation;
-    revealFocusedItemRef.current = revealFocusedItem;
+    revealFocusedItemRef.current = carouselTrack.reveal;
+    moveItemsRef.current = carouselTrack.moveBy;
     observer.observe(viewport);
     resizeObserver.observe(viewport);
     document.addEventListener("visibilitychange", onVisibilityChange);
@@ -191,12 +113,17 @@ export function useProjectCarouselMotion() {
       if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
       syncAnimationRef.current = () => {};
       revealFocusedItemRef.current = () => {};
+      moveItemsRef.current = () => {};
     };
   }, []);
 
   const onFocusCapture = (event: FocusEvent<HTMLDivElement>) => {
+    if (!(event.target instanceof HTMLElement) || !event.target.matches(":focus-visible")) {
+      return;
+    }
+
     isFocusedRef.current = true;
-    if (!prefersReducedMotionRef.current && event.target instanceof HTMLElement) {
+    if (!prefersReducedMotionRef.current) {
       const item = event.target.closest<HTMLElement>("[data-project-carousel-item]");
       if (item) revealFocusedItemRef.current(item);
     }
@@ -209,12 +136,17 @@ export function useProjectCarouselMotion() {
     isFocusedRef.current = false;
     syncAnimationRef.current();
   };
-  const onPointerEnter = () => {
-    isHoveredRef.current = true;
+  const onDragStart = () => {
+    isDraggingRef.current = true;
+    inertiaRef.current = 0;
     syncAnimationRef.current();
   };
-  const onPointerLeave = () => {
-    isHoveredRef.current = false;
+  const onDragMove = (distance: number) => {
+    moveItemsRef.current(distance);
+  };
+  const onDragEnd = (velocity: number) => {
+    isDraggingRef.current = false;
+    inertiaRef.current = prefersReducedMotionRef.current ? 0 : velocity;
     syncAnimationRef.current();
   };
 
@@ -223,7 +155,8 @@ export function useProjectCarouselMotion() {
     trackRef,
     onFocusCapture,
     onBlurCapture,
-    onPointerEnter,
-    onPointerLeave,
+    onDragStart,
+    onDragMove,
+    onDragEnd,
   };
 }

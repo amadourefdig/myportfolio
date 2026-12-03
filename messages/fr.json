@@ -64,6 +64,7 @@
     "openProject": "Voir le projet",
     "featuredLabel": "À la une",
     "reducedMotionHint": "Les projets sont affichés sans mouvement selon votre préférence.",
+    "dragHint": "Faites glisser les projets ou utilisez les flèches gauche et droite pour les parcourir.",
     "scrollRegionLabel": "Projets publiés",
     "demoLabel": "Démo",
     "codeLabel": "Code"

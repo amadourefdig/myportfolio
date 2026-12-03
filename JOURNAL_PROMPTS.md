@@ -1028,3 +1028,69 @@ Les filtres noir et blanc sont retirés des portraits, des cartes de projets et 
 TypeScript et `git diff --check` passent. Recherche effectuée : aucun filtre noir et blanc ne subsiste dans les images du portfolio. La vérification visuelle et ESLint restent à effectuer.
 
 **5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 36 — Glisser et défilement continu des projets
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À valider
+- **Objectif** : permettre de parcourir tous les projets par défilement automatique ou glisser, sans pause au survol.
+
+**1. Prompt initial (CREATE)**
+Faire défiler automatiquement tous les projets sans pause au survol et permettre le glisser souris/tactile, comme dans la Galerie.
+
+**2. Résultat obtenu**
+Le carrousel Projets continue son défilement au survol. Le glisser déplace les cartes, ignore le clic si le geste a déplacé le contenu et reprend l’automatisme avec inertie au relâchement. Les flèches gauche/droite permettent aussi de parcourir les cartes ; le focus clavier, le glisser actif, la sortie de l’écran, l’onglet masqué et `prefers-reduced-motion` suspendent l’automatisme. Les règles de design ont été ajustées après confirmation de l’utilisateur. Aucun projet n’est dupliqué.
+
+**3. Fichiers concernés**
+`components/public/ProjectCarousel.tsx`, `components/public/useProjectCarouselMotion.ts`, `components/public/useProjectCarouselDrag.ts`, `components/public/project-carousel-track.ts`, `components/public/ProjectsSection.tsx`, `messages/fr.json`, `messages/en.json`, `REGLES_DESIGN.md`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+ESLint ciblé, TypeScript, validation des traductions et `git diff --check` passent. Sur `/fr#projects` à 1440 px, les quatre projets sont présents ; le déplacement continue au survol (−17 px en 700 ms), le glisser déplace les cartes dans les deux sens (±100 px) et l’automatisme reprend après le relâchement. Un glisser depuis un lien projet ne déclenche pas la navigation ; les flèches du clavier déplacent la piste. Le mode « réduire les animations » reste statique. En anglais, l’instruction de glisser est traduite ; à 390 px, la piste fait 343 px et la page ne déborde pas horizontalement. Aucune dépendance ni commit ajouté.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 37 — Suppression des images depuis l’Admin
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : Prêt à publier
+- **Objectif** : permettre le retrait d’une image administrable sur le Hero ou ailleurs sur le portfolio.
+
+**1. Prompt initial (CREATE)**
+Ajouter une commande pour supprimer les images depuis les espaces Admin, notamment la photo du Hero.
+
+**2. Résultat obtenu**
+Une commande « Supprimer l’image » avec confirmation est disponible pour les photos du profil, du Hero et de la Galerie, les logos, le favicon, les images de projets et l’image de partage SEO. Le serveur vérifie que l’URL correspond toujours à l’image de l’enregistrement avant de l’effacer. Il supprime aussi le fichier du bucket public lorsqu’il lui appartient et qu’aucune autre zone ne le référence. Les projets restent accessibles après suppression de leur visuel ; leur fiche, leur carte et la Galerie s’adaptent sans image. Aucun changement de schéma n’est requis.
+
+**3. Fichiers concernés**
+`components/admin/RemoveImageButton.tsx`, `app/admin/(dashboard)/images/actions.ts`, `app/admin/(dashboard)/profil/profile-form.tsx`, `app/admin/(dashboard)/projets/ProjectForm.tsx`, `app/admin/(dashboard)/seo/SeoForm.tsx`, `components/public/ProjectCard.tsx`, `components/public/ProjectDetail.tsx`, `components/public/GalleryOrbit.tsx`, `app/[locale]/(public)/projets/[slug]/page.tsx`, `app/globals.css`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+TypeScript et `git diff --check` passent. ESLint n’a pas rendu de résultat après 45 secondes dans l’environnement. Vérifier manuellement chaque bouton, notamment la confirmation, le Hero, les cartes et les pages de détail projet.
+
+**5. Commit lié** : à créer après vérification manuelle.
+
+---
+
+## Entrée 38 — Recalcul de la liste des projets publiés
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À valider
+- **Objectif** : inclure les projets ajoutés après le montage du carrousel, sans modifier son animation.
+
+**1. Prompt initial (CREATE)**
+Faire apparaître tout projet ajouté aux Projets sans en masquer d’autres et sans changer les animations.
+
+**2. Résultat obtenu**
+Le composant Projets reçoit une clé basée sur la séquence des slugs publiés. Si un projet est ajouté, retiré ou réordonné, le carrousel est remonté et relit la liste complète avant de mesurer les cartes. Aucun code ni paramètre d’animation n’est modifié.
+
+**3. Fichiers concernés**
+`components/public/ProjectsSection.tsx`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+ESLint ciblé, TypeScript et `git diff --check` passent. Dans le navigateur local, les quatre projets actuels (dont Toktok) sont rendus et l’animation continue de se déplacer après le changement (−25 px en 800 ms). La clé dépend de la liste complète des slugs ; aucun projet fictif n’a été ajouté pour le test. Pour vérifier l’ajout réel, publier un projet depuis l’Admin, puis actualiser `/fr#projects` et confirmer que sa carte entre dans la boucle sans retirer les précédentes.
+
+**5. Commit lié** : à créer après validation.

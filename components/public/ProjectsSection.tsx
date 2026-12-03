@@ -12,6 +12,7 @@ export async function ProjectsSection({ copy, locale }: { copy: SiteMessages["pr
   const [featuredProject, ...secondaryProjects] = projects;
   const hasSecondaryProjects = secondaryProjects.length > 0;
   const hasSingleProject = projects.length === 1;
+  const projectCarouselKey = JSON.stringify(projects.map((project) => project.slug));
   const projectListClassName = hasSingleProject
     ? "mx-auto grid w-full max-w-md gap-6"
     : "flex min-w-0 w-full gap-6 px-1 pb-4 motion-reduce:flex-wrap motion-reduce:justify-center";
@@ -84,7 +85,9 @@ export async function ProjectsSection({ copy, locale }: { copy: SiteMessages["pr
       </Container>
       {projectList && !hasSingleProject ? (
         <ProjectCarousel
+          key={projectCarouselKey}
           label={copy.scrollRegionLabel}
+          dragHint={copy.dragHint}
           reducedMotionHint={copy.reducedMotionHint}
         >
           {projectList}
