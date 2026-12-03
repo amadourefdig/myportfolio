@@ -61,10 +61,7 @@ export function GalleryOrbit({
   ].sort((first, second) => first.order - second.order);
   const ringItemCount = Math.max(RING_TARGET_CARD_COUNT, cards.length);
   const cardsBySlot = new Map<number, OrbitCard>();
-  cards.forEach((card, cardIndex) => {
-    const slotIndex = Math.round((cardIndex * ringItemCount) / cards.length);
-    cardsBySlot.set(slotIndex, card);
-  });
+  cards.forEach((card, cardIndex) => cardsBySlot.set(cardIndex, card));
   const selectedCreation = creations.find((creation) => creation.id === selectedCreationId) ?? null;
 
   useEffect(() => {

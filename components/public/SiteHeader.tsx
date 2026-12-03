@@ -17,7 +17,7 @@ interface SiteHeaderProps {
   logoDarkUrl?: string | null;
 }
 
-const sectionIds = ["gallery", "about", "skills", "projects", "experience", "certifications", "contact"] as const;
+const sectionIds = ["about", "skills", "projects", "experience", "certifications", "gallery", "contact"] as const;
 
 export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -27,12 +27,12 @@ export function SiteHeader({ locale, copy, logoUrl, logoDarkUrl }: SiteHeaderPro
   const mobileNavigationRef = useRef<HTMLElement>(null);
 
   const links = [
-    { id: "gallery", href: `/${locale}#gallery`, label: copy.gallery },
     { id: "about", href: `/${locale}#about`, label: copy.about },
     { id: "skills", href: `/${locale}#skills`, label: copy.skills },
     { id: "projects", href: `/${locale}#projects`, label: copy.projects },
     { id: "experience", href: `/${locale}#experience`, label: copy.experience },
     { id: "certifications", href: `/${locale}#certifications`, label: copy.certifications },
+    { id: "gallery", href: `/${locale}#gallery`, label: copy.gallery },
     { id: "contact", href: `/${locale}#contact`, label: copy.contact },
   ];
 

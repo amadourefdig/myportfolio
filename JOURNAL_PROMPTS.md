@@ -42,6 +42,7 @@
 | 45 | J5 | — | Animation de survol des boutons, tous thèmes | À vérifier | — |
 | 46 | J5 | — | Détails de la frise en fenêtre contextuelle | À vérifier | — |
 | 47 | J5 | — | Réalisations indépendantes dans la Galerie | Migration appliquée, à vérifier | — |
+| 48 | J5 | — | Ordre de navigation et regroupement des cartes Galerie | À vérifier | — |
 
 ---
 
@@ -793,6 +794,28 @@ Un module Admin dédié permet de créer, modifier, ordonner, publier/masquer et
 
 **4. Vérification**
 ESLint et TypeScript passent. La migration `20261203000000_gallery_creations.sql` est appliquée au projet Supabase `amadourefdig`. Une requête en lecture seule confirme la table, RLS activée, et les politiques `anon SELECT` publié / `authenticated ALL`. À vérifier visuellement dans l'Admin et la Galerie publique.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 48 — Ordre de navigation et regroupement des cartes Galerie
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : suivre l'ordre des sections de la page dans la navigation et éviter d'intercaler des emplacements vides entre les cartes Galerie remplies.
+
+**1. Prompt initial (CREATE)**
+Réordonner les liens de la navbar selon l'ordre de la page et placer toutes les cartes contenant du contenu à la suite.
+
+**2. Résultat obtenu**
+Les liens suivent maintenant À propos, Compétences, Projets, Expérience, Certifications, Galerie et Contact. Les cartes publiées de la Galerie occupent les premiers emplacements successifs de l'anneau ; les emplacements vides restent groupés à la fin.
+
+**3. Fichiers concernés**
+`components/public/SiteHeader.tsx`, `components/public/GalleryOrbit.tsx`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+La navigation est alignée sur l'ordre des sections rendu par la page d'accueil. Aucun test navigateur n'a été effectué.
 
 **5. Commit lié** : à créer après validation.
 
