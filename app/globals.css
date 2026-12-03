@@ -192,6 +192,30 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
   transform: translateY(0) scale(1);
 }
 
+.experience-route-track {
+  stroke-dasharray: 3 9;
+  opacity: 0.26;
+}
+
+.experience-route-progress-glow {
+  filter: blur(7px);
+  opacity: 0.42;
+}
+
+.experience-route-progress {
+  transition: stroke-dashoffset 80ms linear;
+}
+
+.experience-step-number {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--pulart-gold) 42%, transparent);
+}
+
+.timeline-node-halo {
+  filter: blur(3px);
+  opacity: 0.65;
+}
+
 [data-scroll-reveal-stagger] > :nth-child(2) { --scroll-reveal-delay: 80ms; }
 [data-scroll-reveal-stagger] > :nth-child(3) { --scroll-reveal-delay: 160ms; }
 [data-scroll-reveal-stagger] > :nth-child(4) { --scroll-reveal-delay: 240ms; }
@@ -235,6 +259,14 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
 
   .mobile-navigation-panel {
     animation: none;
+  }
+
+  .timeline-node-halo {
+    opacity: 0.45;
+  }
+
+  .experience-route-progress {
+    transition: none;
   }
 
   .has-scroll-reveal [data-scroll-reveal] {
