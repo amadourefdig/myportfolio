@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
 import { PublicSiteContent } from "@/components/public/PublicSiteContent";
+import { PublicCursor } from "@/components/public/PublicCursor";
 import { getPublishedSeo } from "@/lib/queries/seo";
 import { getPublishedProfile } from "@/lib/queries/profile";
 import type { Locale } from "@/lib/messages";
@@ -67,12 +68,13 @@ export default async function PublicLayout({ children, params }: PublicLayoutPro
   const messages = locale === "fr" ? fr : en;
 
   return (
-    <div lang={locale} className="flex min-h-screen flex-col">
+    <div lang={locale} className="public-site flex min-h-screen flex-col">
       <Suspense fallback={<div className="min-h-screen bg-page" aria-hidden="true" />}>
         <PublicSiteContent locale={locale} messages={messages}>
           {children}
         </PublicSiteContent>
       </Suspense>
+      <PublicCursor />
     </div>
   );
 }

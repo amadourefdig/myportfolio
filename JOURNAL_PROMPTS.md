@@ -44,6 +44,7 @@
 | 47 | J5 | — | Réalisations indépendantes dans la Galerie | Migration appliquée, à vérifier | — |
 | 48 | J5 | — | Ordre de navigation et regroupement des cartes Galerie | À vérifier | — |
 | 49 | J5 | — | Suppression de la ligne colorée de la navbar | À vérifier | — |
+| 50 | J5 | — | Curseur et halo thématiques sur le site public | Exception autorisée, à vérifier | — |
 
 ---
 
@@ -773,6 +774,28 @@ La navigation comprend un lien bilingue « Aller au contenu principal ». Le men
 
 **4. Vérification**
 ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab révèle le lien d’accès direct, qu’il cible le contenu, que Tab et Maj+Tab restent dans le menu mobile, qu’Échap le ferme, et qu’une section choisie reçoit le focus. Refaire en FR/EN.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 50 — Curseur et halo thématiques sur le site public
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : Exception autorisée, à vérifier
+- **Objectif** : afficher un curseur personnalisé avec halo, adapté au thème, sans l'activer dans l'Admin.
+
+**1. Prompt initial (CREATE)**
+Ajouter au portfolio public un curseur stylé accompagné d'un halo lié au thème clair ou sombre.
+
+**2. Résultat obtenu**
+Un point et un halo bleus en mode clair ou cyan en mode sombre suivent la souris et s'agrandissent au-dessus des liens et boutons. Le curseur natif est conservé dans l'Admin, sur les écrans tactiles et avec la préférence de réduction du mouvement. Une exception limitée au site public a été ajoutée à `REGLES_DESIGN.md` après autorisation.
+
+**3. Fichiers concernés**
+`components/public/PublicCursor.tsx`, `app/[locale]/(public)/layout.tsx`, `app/globals.css`, `REGLES_DESIGN.md`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+À vérifier en mode clair et sombre avec une souris, au clavier, sur tactile et avec la préférence de réduction du mouvement. Aucun test navigateur n'a été effectué.
 
 **5. Commit lié** : à créer après validation.
 

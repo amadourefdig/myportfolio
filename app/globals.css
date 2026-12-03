@@ -183,6 +183,77 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
 .dark .site-header :focus-visible,
 .dark .site-footer :focus-visible { outline-color: var(--pulart-cyan); }
 
+.public-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 0;
+  height: 0;
+  color: var(--pulart-link);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0);
+  transition: opacity 140ms ease-out;
+}
+
+.public-cursor.is-visible { opacity: 1; }
+
+.public-cursor-halo,
+.public-cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+.public-cursor-halo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid color-mix(in srgb, var(--pulart-link) 64%, transparent);
+  background: color-mix(in srgb, var(--pulart-link) 10%, transparent);
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--pulart-link) 22%, transparent);
+  transition:
+    width 180ms ease-out,
+    height 180ms ease-out,
+    border-color 180ms ease-out,
+    background-color 180ms ease-out,
+    box-shadow 180ms ease-out,
+    transform 180ms ease-out;
+}
+
+.public-cursor-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--pulart-link);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pulart-page) 72%, transparent);
+}
+
+.public-cursor.is-interactive .public-cursor-halo {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-color: color-mix(in srgb, var(--pulart-link) 86%, transparent);
+  background: color-mix(in srgb, var(--pulart-link) 16%, transparent);
+  box-shadow: 0 0 1.75rem color-mix(in srgb, var(--pulart-link) 30%, transparent);
+}
+
+.public-cursor.is-pressed .public-cursor-halo {
+  transform: translate(-50%, -50%) scale(0.82);
+}
+
+@media (pointer: fine) {
+  .public-site.public-cursor-enabled,
+  .public-site.public-cursor-enabled * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-cursor { display: none; }
+}
+
 .experience-dialog {
   position: fixed;
   inset: 50% max(1rem, calc((100vw - 75rem) / 2)) auto auto;

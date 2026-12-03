@@ -235,8 +235,11 @@
   l'échap ou le clic sur l'arrière-plan, avec retour du focus au jalon.
 - Les déplacements au survol des cartes et le rétrécissement des boutons sont
   désactivés avec `prefers-reduced-motion`.
-- Interdits : curseur personnalisé, parallaxe lourde, son automatique,
-  bibliothèque 3D ou WebGL, animation qui bouge le texte en cours de lecture
+- Exception autorisée : un curseur décoratif avec halo sur le portfolio public
+  uniquement ; couleurs liées au thème, désactivé sur tactile et avec
+  `prefers-reduced-motion`. L'Admin conserve le curseur natif.
+- Interdits : parallaxe lourde, son automatique, bibliothèque 3D ou WebGL,
+  animation qui bouge le texte en cours de lecture
 - Respect de la préférence « réduire les animations » : supprimer les
   mouvements et transitions non essentiels ; seul un fondu simple peut rester.
 - Performance : animer uniquement transform et opacity ; aucune animation
