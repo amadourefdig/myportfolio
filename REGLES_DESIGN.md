@@ -200,6 +200,9 @@
 - Icônes d'interface : Lucide (livrée avec shadcn/ui). Exception limitée au
   pied de page : les liens de réseaux sociaux utilisent les vrais logos de
   marque Font Awesome Free Brands, avec attribution visible.
+- Exception sur la frise « Expériences et formations » : icônes Font Awesome
+  Free Solid pour distinguer expériences et formations ; décoratives
+  (`aria-hidden`).
 - Textes alternatifs obligatoires sur toute image porteuse de sens
   (alt vide pour les images purement décoratives)
 

@@ -20,7 +20,7 @@
 | Framework | Next.js (App Router) + TypeScript (mode strict) |
 | Style | Tailwind CSS, tokens définis par REGLES_DESIGN.md |
 | Composants | shadcn/ui (Tabs, Dialog, Form, Table, Sonner...) |
-| Icônes | Lucide (uniquement) |
+| Icônes | Lucide (sauf icônes Font Awesome Free Solid de la frise Expériences et formations) |
 | Polices | next/font/google : Sora (titres) et Inter (texte) |
 | Thème clair/sombre | next-themes (recommandé par shadcn/ui), classe `dark` de Tailwind |
 | Langues | français + anglais, routage par langue (ex. next-intl, à valider) |

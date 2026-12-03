@@ -36,6 +36,9 @@
 | 39 | J5 | 39 | Accès à tous les projets | À vérifier | — |
 | 40 | J5 | 40 | Frise chronologique du parcours | À vérifier | — |
 | 41 | J5 | 41 | Détails interactifs de la frise | À vérifier | — |
+| 42 | J5 | — | Refonte verticale de la frise | À vérifier | style: refond la frise en parcours vertical |
+| 43 | J5 | — | Retour au parcours curviligne | À vérifier | — |
+| 44 | J5 | — | Animation, largeur et pictogrammes de la frise | À vérifier | — |
 
 ---
 
@@ -770,6 +773,28 @@ ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab 
 
 ---
 
+## Entrée 44 — Progression de la frise au défilement et icônes Font Awesome
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : Réalisé
+- **Objectif** : faire progresser le tracé curviligne avec le défilement et utiliser des icônes Font Awesome pour distinguer les expériences des formations.
+
+**1. Prompt initial (CREATE)**
+Demander que la ligne de la frise fonctionne comme une barre de progression liée au défilement, puis remplacer les icônes de la frise par celles de Font Awesome.
+
+**2. Résultat obtenu**
+La portion parcourue du tracé est dorée et lumineuse jusqu'au jalon actif ; la partie suivante reste en pointillés. La progression avance en descendant et recule en remontant. Le jalon et sa carte suivent le même état actif. Les formations utilisent l'icône Font Awesome Graduation Cap et les expériences l'icône Briefcase ; les SVG sont décoratifs et masqués aux technologies d'assistance. Le package officiel `@fortawesome/free-solid-svg-icons` a été ajouté après autorisation.
+
+**3. Fichiers concernés**
+`components/public/ExperienceTimeline.tsx`, `app/globals.css`, `REGLES_PROJET.md`, `REGLES_DESIGN.md`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+Dans Brave, la progression a été vérifiée en descendant puis en remontant : le trait doré avance jusqu'au jalon courant et recule avec le défilement, tandis que la portion à venir reste pointillée. La carte et le jalon actifs changent ensemble. Le package Font Awesome Solid a été installé ; aucune donnée Supabase n'a été modifiée.
+
+**5. Commit lié** : `feat: améliorer la frise des expériences` (`df4dfcc`).
+
+---
+
 ## Entrée 33 — Pied de page adapté aux thèmes
 - **Date et jour** : J4 / 2 décembre 2026
 - **Outil** : Codex
@@ -1185,3 +1210,25 @@ La ligne ondulée horizontale est remplacée par un parcours vertical doré. Cha
 ESLint ciblé, TypeScript et `git diff --check` passent. La frise a été contrôlée en français sur mobile et en anglais sur ordinateur : les étapes sont visibles, l’ouverture au clic fonctionne et la carte de détail reste sous le parcours. Sur mobile, la frise et la carte de détail ont chacune une largeur de 366 px dans un viewport de 375 px, sans débordement interne. Sur ordinateur, les deux éléments ont une largeur maximale de 1024 px. La capture confirme le nouveau rail vertical et les grandes cartes. Un débordement horizontal de 8 px existe sur la page mobile entière, provenant des placeholders de la Galerie et non de la frise ; il reste hors périmètre. L’avertissement d’hydratation de `AboutSection` reste également sans lien avec cette modification.
 
 **5. Commit lié** : `style: refond la frise en parcours vertical`.
+
+---
+
+## Entrée 43 — Retour au parcours curviligne
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : remettre en avant le tracé curviligne de la feuille de route, sans perdre les détails interactifs ni l’adaptation mobile.
+
+**1. Prompt initial (CREATE)**
+Remettre la feuille de route curviligne à la place du rail vertical.
+
+**2. Résultat obtenu**
+Sur ordinateur, un tracé doré en courbes relie une seule fois les nœuds, avec les cartes d’étape alternées au-dessus et au-dessous. Les cartes conservent leur numéro, leur titre et leur icône associée. La carte de détail reste distincte sous le parcours. Sur mobile, les étapes restent empilées verticalement sans débordement horizontal.
+
+**3. Fichiers concernés**
+`components/public/ExperienceTimeline.tsx`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+ESLint ciblé, TypeScript et `git diff --check` passent. Dans le navigateur en français sur ordinateur, les deux étapes publiées affichent des cartes de 384 px, reliées par un tracé curviligne continu ; l’ouverture et la fermeture du détail au clavier fonctionnent et le focus revient à l’étape. Sur mobile (viewport 375 px), la frise mesure 350 px et son `scrollWidth` reste à 350 px. Aucune dépendance ni donnée n’a été modifiée.
+
+**5. Commit lié** : à créer après validation.
