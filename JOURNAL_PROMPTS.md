@@ -1163,3 +1163,25 @@ Les étapes sont des boutons avec `aria-expanded` et `aria-controls`. La sélect
 ESLint ciblé, TypeScript, validation JSON et `git diff --check` passent. Dans le navigateur, sur mobile (390 px) en français, la carte apparaît sous la frise et aucune largeur horizontale supplémentaire n’est créée. Le clic ouvre une étape ; Entrée ouvre la suivante, puis Entrée sur « Fermer » ferme la carte et rend le focus à l’étape. `aria-expanded` reflète l’état. En anglais sur ordinateur, la carte reste sous la frise et affiche les champs réellement renseignés ; son contenu reste ouvert lors du changement de thème. Un avertissement d’hydratation apparaît sur `AboutSection` à propos de la classe globale `is-revealed`, hors des composants de la frise.
 
 **5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 42 — Refonte verticale de la frise
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : rendre la frise nettement différente de sa composition précédente, en reprenant le parcours vertical de la référence tout en gardant les détails au clic.
+
+**1. Prompt initial (CREATE)**
+Après constat que la frise restait visuellement inchangée, revoir sa composition pour se rapprocher de la référence consultée, sans reprendre ses textes ou son identité.
+
+**2. Résultat obtenu**
+La ligne ondulée horizontale est remplacée par un parcours vertical doré. Chaque étape est présentée dans une grande carte avec son numéro et son titre, reliée à un nœud circulaire portant une icône distincte selon qu’il s’agit d’une expérience ou d’une formation. L’étape la plus récente et l’étape sélectionnée sont mises en évidence. La carte de détail reste distincte et sous la frise.
+
+**3. Fichiers concernés**
+`components/public/ExperienceTimeline.tsx`, `components/public/ExperienceDetails.tsx`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+ESLint ciblé, TypeScript et `git diff --check` passent. La frise a été contrôlée en français sur mobile et en anglais sur ordinateur : les étapes sont visibles, l’ouverture au clic fonctionne et la carte de détail reste sous le parcours. Sur mobile, la frise et la carte de détail ont chacune une largeur de 366 px dans un viewport de 375 px, sans débordement interne. Sur ordinateur, les deux éléments ont une largeur maximale de 1024 px. La capture confirme le nouveau rail vertical et les grandes cartes. Un débordement horizontal de 8 px existe sur la page mobile entière, provenant des placeholders de la Galerie et non de la frise ; il reste hors périmètre. L’avertissement d’hydratation de `AboutSection` reste également sans lien avec cette modification.
+
+**5. Commit lié** : `style: refond la frise en parcours vertical`.
