@@ -199,8 +199,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
 
 .public-cursor.is-visible { opacity: 1; }
 
-.public-cursor-halo,
-.public-cursor-dot {
+.public-cursor-halo {
   position: absolute;
   top: 0;
   left: 0;
@@ -210,44 +209,44 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
 }
 
 .public-cursor-halo {
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid color-mix(in srgb, var(--pulart-link) 64%, transparent);
-  background: color-mix(in srgb, var(--pulart-link) 10%, transparent);
-  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--pulart-link) 22%, transparent);
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid color-mix(in srgb, var(--pulart-link) 42%, transparent);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pulart-link) 20%, transparent) 0%,
+    color-mix(in srgb, var(--pulart-link) 10%, transparent) 42%,
+    transparent 74%
+  );
+  box-shadow:
+    0 0 1.5rem color-mix(in srgb, var(--pulart-link) 24%, transparent),
+    inset 0 0 0.6rem color-mix(in srgb, var(--pulart-link) 10%, transparent);
+  backdrop-filter: blur(2px);
+  mix-blend-mode: screen;
   transition:
     width 180ms ease-out,
     height 180ms ease-out,
     border-color 180ms ease-out,
-    background-color 180ms ease-out,
+    background 180ms ease-out,
     box-shadow 180ms ease-out,
     transform 180ms ease-out;
 }
 
-.public-cursor-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  background: var(--pulart-link);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pulart-page) 72%, transparent);
-}
-
 .public-cursor.is-interactive .public-cursor-halo {
-  width: 3.25rem;
-  height: 3.25rem;
-  border-color: color-mix(in srgb, var(--pulart-link) 86%, transparent);
-  background: color-mix(in srgb, var(--pulart-link) 16%, transparent);
-  box-shadow: 0 0 1.75rem color-mix(in srgb, var(--pulart-link) 30%, transparent);
+  width: 4.25rem;
+  height: 4.25rem;
+  border-color: color-mix(in srgb, var(--pulart-link) 56%, transparent);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pulart-link) 25%, transparent) 0%,
+    color-mix(in srgb, var(--pulart-link) 12%, transparent) 42%,
+    transparent 74%
+  );
+  box-shadow: 0 0 1.8rem color-mix(in srgb, var(--pulart-link) 30%, transparent);
 }
 
 .public-cursor.is-pressed .public-cursor-halo {
   transform: translate(-50%, -50%) scale(0.82);
-}
-
-@media (pointer: fine) {
-  .public-site.public-cursor-enabled,
-  .public-site.public-cursor-enabled * {
-    cursor: none !important;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

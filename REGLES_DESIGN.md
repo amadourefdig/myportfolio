@@ -17,9 +17,8 @@
      ce que j'en retiens : un grand titre typographique au hero, une ligne
      signature tricolore répétée, des micro-libellés en capitales, une
      numérotation des projets ; ce que je ne copie pas : les effets lourds
-     (contours animés, halo, son, éventail de cartes). Une exception de
-     composition, limitée à la Galerie et réinterprétée pour Pulart, est
-     décrite en section 4.
+     (contours animés, son, éventail de cartes). Une exception de composition,
+     limitée à la Galerie et réinterprétée pour Pulart, est décrite en section 4.
   2. Olha Lazarieva : le noir et blanc aux ambiances rétro, sobres et
      efficaces, et ses animations en boucle (splash screen et sur tout le
      site), dynamiques et « cozy » ; ce que j'en retiens : une base neutre
@@ -235,9 +234,11 @@
   l'échap ou le clic sur l'arrière-plan, avec retour du focus au jalon.
 - Les déplacements au survol des cartes et le rétrécissement des boutons sont
   désactivés avec `prefers-reduced-motion`.
-- Exception autorisée : un curseur décoratif avec halo sur le portfolio public
-  uniquement ; couleurs liées au thème, désactivé sur tactile et avec
-  `prefers-reduced-motion`. L'Admin conserve le curseur natif.
+- Exception autorisée : conserver la flèche native et lui ajouter un halo
+  circulaire doux, diffus et légèrement retardé sur le portfolio public
+  uniquement ; teinte liée au thème, halo renforcé au-dessus des éléments
+  interactifs, désactivé sur tactile et avec `prefers-reduced-motion`. L'Admin
+  conserve le curseur natif.
 - Interdits : parallaxe lourde, son automatique, bibliothèque 3D ou WebGL,
   animation qui bouge le texte en cours de lecture
 - Respect de la préférence « réduire les animations » : supprimer les
@@ -309,7 +310,8 @@ L'IA n'a PAS le droit de :
 
 ### Animations
 - Ajouter une animation hors des limites de la section 7, un curseur
-  personnalisé, de la parallaxe, un son automatique ou une boucle sur du texte.
+  personnalisé hors exception de la section 7, de la parallaxe, un son
+  automatique ou une boucle sur du texte.
 - Ignorer la préférence « réduire les animations ».
 - Ajouter un flou ou une transparence qui rend le texte illisible ; en cas de
   repli sans flou, conserver une surface opaque de la palette.

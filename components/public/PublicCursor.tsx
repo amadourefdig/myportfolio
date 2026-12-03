@@ -16,7 +16,28 @@ export function PublicCursor() {
     let animationFrame = 0;
     let pointerX = 0;
     let pointerY = 0;
+    let haloX = 0;
+    let haloY = 0;
     let interactive = false;
+
+    const animateHalo = () => {
+      const distanceX = pointerX - haloX;
+      const distanceY = pointerY - haloY;
+      haloX += distanceX * 0.16;
+      haloY += distanceY * 0.16;
+      cursor.style.setProperty("--cursor-x", `${haloX}px`);
+      cursor.style.setProperty("--cursor-y", `${haloY}px`);
+
+      if (Math.abs(distanceX) > 0.25 || Math.abs(distanceY) > 0.25) {
+        animationFrame = window.requestAnimationFrame(animateHalo);
+      } else {
+        haloX = pointerX;
+        haloY = pointerY;
+        cursor.style.setProperty("--cursor-x", `${haloX}px`);
+        cursor.style.setProperty("--cursor-y", `${haloY}px`);
+        animationFrame = 0;
+      }
+    };
 
     const disableCursor = () => {
       enabled = false;
@@ -56,12 +77,14 @@ export function PublicCursor() {
       }
       if (animationFrame) return;
 
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = 0;
-        cursor.style.setProperty("--cursor-x", `${pointerX}px`);
-        cursor.style.setProperty("--cursor-y", `${pointerY}px`);
+      if (!cursor.classList.contains("is-visible")) {
+        haloX = pointerX;
+        haloY = pointerY;
+        cursor.style.setProperty("--cursor-x", `${haloX}px`);
+        cursor.style.setProperty("--cursor-y", `${haloY}px`);
         cursor.classList.add("is-visible");
-      });
+      }
+      animationFrame = window.requestAnimationFrame(animateHalo);
     };
 
     const handlePointerDown = (event: PointerEvent) => {
@@ -108,7 +131,6 @@ export function PublicCursor() {
   return (
     <span ref={cursorRef} className="public-cursor" aria-hidden="true">
       <span className="public-cursor-halo" />
-      <span className="public-cursor-dot" />
     </span>
   );
 }

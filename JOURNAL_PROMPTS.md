@@ -789,13 +789,13 @@ ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab 
 Ajouter au portfolio public un curseur stylé accompagné d'un halo lié au thème clair ou sombre.
 
 **2. Résultat obtenu**
-Un point et un halo bleus en mode clair ou cyan en mode sombre suivent la souris et s'agrandissent au-dessus des liens et boutons. Le curseur natif est conservé dans l'Admin, sur les écrans tactiles et avec la préférence de réduction du mouvement. Une exception limitée au site public a été ajoutée à `REGLES_DESIGN.md` après autorisation.
+Après comparaison visuelle avec 2310index.com dans Brave, la flèche native reste visible et un halo circulaire bleu en mode clair ou cyan en mode sombre la suit avec un léger retard. Le halo s'intensifie et s'élargit au-dessus des liens et boutons. L'effet est limité au site public et désactivé sur tactile ou avec la préférence de réduction du mouvement ; l'Admin garde son comportement natif. L'exception a été précisée dans `REGLES_DESIGN.md` après autorisation.
 
 **3. Fichiers concernés**
 `components/public/PublicCursor.tsx`, `app/[locale]/(public)/layout.tsx`, `app/globals.css`, `REGLES_DESIGN.md`, `JOURNAL_PROMPTS.md`.
 
 **4. Vérification**
-À vérifier en mode clair et sombre avec une souris, au clavier, sur tactile et avec la préférence de réduction du mouvement. Aucun test navigateur n'a été effectué.
+Le curseur de référence a été observé directement dans Brave sur le hero, le fond et la navigation. Le rendu Pulart reste à vérifier sur le site local en mode clair et sombre, au clavier, sur tactile et avec la préférence de réduction du mouvement.
 
 **5. Commit lié** : à créer après validation.
 
