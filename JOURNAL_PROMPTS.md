@@ -39,6 +39,8 @@
 | 42 | J5 | — | Refonte verticale de la frise | À vérifier | style: refond la frise en parcours vertical |
 | 43 | J5 | — | Retour au parcours curviligne | À vérifier | — |
 | 44 | J5 | — | Animation, largeur et pictogrammes de la frise | À vérifier | — |
+| 45 | J5 | — | Animation de survol des boutons, tous thèmes | À vérifier | — |
+| 46 | J5 | — | Détails de la frise en fenêtre contextuelle | À vérifier | — |
 
 ---
 
@@ -768,6 +770,50 @@ La navigation comprend un lien bilingue « Aller au contenu principal ». Le men
 
 **4. Vérification**
 ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab révèle le lien d’accès direct, qu’il cible le contenu, que Tab et Maj+Tab restent dans le menu mobile, qu’Échap le ferme, et qu’une section choisie reçoit le focus. Refaire en FR/EN.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 46 — Détails de la frise en fenêtre contextuelle
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : afficher les détails d'une expérience ou formation dans une fenêtre à côté de la frise après clic, plutôt qu'en dessous.
+
+**1. Prompt initial (CREATE)**
+Afficher les informations à côté du parcours, au clic sous forme de popup.
+
+**2. Résultat obtenu**
+Les détails sont présentés dans une boîte de dialogue native, latérale sur grand écran et centrée sur mobile. Elle se ferme par son bouton, la touche Échap ou un clic sur l'arrière-plan. La fermeture rend le focus au jalon activé.
+
+**3. Fichiers concernés**
+`components/public/ExperienceTimeline.tsx`, `components/public/ExperienceDetails.tsx`, `app/globals.css`, `REGLES_DESIGN.md`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+Aucun test navigateur n'a été effectué.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 45 — Animation de survol globale des boutons
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : ajouter un léger mouvement de survol cohérent à tous les boutons du site, en public comme dans l'Admin, avec une couleur adaptée au thème.
+
+**1. Prompt initial (CREATE)**
+Ajouter une petite animation au survol de tous les boutons et prendre en compte le mode clair et le mode sombre.
+
+**2. Résultat obtenu**
+Les boutons s'élèvent légèrement avec une ombre discrète teintée par la couleur de lien du thème : bleue en clair et cyan en sombre. L'effet couvre aussi les onglets et les liens présentés comme des boutons. Il est supprimé pour les personnes qui réduisent les animations.
+
+**3. Fichiers concernés**
+`components/ui/Button.tsx`, `app/globals.css`, `REGLES_DESIGN.md`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+La règle commune couvre les boutons natifs et les commandes stylées comme des boutons. Les couleurs de l'ombre reposent sur le jeton de lien, remplacé par le cyan en mode sombre. Aucun test navigateur n'a été effectué.
 
 **5. Commit lié** : à créer après validation.
 

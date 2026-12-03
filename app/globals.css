@@ -10,7 +10,7 @@
   --pulart-blue: #2042e8;
   --pulart-cyan: #20c0e8;
   --pulart-gold: #e8a020;
-  --pulart-gold-text: #855900;
+  --pulart-gold-text: #e8a020;
   --pulart-red: #fe0000;
   --pulart-red-hover: #d40000;
   --pulart-red-active: #b30000;
@@ -28,6 +28,7 @@
   --pulart-muted: var(--pulart-slate);
   --pulart-link: var(--pulart-blue);
   --pulart-on-link: var(--pulart-paper);
+  --pulart-button-hover-shadow: 0 0.5rem 1.25rem color-mix(in srgb, var(--pulart-link) 20%, transparent);
 }
 
 @theme inline {
@@ -95,6 +96,74 @@ body {
   font-size: 1rem;
   line-height: 1.6;
 }
+
+:is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  [role="button"],
+  [role="tab"],
+  .pulart-button,
+  a[class*="min-h-"][class*="rounded"],
+  a[class*="size-"][class*="rounded-full"]
+) {
+  transition:
+    color 180ms ease-out,
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    box-shadow 180ms ease-out,
+    transform 180ms ease-out,
+    translate 180ms ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    [role="button"],
+    [role="tab"],
+    .pulart-button,
+    a[class*="min-h-"][class*="rounded"],
+    a[class*="size-"][class*="rounded-full"]
+  ):not(:disabled):not([aria-disabled="true"]):hover {
+    translate: 0 -2px;
+    box-shadow: var(--pulart-button-hover-shadow);
+  }
+}
+
+:is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  [role="button"],
+  [role="tab"],
+  .pulart-button,
+  a[class*="min-h-"][class*="rounded"],
+  a[class*="size-"][class*="rounded-full"]
+):active {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    [role="button"],
+    [role="tab"],
+    .pulart-button,
+    a[class*="min-h-"][class*="rounded"],
+    a[class*="size-"][class*="rounded-full"]
+  ) {
+    transition: none;
+  }
+}
+
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-serif; line-height: 1.15; }
 :focus-visible { outline: 2px solid var(--pulart-blue); outline-offset: 2px; }
 ::selection { background: var(--pulart-cyan); color: var(--pulart-ink); }
@@ -113,6 +182,33 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
 .dark :focus-visible { outline-color: var(--pulart-cyan); }
 .dark .site-header :focus-visible,
 .dark .site-footer :focus-visible { outline-color: var(--pulart-cyan); }
+
+.experience-dialog {
+  position: fixed;
+  inset: 50% max(1rem, calc((100vw - 75rem) / 2)) auto auto;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: min(82dvh, 48rem);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  background: transparent;
+  color: var(--pulart-foreground);
+  translate: 0 -50%;
+}
+
+.experience-dialog::backdrop {
+  background: color-mix(in srgb, var(--pulart-ink) 52%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+@media (max-width: 767px) {
+  .experience-dialog {
+    inset: 50% 1rem auto;
+    width: auto;
+  }
+}
 
 .site-header {
   background-color: transparent;
@@ -452,7 +548,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-sora), system-ui, Arial, sans-s
 
 .gallery-cta:hover {
   background-color: color-mix(in srgb, var(--pulart-paper) 90%, var(--pulart-cyan));
-  box-shadow: var(--shadow-card-hover);
+  box-shadow: var(--pulart-button-hover-shadow);
 }
 
 .gallery-cta svg {

@@ -40,9 +40,8 @@
   liens en #2042E8 sur fond clair
 - Variantes du rouge d'accent : #D40000 (survol, et texte rouge de 18 px et
   plus), #B30000 (clic)
-- Texte doré accessible : #855900 sur les fonds clairs ; #E8A020 sur fond Encre.
-  Utiliser cette paire pour un texte doré qui doit rester lisible dans les deux
-  thèmes ; les accents décoratifs gardent #E8A020.
+- Texte doré : #E8A020 dans les deux thèmes, y compris sur les fonds clairs.
+  Utiliser cette couleur pour les textes et accents dorés.
 - Neutres : Encre #0F1530, Ardoise douce #4B5272, Brume #F6F7FB, Blanc #FFFFFF
 - Fond clair / Fond sombre : #FFFFFF et #F6F7FB / #0F1530
 - Texte principal / Texte secondaire : #0F1530 / #4B5272
@@ -228,6 +227,12 @@
   respecter `prefers-reduced-motion` en supprimant le mouvement.
 - Le Hero utilise un fondu avec une montée douce, une seule fois au chargement.
   Les cartes et commandes gardent des effets de survol sobres.
+- Tous les boutons et liens présentés comme des boutons se soulèvent légèrement
+  au survol avec une ombre teintée selon le thème (bleu clair, cyan sombre).
+  L'effet disparaît avec `prefers-reduced-motion`.
+- Les détails des expériences et formations s'ouvrent dans une fenêtre modale
+  adjacente sur grand écran et centrée sur mobile ; fermeture par le bouton,
+  l'échap ou le clic sur l'arrière-plan, avec retour du focus au jalon.
 - Les déplacements au survol des cartes et le rétrécissement des boutons sont
   désactivés avec `prefers-reduced-motion`.
 - Interdits : curseur personnalisé, parallaxe lourde, son automatique,

@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 font-heading text-lg font-semibold transition-transform duration-300 motion-safe:active:scale-pressed motion-reduce:transition-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+  "pulart-button inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 font-heading text-lg font-semibold transition-transform duration-300 motion-safe:active:scale-pressed motion-reduce:transition-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {

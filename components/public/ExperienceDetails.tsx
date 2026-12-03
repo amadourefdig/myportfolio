@@ -39,7 +39,7 @@ export function ExperienceDetails({
     <section
       role="region"
       aria-labelledby="experience-detail-title"
-      className="glass-surface mx-auto mt-8 w-full max-w-5xl rounded-2xl p-6 md:p-8"
+      className="glass-surface rounded-2xl p-6 md:p-8"
     >
       <div className="flex items-start justify-between gap-4">
         <div>

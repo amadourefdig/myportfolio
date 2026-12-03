@@ -50,6 +50,7 @@ export function ExperienceTimeline({
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const timelineRef = useRef<HTMLDivElement>(null);
+  const detailDialogRef = useRef<HTMLDialogElement>(null);
   const selectedButtonRef = useRef<HTMLButtonElement>(null);
   const selectedExperience = experiences.find((item) => item.id === selectedId) ?? null;
   const route = buildRoutePath(experiences.length);
@@ -70,6 +71,17 @@ export function ExperienceTimeline({
     setSelectedId(null);
     selectedButtonRef.current?.focus();
   };
+
+  useEffect(() => {
+    const dialog = detailDialogRef.current;
+    if (!dialog) return;
+
+    if (selectedExperience && !dialog.open) {
+      dialog.showModal();
+    } else if (!selectedExperience && dialog.open) {
+      dialog.close();
+    }
+  }, [selectedExperience]);
 
   useEffect(() => {
     const timeline = timelineRef.current;
@@ -249,7 +261,19 @@ export function ExperienceTimeline({
           })}
         </ol>
       </div>
-      <div id="experience-detail" hidden={!selectedExperience} aria-live="polite">
+      <dialog
+        ref={detailDialogRef}
+        id="experience-detail"
+        aria-labelledby={selectedExperience ? "experience-detail-title" : undefined}
+        className="experience-dialog"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeDetails();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeDetails();
+        }}
+      >
         {selectedExperience ? (
           <ExperienceDetails
             copy={copy}
@@ -260,7 +284,7 @@ export function ExperienceTimeline({
             onClose={closeDetails}
           />
         ) : null}
-      </div>
+      </dialog>
     </>
   );
 }
