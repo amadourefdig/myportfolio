@@ -77,6 +77,8 @@
     "emptyState": "Add your experience and education in the Admin area to display them here.",
     "workLabel": "Professional experience",
     "educationLabel": "Education",
+    "timelineLabel": "Experience and education timeline",
+    "latestLabel": "Most recent",
     "currentLabel": "Present"
   },
   "certifications": {

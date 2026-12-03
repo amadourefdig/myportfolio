@@ -34,6 +34,7 @@
 | 24 | J3 | 24 | Identité visuelle de l’Admin | À vérifier | — |
 | 25 | J3 | 25 | Logo distinct en thème sombre | Migration à valider | — |
 | 39 | J5 | 39 | Accès à tous les projets | À vérifier | — |
+| 40 | J5 | 40 | Frise chronologique du parcours | À vérifier | — |
 
 ---
 
@@ -1115,5 +1116,27 @@ Un lien bilingue « Voir tous les projets » mène à une page `/[locale]/projet
 
 **4. Vérification**
 ESLint ciblé, TypeScript, validation JSON et `git diff --check` passent. Dans le navigateur local, `/fr/projets` et `/en/projets` affichent les quatre projets publiés, dont Toktok ; le lien apparaît depuis `/fr#projects`. La grille a été vérifiée visuellement en ordinateur. Vérifier aussi les deux thèmes, le mobile et l’ouverture de la fiche Toktok.
+
+**5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 40 — Frise chronologique du parcours
+- **Date et jour** : J5 / 3 décembre 2026
+- **Outil** : Codex
+- **Statut** : À vérifier
+- **Objectif** : présenter les expériences et formations publiées dans une frise lisible sans modifier les données ni leur gestion.
+
+**1. Prompt initial (CREATE)**
+Transformer la section publique « Expériences et formations » en frise chronologique bilingue, responsive et accessible, en conservant les entrées et leur ordre.
+
+**2. Résultat obtenu**
+Sur grand écran, les entrées alternent au-dessus et au-dessous d’une ligne dorée ondulée, avec un nœud à icône et un repère numéroté. L’entrée avec la date de début la plus récente est mise en évidence. Sur mobile, la frise devient verticale. Les libellés de type, le statut en cours et les libellés d’accessibilité sont bilingues ; les dates et descriptions absentes restent masquées, sans modifier l’ordre reçu.
+
+**3. Fichiers concernés**
+`components/public/ExperienceSection.tsx`, `messages/fr.json`, `messages/en.json`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+ESLint ciblé, TypeScript, validation JSON et `git diff --check` passent. La frise a été vérifiée dans le navigateur en français et en anglais, en thèmes clair et sombre sur ordinateur. Sur mobile (390 px), les deux entrées restent dans le parcours vertical et la largeur du document reste égale à la largeur visible, sans débordement horizontal. Les entrées réelles et leur ordre n’ont pas été modifiés ; la frise n’ajoute pas d’animation et les apparitions existantes restent régies par `prefers-reduced-motion`.
 
 **5. Commit lié** : à créer après validation.

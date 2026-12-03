@@ -77,6 +77,8 @@
     "emptyState": "Ajoute tes expériences et formations depuis l’espace Admin pour les afficher ici.",
     "workLabel": "Expérience professionnelle",
     "educationLabel": "Formation",
+    "timelineLabel": "Frise des expériences et formations",
+    "latestLabel": "Plus récente",
     "currentLabel": "Aujourd’hui"
   },
   "certifications": {
