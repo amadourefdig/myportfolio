@@ -4,17 +4,17 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const navigationLinks = [
-  { href: '/admin/profil', label: 'Mon profil' },
-  { href: '/admin/competences', label: 'Compétences' },
-  { href: '/admin/projets', label: 'Projets' },
-  { href: '/admin/realisations', label: 'Galerie' },
-  { href: '/admin/experiences', label: 'Expérience et formation' },
-  { href: '/admin/ressources', label: 'Cours et ressources' },
-  { href: '/admin/certifications', label: 'Certifications' },
-  { href: '/admin/liens-sociaux', label: 'Réseaux sociaux' },
-  { href: '/admin/messages', label: 'Messages' },
-  { href: '/admin/maintenance', label: 'Maintenance' },
-  { href: '/admin/seo', label: 'Référencement' },
+  { href: '/espace-pulart/profil', label: 'Mon profil' },
+  { href: '/espace-pulart/competences', label: 'Compétences' },
+  { href: '/espace-pulart/projets', label: 'Projets' },
+  { href: '/espace-pulart/realisations', label: 'Galerie' },
+  { href: '/espace-pulart/experiences', label: 'Expérience et formation' },
+  { href: '/espace-pulart/ressources', label: 'Cours et ressources' },
+  { href: '/espace-pulart/certifications', label: 'Certifications' },
+  { href: '/espace-pulart/liens-sociaux', label: 'Réseaux sociaux' },
+  { href: '/espace-pulart/messages', label: 'Messages' },
+  { href: '/espace-pulart/maintenance', label: 'Maintenance' },
+  { href: '/espace-pulart/seo', label: 'Référencement' },
 ]
 
 export function AdminNavigation({ onNavigate }: { onNavigate?: () => void }) {

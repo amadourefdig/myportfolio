@@ -7,7 +7,7 @@
 
 ## 1. Projet
 - Objectif : portfolio professionnel « Pulart » en ligne (URL publique Vercel),
-  entièrement modifiable depuis un espace Admin privé (/admin), sans jamais
+  entièrement modifiable depuis un espace Admin privé (/espace-pulart), sans jamais
   toucher au code.
 - Critère de réussite : tout contenu visible sur le site public peut être
   changé depuis l'Admin sans modifier une seule ligne de code.
@@ -46,7 +46,7 @@ l'alternative la plus légère.
 ```
 /app
   /[locale]/(public)   pages publiques FR/EN : accueil, /projets/[slug], not-found
-  /admin               espace Admin, interface en français uniquement
+  /espace-pulart       espace Admin privé, interface en français uniquement
     /login             page de connexion
     /(dashboard)       tableau de bord et modules (profil, projets, ...)
 /components
@@ -95,9 +95,12 @@ REGLES_DESIGN.md  REGLES_PROJET.md  JOURNAL_PROMPTS.md  README.md
 - RLS activée sur TOUTES les tables et sur Storage (aucune table sans politique).
 - Inscriptions publiques désactivées dans Supabase Auth : un seul compte,
   créé à la main.
-- Accès /admin protégé à DEUX niveaux : proxy/middleware (selon la version de
+- Accès /espace-pulart protégé à DEUX niveaux : proxy/middleware (selon la version de
   Next.js) ET vérification de l'utilisateur côté serveur dans chaque page et
   chaque action (getUser, jamais seulement la session lue côté client).
+- Connexion à l'espace privé : après quatre échecs depuis une même adresse IP,
+  bloquer toute nouvelle tentative pendant cinq minutes. Le contrôle doit être
+  fait côté serveur et rester indépendant de l'état du navigateur.
 - Chaque action serveur d'écriture vérifie l'authentification avant tout.
 - Validation des saisies avec Zod côté client ET côté serveur ; le client
   n'est jamais considéré comme fiable.

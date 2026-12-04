@@ -6,7 +6,7 @@ export async function proxy(request: NextRequest) {
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
   if (!supabaseUrl || !supabaseKey) {
-    return NextResponse.redirect(new URL('/admin/login?erreur=configuration', request.url))
+    return NextResponse.redirect(new URL('/espace-pulart/login?erreur=configuration', request.url))
   }
 
   let response = NextResponse.next({ request })
@@ -22,19 +22,19 @@ export async function proxy(request: NextRequest) {
   })
 
   const { data: { user } } = await supabase.auth.getUser()
-  const isLoginPage = request.nextUrl.pathname === '/admin/login'
+  const isLoginPage = request.nextUrl.pathname === '/espace-pulart/login'
 
   if (!user && !isLoginPage) {
-    return NextResponse.redirect(new URL('/admin/login', request.url))
+    return NextResponse.redirect(new URL('/espace-pulart/login', request.url))
   }
 
   if (user && isLoginPage) {
-    return NextResponse.redirect(new URL('/admin', request.url))
+    return NextResponse.redirect(new URL('/espace-pulart', request.url))
   }
 
   return response
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/espace-pulart/:path*'],
 }

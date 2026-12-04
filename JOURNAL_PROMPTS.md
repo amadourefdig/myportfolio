@@ -45,6 +45,7 @@
 | 48 | J5 | — | Ordre de navigation et regroupement des cartes Galerie | À vérifier | — |
 | 49 | J5 | — | Suppression de la ligne colorée de la navbar | À vérifier | — |
 | 50 | J5 | — | Curseur et halo thématiques sur le site public | Exception autorisée, à vérifier | — |
+| 51 | J6 | — | Bibliothèque des ressources, URL privée et limitation des connexions | Migration appliquée ; déploiement à vérifier | feat: sécurise l’accès privé et facilite les ressources |
 
 ---
 
@@ -491,6 +492,8 @@ Lint, TypeScript, diff, affichage bilingue, soumission invalide, honeypot, déla
 
 **7. Commit lié** : à créer après validation.
 
+---
+
 **8. Leçon retenue**
 Le formulaire public doit préserver l’adresse du destinataire côté serveur et ne jamais accepter un destinataire fourni par le navigateur.
 
@@ -776,6 +779,8 @@ La navigation comprend un lien bilingue « Aller au contenu principal ». Le men
 ESLint, TypeScript et `git diff --check` passent. Au clavier, vérifier que Tab révèle le lien d’accès direct, qu’il cible le contenu, que Tab et Maj+Tab restent dans le menu mobile, qu’Échap le ferme, et qu’une section choisie reçoit le focus. Refaire en FR/EN.
 
 **5. Commit lié** : à créer après validation.
+
+---
 
 ---
 
@@ -1370,3 +1375,28 @@ Sur ordinateur, un tracé doré en courbes relie une seule fois les nœuds, avec
 ESLint ciblé, TypeScript et `git diff --check` passent. Dans le navigateur en français sur ordinateur, les deux étapes publiées affichent des cartes de 384 px, reliées par un tracé curviligne continu ; l’ouverture et la fermeture du détail au clavier fonctionnent et le focus revient à l’étape. Sur mobile (viewport 375 px), la frise mesure 350 px et son `scrollWidth` reste à 350 px. Aucune dépendance ni donnée n’a été modifiée.
 
 **5. Commit lié** : à créer après validation.
+
+---
+
+## Entrée 51 — Bibliothèque des ressources et sécurisation de l’espace privé
+- **Date et jour** : J6 / 4 décembre 2026
+- **Outil** : Codex
+- **Statut** : Migration appliquée ; variables locales et de Production présentes ; activation réelle à vérifier après déploiement
+- **Objectif** : faciliter la recherche dans les ressources pédagogiques, remplacer la route générique `/admin` et bloquer temporairement les connexions après quatre échecs.
+
+**1. Prompt initial (CREATE)**
+Sur la partie Admin, lister les ressources sous forme de tableau avec recherche et filtres. Remplacer `/admin` par un lien d’espace privé personnalisé. Bloquer les tentatives de connexion après quatre échecs pendant cinq minutes.
+
+**2. Résultat obtenu**
+La bibliothèque présente les ressources dans un tableau responsive, avec recherche accent-insensible et filtres par module, thématique et type. La route de l’espace privé est désormais `/espace-pulart`, y compris la connexion, la navigation, le manifeste PWA et les liens internes. La migration SQL a été exécutée dans le projet Supabase `amadourefdig` puis vérifiée : table, RLS, politique de service, fonctions et permissions sont présentes. Après quatre identifiants erronés depuis la même adresse IP, la fonction déclenche un blocage de cinq minutes ; le contrôle serveur ne dépend pas de l’état de la page. Les adresses IP sont pseudonymisées avec un HMAC avant stockage. En local, la clé et le drapeau sont configurés et un appel de contrôle à la fonction réussit. Les variables correspondantes figurent aussi dans Vercel Production ; l’effet sur le domaine public dépend du déploiement du nouveau code.
+
+**3. Fichiers concernés**
+`app/espace-pulart/`, `components/admin/AdminNavigation.tsx`, `components/admin/AdminShell.tsx`, `components/admin/RemoveImageButton.tsx`, `lib/supabase/require-admin.ts`, `lib/security/admin-login-lockout.ts`, `proxy.ts`, `.env.example`, `supabase/migrations/20261204000000_admin_login_lockout.sql`, `REGLES_PROJET.md`, `JOURNAL_PROMPTS.md`.
+
+**4. Vérification**
+La migration a renvoyé « Success. No rows returned ». Une requête de lecture confirme `table_exists`, `rls_enabled`, `policy_exists`, `functions_created`, `service_role_can_check` et `anon_cannot_check` à `true`. L’appel RPC local avec la clé du fichier `.env.local` réussit sans créer de tentative. TypeScript, ESLint et `git diff --check` passent. Après déploiement, vérifier `/espace-pulart/login`, recherche et filtres dans `/espace-pulart/ressources`, quatre tentatives incorrectes depuis la même adresse IP, le blocage de cinq minutes et la remise à zéro après connexion réussie. L’ancienne route `/admin` n’est plus définie.
+
+**5. Migration et configuration**
+La migration a été lancée dans le SQL Editor Supabase car le CLI local n’a pas de jeton de connexion. Son fichier versionné est dans `supabase/migrations/20261204000000_admin_login_lockout.sql` ; la réconciliation de l’historique des migrations via le CLI reste à faire avant un futur `db push`. `SUPABASE_SERVICE_ROLE_KEY` et `ADMIN_LOGIN_RATE_LIMIT_ENABLED=true` sont configurés localement ; les deux noms de variables sont présents pour Vercel Production (valeurs masquées). `.env.example` contient uniquement les noms des variables.
+
+**6. Commit lié** : `feat: sécurise l’accès privé et facilite les ressources`.

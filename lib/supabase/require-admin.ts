@@ -6,7 +6,7 @@ export async function requireAdmin() {
   const { data: { user }, error } = await supabase.auth.getUser()
 
   if (error || !user) {
-    redirect('/admin/login')
+    redirect('/espace-pulart/login')
   }
 
   return { supabase, user }

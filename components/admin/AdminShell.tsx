@@ -34,7 +34,7 @@ export function AdminShell({ children, signOutAction, logoUrl, darkLogoUrl }: { 
           >
             {sidebarOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
           </button>
-          <Link href="/admin" aria-label="Accueil de l’Admin Pulart" className="inline-flex min-h-11 items-center gap-3 font-heading font-bold text-foreground">
+          <Link href="/espace-pulart" aria-label="Accueil de l’Admin Pulart" className="inline-flex min-h-11 items-center gap-3 font-heading font-bold text-foreground">
             {logoUrl ? <Image src={logoUrl} alt="Logo Pulart" width={160} height={52} priority className={`h-10 w-auto max-w-36 object-contain ${darkLogoUrl ? 'dark:hidden' : ''}`} /> : <span className={darkLogoUrl ? 'dark:hidden' : ''}>Pulart</span>}
             {darkLogoUrl && <Image src={darkLogoUrl} alt="Logo Pulart" width={160} height={52} priority className="hidden h-10 w-auto max-w-36 object-contain dark:block" />}
             <span className="font-normal text-muted">/ Admin</span>
